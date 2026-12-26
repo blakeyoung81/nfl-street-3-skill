@@ -188,7 +188,7 @@ Results in the backyard with X:
 - **Loading bar color** is four words of the program: 0x38DDA0 `240400FF` and 0x38DDB4 `24046A00` load red and green, 0x38DDC4 `3C050013` holds the blue and the see-through part, 0x38DDAC `3C0AFF00` clears the old blue. Leave out the last one and an orange bar comes out pink. (Seen in the game)
 - **Menu pictures on the disc:** `on_disc.py` redraws them inside their archives. `where.json` gives archive, entry, [entry inside that], level. Length and format must stay the same, so a 16-color picture stays 16-color.
 - **The wall behind the menus** is `BACKGRND` entry 0, inner entries 6, 5, 4, 3: top left, top right, bottom left, bottom right, 256x256 with 16 colors each. A photo needs dithering, and two colors kept for whatever stands out, or it bands and changes color at the joins. (Read back from the built file, not yet seen in the game)
-- **Portraits:** `UIS_PORT` has 693 (0-692). A player's PSXP picks one. New ones go at the end as 64x64, 8-bit, plain rows (`portraits_disc.py`). (Not yet seen in the game)
+- **Portraits:** `UIS_PORT` has 693 (0-692). A player's PSXP picks one. New ones go at the end as 64x64, 8-bit, plain rows (`portraits_disc.py`). (Live)
 - One picture can sit on the disc at two sizes with the same palette hash. After redrawing a logo, search for that hash: a half-size league shield on the Texas wall was missed that way.
 - Test discs carry a button mailbox in the program (0xF8010). The finished disc doesn't, so scripts that press buttons through it do nothing there.
 - PCSX2 reads the list of replacement pictures only at start. Restart it after adding files or it shows the old ones.
@@ -230,7 +230,7 @@ Address = file offset + 0xFF000. `gp` = 0x555bf0. **Below about 0x1D0000 is menu
 | 0xF8000-0xF8020 | Chosen extra field; walking figure's table address, scan place and step count at 0xF8004, 0xF8008, 0xF800C; test button mailbox at 0xF8010 |
 | 0x475600-0x475B97 | Our code on the disc: 1,432 bytes, 1,176 used on a test disc (256 free). The last word (0x475B94) keeps the checksum |
 
-Other unused functions that stay loaded: 0x49b218 (1,568 bytes), 0x49ae88 (892), 0x4ba120 (616). 0x464290 (1,396) holds the season switch, 732 bytes. Check again before using one.
+Other unused functions that stay loaded: 0x49b218 (1,568 bytes), 0x49ae88 (892), 0x4ba120 (616). 0x464290 (1,396) holds the season switch and the team list rules, 1,204 bytes. Check again before using one.
 
 At most **four** extra fields: the order table has 14 places. Three are used.
 
@@ -266,7 +266,7 @@ Tools: `team/editor.py` in the mod project, `tools/unlock.py [card]` here. All r
 
 **Names over players** show only `PLNA`, up to 13 letters. For a full name, put all of it there and leave `PFNA` empty. In memory the first name is at player +0xbb7.
 
-**Portraits.** `CRPP` holds nine. A tenth can go on the disc: UIS_PORT.DAT entries 675-692 are blank 128x128 pictures, and `PSXP` = the entry number points at one. Not seen in a menu yet.
+**Portraits.** `CRPP` holds nine. A tenth can go on the disc: UIS_PORT.DAT entries 675-692 are blank 128x128 pictures, and `PSXP` = the entry number points at one. When a save loads, its pictures get free numbers from 675 up, and for 675-692 the game looks in the save (0x2562f8); numbers from 693 are plain disc pictures (0x1556d8). (Code; 693 and up Live)
 
 **A rideable animal** (in the mod project's backyard field). A 3D model that walks and can be ridden. Its routine sits on an unused function at 0x27abb0 (2,372 bytes free; 0x27a608 has 1,444 more), called from 0x2725e4 before whatever was there. It finds its tables in the loaded field by the word 0x44524843. State at 0xF8004-0xF800C. A small simulator of the routine, run for both field directions after every change, catches most mistakes without the game. 0x27a608 now holds the second-jump hook (code.md).
 
@@ -352,6 +352,11 @@ Teams 1-32 are the league, 34 the legends, 36-43 the divisions. The team card sh
 - **The match table holds 60 teams.** The team screens copy every team into `TEAM` of entry 1, and rows past its size are dropped with no error; the custom team, last in, vanishes first. Raise the size in the table's header (u16 at +20, checksum at +36). Entry 1 stores only the rows in use, so do not insert space for the empty ones: that crashes. (Live)
 - **Hiding a team.** `TTYP` 17 is left out of the lists; 24 is not. The query is built at 0x234088. Its mode 0, used by the quick game settings, has no such test; the call at 0x234124 is where to add one. (Code, Live)
 - **Two seasons on one disc.** Both sit in the same tables. The one that is off has 128 added to `TGID` in `PLAY`, `DCHT` and `TEAM`, and type 17. A routine at 0x464290, hooked on the controller read at 0x3dc14c, swaps them on SELECT at the main menu. Byte 0x552ba9 is 1 only there; swap nowhere else, since an open list holds copies. (Live)
+- **Stepping through teams.** 0x13e268 gives the next team and 0x13e2c0 the previous one: `a0` side, `a1` team id, id back. 0x13e1d8 writes the name. The calls from the quick game settings are at 0x11f978, 0x11f950, 0x11f86c, and from the team select screen at 0x24e0c4, 0x24e12c, 0x24e064. Pointing those six at your own routine can show two seasons of a team one after the other. A side's list is at 0x5d4e10 + 0x2c x side; the settings page uses side 0's for both rows. A search (0x234250) moves the list, so search for the team you return last, or its row is wrong. (Live)
+- **The team select filter** (mode 1) is built at 0x233d48. It leaves out type 17 and the other side's custom team; the words at 0x233dbc, 0x233dc4 and 0x233dd4 name the field and value of the first test, 0x233df0 and 0x233df4 hold the second. (Live)
+- **The quick game settings forget some teams.** On opening, 0x11f3f0-0x11f43c turns a remembered team 0, 33 or 34 into team 1 or 2. The two teams are at 0x552478 and 0x55247c. (Live)
+- **The custom team is only in memory once its user is chosen** on the controller screen; with "None" it is in no list. (Live)
+- **Street Event players.** Fourteen are drawn at random from the pools that are on (0x552d28 league, 0x552d29 legends, 0x552d2a created). The legends query is the text at 0x516cf8 and 0x516dc0 and asks for team 34 only; 0x2327f0 then drops anyone not in the list of eight ids at 0x4d37e8, and the number 8 is also at 0x232688 and 0x141324. (Code)
 - **Shirts** (`PSRT`): 25-56 are the 32 teams in alphabetical order with the 49ers after the Falcons, 57-88 their throwbacks. (Read from `GEAR.GEID`; an Eagles throwback was seen on the field)
 - **Everything open** in a new profile: the fields of section 11 set in entry 5, plus `UINF.UICA` for credits, and `DCAL.DCLL`, `LOGO.LGLK`, `TATO.TLCK` = 0 in entry 2. (Live: a new profile in memory has all of them open)
 

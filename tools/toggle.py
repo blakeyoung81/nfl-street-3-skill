@@ -367,6 +367,12 @@ def patch(elf, original):
     for at in (0x233DF0, 0x233DF4): assert g(elf, at) == g(original, at); struct.pack_into('<I', elf, at - OFF, 0x240C0063)      # either side may take the custom team
     a, z = OPENS; assert elf[a - OFF:z - OFF] == original[a - OFF:z - OFF], 'something else changed how the Quick Game settings open'      # it turned the custom team and the legends into the Bears
     w = [0xAF82C8A0, 3 << 26 | where('opens') >> 2, 0]; w += [0] * ((z - a) // 4 - len(w)); struct.pack_into(f'<{len(w)}I', elf, a - OFF, *w)
+    # Street Event's NFL Legends pool: every legends team, not just the first with its fixed list of eight players
+    import legends; ids = [t[0] for t in legends.TEAMS]; assert ids == list(range(ids[0], ids[-1] + 1)); n = 8 + sum(len(t[3]) for t in legends.TEAMS)
+    for at, new in ((0x232804, 0x24090000), (0x232688, 0x24020000 | n), (0x141324, 0x24050000 | n)): assert g(elf, at) == g(original, at) and g(elf, at) >> 16 == new >> 16; struct.pack_into('<I', elf, at - OFF, new)
+    old = b"('DIGT' = \x82) order by 'DIGP' asc\n"; new = b"('DIGT'=\x82||'DIGT'>%d&&'DIGT'<%d)\n" % (ids[0] - 1, ids[-1] + 1); assert len(new) <= len(old)
+    for at in (0x516CF8, 0x516DC0):
+        i = original.index(old, at - OFF); assert i < original.index(b'\0', at - OFF) and elf[i:i + len(old)] == old; elf[i:i + len(old)] = new.ljust(len(old), b'\0')
     for at, was, to in [(a, w, t) for A, w, t in ((PREV, 0x13E2C0, 'before'), (NEXT, 0x13E268, 'after'), (NAME, 0x13E1D8, 'name')) for a in A]:
         assert g(elf, at) == 3 << 26 | was >> 2, f'something else changed a team screen at {at:#x}'; struct.pack_into('<I', elf, at - OFF, 3 << 26 | where(to) >> 2)
     return 4 * len(c)
