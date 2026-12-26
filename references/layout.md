@@ -377,3 +377,14 @@ Scripts: `rosters/build.py` and `rosters/toggle.py` in the mod project.
 - **Memory:** 88 bytes for each possible bit of each prepared burst, for the whole match. If the "own limit" byte is 0 the game uses 70 instead of the effect's number, so the fireworks never show more than 70 of about 130 sparks. Entries 84 and 85 reserve 400 and 1000 but never make more than about 40 and 200.
 - **Steps:** a foot starts no new puff while its last one is still there. Longer life means fewer puffs.
 
+## 16 Players' bodies, clothes and pictures
+
+- **From clothes to shapes** (*Code*, 0x1f7a10, 0x1f7970, 0x34d848): a gear row's GRSI picks a row in the table at 0x4cc420, that row (0x24 bytes each from 0x4cbee8) lists (part, state) pairs up to -1. In a body model, `parts` (31 records of 20 bytes: name, first state, count) points into the states (237 records of 20 bytes: name, first, count), those into a list of 210 shape numbers. A shape's 7th number is its picture slot (HAT, TORSO, SHOE ...). Left and right limbs share a picture.
+- **Picture names:** `PLATEX_<gear>[_AWAY][_BUILD][_NN]_<PART>`, bare skin `PLATEX_<PART>_<BUILD>NN`.
+- **Team colours:** `PLADYNCL.DAT` holds text rules (`PLADYNCLUT_<gear>`) that write a ramp of a team colour over a range of the palette. New pictures for those clothes must keep the ranges; the place in the range is the brightness. Some ranges hold two colours in the file itself, some have only a few shades, and unused palette entries can hold anything, so check new pictures for stray pixels and hard stripes. One rule file has a missing quote (`range=223-191"`). (Files)
+- **The 4th value of a player palette is not see-through** but a property of the surface: skin 4 to 60, cloth 26. (Files)
+- **All eight bodies are in memory in every match** (3.67 MB). On loading, the game moves 8 addresses in the header (0x24 0x2c 0x34 0x3c 0x40 0x44 0x4c 0x50) and 2 per shape, and never writes to the shapes. (*Live*, saved games compared with the files) The original keeps some shapes twice, 166 KB in all; pointing both records at one copy works on files, not yet played.
+- **Shadow under players:** picture 0 of `PLATEX.DAT`, 128x128, drawn by 0x3a0c18. The palette's 4th value is the darkness; the original uses 32 steps.
+- **Field shapes are stored loosely:** about 1.85 points a triangle. Longer strips and full batches of 48 points save 8 to 22 percent of the original fields' shapes with the same triangles. Keep the order of see-through batches. (Files, not yet played)
+- **Ground kind** is byte 8 of a table 1 record. Kind 9 (Texas) prepares no dust at all. (*Live* for Texas)
+
