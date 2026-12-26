@@ -62,7 +62,24 @@ All in `DATA/`. The program is `SLUS_214.82`.
 
 The nine parts: +0 scenery, +1 solids, +2 sky, +3 ground, +4 to +6 painted layers, +7 shadows, +8 a text file.
 
-**Space.** Units are about yards. x across, y along, z up, ground at 0. Sidelines x ±17.5, goal lines y ±40, ends ±50. Player one's team attacks toward −y.
+**Space.** Units are about yards. x across, y along, z up, ground at 0.
+
+**Each field has its own size, set in the program**, not in its files: ten routines found through a jump table at 0x51f0f0 (read at 0x271e58). They fill 0x56b408 half width, 0x56b40c goal line, 0x56b410 end line. 0x366b90 returns the goal line to the rules.
+
+| Field | Half width | Goal line | End line |
+|---|---|---|---|
+| 0 Florida | 17.5 | 35 | 45 |
+| 1 Washington | 14.25 | 30 | 40 |
+| 2 Michigan | 17.5 | 38 | 48 |
+| 3 Colorado | 17.5 | 40 | 50 |
+| 4 California | 20.5 | 37.5 | 47.5 |
+| 5 Georgia | 17.6 | 42.5 | 52.5 |
+| 6 Illinois | 14 | 35 | 45.5 |
+| 7 New York | 15.15 | 30 | 37 |
+| 8 Ohio | 19.07 | 32.5 | 42.5 |
+| 9 Texas | 17.75 | 30 | 40.2 |
+
+An added field takes the size of the field it is built on, so paint its goal line there. The original painted goal stripes sit on these numbers (seen on Florida, Michigan, Colorado, California and Ohio). Player one's team attacks toward −y.
 
 **Direction trap.** World fields are modelled facing +y and turned half round when written (`TURN` in `smfw.py`). Solids are not turned. A field written in game directions must set `TURN` to 1 while writing and restore it. Always check scenery against solids.
 
