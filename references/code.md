@@ -238,6 +238,15 @@ All the routines in section 9 of layout.md do what it says. Four addresses are i
 - **Loading screens** (*Code*, length *Live*): 0x38e0e8 loads the picture, then fades it in with 16 steps (step 0x38e6a0, limit 0x38e6d0) and one full draw, 2 ticks each, with nothing loading meanwhile.
 - **Bare skin pictures** go by name `PLATEX_<part>_<build><skin>`, 9 parts, 3 builds, 12 tones, entries between 13521 and 13880. Nothing found uses their numbers directly (*Code*), so they may be renumbered if name, place and size move together (checked on files, not played).
 
+## Match memory and pictures sent to the graphics chip
+Addresses *Code*; sizes and counts *RAM*, from twelve saved moments, ten of them with 14 players.
+- **Pools:** list at 0x553684, main one at 0x553688. A pool's record: number, +8 next, +0x14 start, +0x18 end, +0x48 bytes in use, **+0x60 the smallest its largest free piece has ever been**. Pool 1 is 0x672f80 to 0x1ecdff0 (match and menus), pool 2 is 0x1ed87f0 to 0x1fffff0. Ask: 0x3d1a30(pool, size, flags, 0), flag 2 takes from the low end. Give back: 0x3d1a50(address), which finds the pool by the address. **A request that can't be met returns 0**, nothing is called in the matches looked at, and most callers don't check.
+- **Clothes pictures**, about 5 MB: one block at 0x579e98[0], 14 x 32 places, each place as big as player 0's first picture there (0x34e220). Record at 0x4eed70 + player x 0x300 + place x 24: +0 entry in PLATEX, +4 player, +8 place, +12 wanted, +16 colour set or -1. The 25 tints of a player are at 0x57a598 + player x 25. Teammates mostly hold the same bytes: 141 to 194 different pictures out of 448.
+- **Regions of picture memory:** list at 0x5fa038, record +4 first and +6 last block (256 bytes each), +8 its copy in memory. Regions 6 (0x3540-0x3aa0) and 7 (0x3aa0-0x4000) hold the player being drawn, in turn. They lie over the end of region 1 (field) and over 3, 4 and 5, so the game keeps copies of those (region 2 is the copy of what region 1 has above 0x3540) and sends them back in every frame, 1.3 MB: 0x4083a0 takes the memory, 0x4084e8 reads it back from the chip, 0x3cc598 and 0x38e998 send it. It copies whole regions; the pictures in them need 0.15 to 0.38 MB.
+- **A player's pictures:** 0x4306f8(list, region, player + 0x1124, detail, ...) sends about 60 pieces a player in every frame, 2.9 MB for 14 players, one after the other from the region's start. A quarter to a third of the pieces are already there from two players before.
+- **Drawing layers:** 0x553654 + number x 0x7c, name first (SKY 0, FIELD 1, BALL 10, PLAYERS 11, ...), +0x10 called when it starts, +0x18 the region to send back first. 0x3cbd20(layer) and 0x3cbd88(layer) give the place to write in its two command lists.
+- **Replay:** 0x55635c, 298 moments of 2,472 bytes.
+
 ## Still open
 - Leap phase 9.
 - The rest is listed at the end of rules.md.
