@@ -3,7 +3,7 @@
 D-pad after a play: up, down, left, right. The whole team joins in. The left stick stops a dance. Player state 0x50 (empty in the game) is "dancing"; see moves/README.md."""
 import os, struct, sys
 H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[p for p in (H,H+'/../../world/tools') if p not in sys.path]
-OFF=0xFF000; CODE=0x49b218; ROOM=1568; DATA=CODE+ROOM-32; STATE=0x50; ROW=0x4da358+24*STATE; CALL=0x1e7e78; GROUP=0x0b; TABLE=0x54e1e8
+OFF=0xFF000; CODE=0x49b218; ROOM=1568; DATA=CODE+ROOM-32; STATE=0x50; ROW=0x4da358+24*STATE; HELD=0x20; HROW=0x4da358+24*HELD; CALL=0x1e7e78; GROUP=0x0b; TABLE=0x54e1e8
 PHASES=1<<4      # phases of play in which it works, one bit each (4: the play is over)
 HI=(DATA+0x8000)>>16; LO=(DATA&0xffff^0x8000)-0x8000; MASK=LO+16      # DATA: last button of each of 16 pads, a byte each; then PHASES
 SOURCE=f"""
@@ -57,6 +57,14 @@ lbu t1,1(s1)
 lbu t2,1(s0)
 bne t1,t2,next             # other team
 lw a1,0x34c(s1)
+li t2,{HELD}
+move t0,a1
+held:                      # a two-player tackle anywhere in the list of states: it can't be picked up again after a dance
+lbu t1,0(t0)
+beq t1,t2,next
+addiu t0,t0,4
+bne t1,zero,held
+nop
 lbu t1,0(a1)
 li t2,0x47
 beq t1,t2,next             # in a scene
@@ -152,6 +160,34 @@ ld ra,0(sp)
 ld s0,8(sp)
 jr ra
 addiu sp,sp,32
+again:                     # start of state HELD: its clip's number is written only when the tackle begins. With no number, return 1: the game drops the state and starts the next one
+lw t0,0x42c(a0)
+li t1,-1
+beq t0,t1,drop
+nop
+j 0x318810
+nop
+drop:
+jr ra
+li v0,1
+"""
+# A finger cue (script word 0xc013) leaves its hand clip's number in the player's bytes 0x42c-0x42e. The game also keeps there the number of the
+# move a player must do next, so a cue could swap it for a move that isn't there: the game then searches it forever (a freeze). See also `held` and `again`.
+KEEP=0x27b0c0; CUE=0x25bad0      # room: 0x27b0c0-0x27b0f3; the one place that runs finger cues
+KEEPER="""
+addiu sp,sp,-32
+sd ra,0(sp)
+sd s0,8(sp)
+sd s1,16(sp)
+move s0,a0
+jal 0x26a778
+lw s1,0x42c(a0)            # before the cue
+sw s1,0x42c(s0)            # and back
+ld ra,0(sp)
+ld s0,8(sp)
+ld s1,16(sp)
+jr ra
+addiu sp,sp,32
 """
 def code():
     from asm import asm
@@ -163,10 +199,12 @@ def code():
 def writes(phases=PHASES):
     """{address: word} for the whole patch"""
     w,lab=code(); d={CODE+4*i:x for i,x in enumerate(w)}; d.update({DATA+4*i:0 for i in range(4)}); d[DATA+16]=phases
-    d.update({ROW:0x2e6850,ROW+4:lab['busy'],ROW+8:lab['update'],ROW+12:0x2c2d38,ROW+16:0x2c2d48}); d[CALL]=3<<26|lab['trig']>>2; return d
+    d.update({ROW:0x2e6850,ROW+4:lab['busy'],ROW+8:lab['update'],ROW+12:0x2c2d38,ROW+16:0x2c2d48}); d[CALL]=3<<26|lab['trig']>>2; d[HROW]=lab['again']
+    from asm import asm
+    k=asm(KEEPER,KEEP); assert len(k)<=13; d.update({KEEP+4*i:x for i,x in enumerate(k)}); d[CUE]=3<<26|KEEP>>2; return d
 def patch(b):
     g=lambda a:struct.unpack_from('<I',b,a-OFF)[0]
-    assert g(CALL)==3<<26|0x1e7540>>2 and g(ROW)==0x2c2d38 and g(ROW+8)==0x319188,'the program is not the one this was written for'
+    assert g(CALL)==3<<26|0x1e7540>>2 and g(ROW)==0x2c2d38 and g(ROW+8)==0x319188 and g(HROW)==0x318810 and g(CUE)==3<<26|0x26a778>>2,'the program is not the one this was written for'
     for a,w in writes().items(): struct.pack_into('<I',b,a-OFF,w)
 def files(read):
     from terf import Terf; from pack import terf_replace; from huff import unpack
