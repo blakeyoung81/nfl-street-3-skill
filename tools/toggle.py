@@ -71,7 +71,7 @@ beq s0, zero, done
 nop
 lw t0, 0x1c(s0)
 lw t1, 0x14(s0)
-lw t2, 0x44(s0)
+lhu t2, 0x44(s0)           # 16 bits: rows. The next 16 count removed rows (a created team that was unloaded); reading both ran through all of memory
 lw t3, 0x20(s0)
 beq t0, t9, teams
 lui t4, 0x5941

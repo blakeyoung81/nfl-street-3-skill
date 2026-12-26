@@ -76,6 +76,14 @@ State 9 only starts a clip: its every-frame routine says "finished" at once. A m
 ## Skin
 A DMF model (`dmf.py`) has 75 named bones. Its palette is a list of u32: weight (u16, 0x1000 = all), other bone, bone. So each point follows two neighbouring bones, in steps of 0.05 to 0.1. *File.* *Live:* seen up close with arms overhead, deep knee bends and high knees, both the original bodies and our detailed ones bend cleanly at elbows, shoulders and knees, so the weights need no repair. Which space the points are in, and the routine that mixes the matrices, are not worked out.
 
+## Hands
+- Each hand has 17 joints of its own: wrist, little finger 4, ring 3, middle 3, index 3, thumb 3. Skeletons are entries 59 (right) and 60 (left). *File.*
+- Hand banks: 79 (right, group 2) and 80 (left, group 3), 393 frames and 12 clips each. Loaded in a match. A frame is 2 bytes, then 17 x 3 plain s16 angles (104 bytes): no position or turn, unlike body frames. *File.*
+- The third angle curls a finger: more is tighter on the right hand, less on the left. *File, drawn as a stick figure.*
+- A player has two finger tracks a hand: controls at +0xff0 (12 bytes a hand), tracks at +0x1008 (0xf8 a hand), +0x11f8 (0x194 a hand); the hand clip and variant are bytes +0x42c, +0x42d. *Code.*
+- Script command **0xc013** takes two values, the hand and the clip, and starts that hand's group (0x26a778, then 0x26a6c8). *Code. Not tried in the game yet.*
+- No readable script in banks 65-76, 83 and 84 uses it. *File.* In one match, looked at between plays, all 14 players had empty finger tracks, so the fingers kept one shape. *RAM.* Other code that starts group 2 (0x269990, 0x269cb0) may still move them at other times.
+
 ## Making a new move
 1. Get motion from anywhere with a skeleton. NVIDIA's Kimodo writes one from a sentence; its bodies face the same way as the game's.
 2. Fit it to joints 0-25, keeping knees and elbows to one axis, and solve the legs so the feet stay where they were.
