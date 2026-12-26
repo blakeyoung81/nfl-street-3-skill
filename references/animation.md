@@ -75,6 +75,16 @@ State 9 only starts a clip: its every-frame routine says "finished" at once. A m
 
 **Free groups** (no clips, usual chooser) include 0x0-0x9, 0xb-0x15, 0x17, 0x1a, 0x1b, 0x1d, 0x40, 0x41, 0x57-0x5a, 0x65-0x69, 0x6c-0x73, 0x88-0x8e. *RAM.* Check that no code starts one before using it.
 
+### The pose, frame by frame, and adding to it
+Read in the program unless marked; yards, and 2^24 to a turn in the player record, 65536 to a turn in the pose.
+- 0x1e8218 does every player: moves his tracks on, lists tracks with their shares (0x3b30e0, two entries per track: this stored pose and the next), mixes them (0x1f2180 -> 0x39dfe8), takes the clip's own travel (0x3b3440, 0x3b36a0) and writes the hips' angles (0x39e2d8). Head, eyes and hands come afterwards (0x26bc88), then the matrices (0x42d688).
+- **The last call for each player, at 0x1e8434, goes to 0x1e7788, which is empty.** a0 = player, a1 = figure, fp = player number + 1. The pose is complete there and is written anew every frame, so a layer of your own goes in here and never piles up.
+- Figure (record +4): +0x38 hips x, y (up), z; +0x50 the hips' own turn on top of the player's facing; +0x60 pointer to 3 x s16 per joint; +0x64 matrices; +0x68 skeleton. The hips' place is not turned by +0x50. *RAM for the angle order and place, Code for the turn.*
+- Axes of a figure: z ahead, x to his left, y up. Joint turn = Rz * Ry * Rx (*RAM*). Hips: x plus leans ahead, z minus leans left. Joints 0 hips, 1-4 right leg, 5-8 left leg, 9-11 spine, 12 neck, 13 head.
+- Moving the hips by lean x their height keeps the feet in place. Bending both legs: the knee takes twice what the hip and the ankle give.
+- Running is group 0x4a (0x2a9dd8), sideways and backward 0xa0 (0x2ad258): two clips of neighbouring speeds, mixed by speed, with cycle length from the same table (0x2aad00; rows of 12 bytes: cycle length at +0x18, speed at +0x1c). **A new running clip needs the stride of its row, or the feet slide.**
+- `fluid/round3.py` in the game folder uses all this: lean, hips toward the run, follow-through, soft landings, reaction to hits. *Checked by calculation, not Live.*
+
 ## Skin
 A DMF model (`dmf.py`) has 75 named bones. Its palette is a list of u32: weight (u16, 0x1000 = all), other bone, bone. So each point follows two neighbouring bones, in steps of 0.05 to 0.1. *File.* *Live:* seen up close with arms overhead, deep knee bends and high knees, both the original bodies and our detailed ones bend cleanly at elbows, shoulders and knees, so the weights need no repair. The exception is an upper arm twisted far past what the game's moves do (see "Making a new move"). The routine that mixes the matrices is not worked out.
 
