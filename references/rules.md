@@ -174,12 +174,18 @@ Tables: TKPT, TPCC trick points; PORC, PBOR what makes the overall rating; POSG,
 All EA formats. Each kind below except the films was opened with vgmstream (ps2-tools.md).
 | File | Holds |
 |---|---|
-| MUSIC.DAT | 15 songs, stereo, 22 kHz. Entry 0 decoded whole: 3:27 |
+| MUSIC.DAT | 15 songs, stereo, 22,050 Hz, EA-XA version 1. Plain TERF, nothing packed, in no QKL |
 | CHATDATA.DAT | 899 entries: speech (EA MicroTalk), plus the scripts that choose lines (entries 1-3) |
 | UISOUND, FIELDSFX, AMBBANK | Menu, field and crowd sounds |
 | MOVIEDAT.DAT | 16 films (MPCh); sound is EA ADPCM R2, and `tools/film.py` writes it (layout.md 13) |
 
-vgmstream only reads. **Putting new music in needs an encoder for EA-XA**, not written.
+**New songs.** `tools/songs.py` reads and writes them; `tools/eaxa.c` is the decoder and encoder. The decoder gives the same samples as vgmstream on all 15 songs. *Not yet heard in a running game.*
+- A song is chunks: `SCHl` header, `SCCl` number of blocks, `SCDl` blocks, `SCEl` end. Keep the headers and block lengths of the song you replace, and give the new one exactly the same number of samples: then every size on the disc stays.
+- `SCDl` body: u32 samples, u32 offset per channel. At 8 + that offset + the chunk's own 8 bytes: **the last two samples (s16, newest first), then** 15 bytes for every 28 samples: filter << 4 | shift, then 28 four-bit values, high half first. The two samples are only roughly what the decoder had; write the exact ones so that every way of reading agrees.
+- Filters: A = 0, 240, 460, 392; B = 0, 0, -208, -220. sample = (value * 2^(20 - shift) + A * last + B * the one before + 128) >> 8.
+- Names are in `TEMPLATE.DAT` entry 2, table **EATX**: SNID number, SNTI title, SNAL album, SNAR artist, 49 characters each. SNID n is MUSIC.DAT entry n-1 (two songs' lengths fit). FE.QKL copies only that archive's header and entry 5, so the names have no second copy.
+- A table's checksum sits at the start of the next table. The disc's own value after GOPT is wrong, so correct only the one for the table you changed.
+- The credits (STREAMED.DB) name the songs too.
 
 ## Not worked out
 - States marked *guess*, and 0x60.

@@ -22,6 +22,8 @@ P/moves/tools/animw.py	tools/animw.py
 P/moves/tools/dances.py	tools/dances.py
 P/intro/film.py	tools/film.py
 P/graphics/names.py	tools/names.py
+P/music/songs.py	tools/songs.py
+P/music/eaxa.c	tools/eaxa.c
 P/map/dbdump.py	tools/dbdump.py
 P/map/plays.py	tools/plays.py
 P/team/tdb.py	tools/tdb.py
