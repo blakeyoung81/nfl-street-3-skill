@@ -181,6 +181,11 @@ Clips have the ball in the right hand. +0x344 = 1 means it is in the left: the r
 - Clip groups: juke 0x16 and 0xb3, spin 0x9a, tackle try 0x44. 0x3b41c8(share, track + 0x4c) sets how long a clip lasts against its normal time; the same call twice changes nothing.
 - 0x277c88 is how many frames a computer player on Normal needs to notice what the ball does (12; Easy 20; hardest 6).
 - 0x325990 runs the camera during a play; 0x325d10 eases its distance.
+- A spin comes from holding the juke button 8 frames (byte at 0x54f59c); state 0x23 then waits up to 8 more while the button stays down (0x2e75f4). A juke comes from letting go and starts on the next frame.
+- **Fades between animations:** 0x3b4b00 starts every new group with a fade over 10 frames. The list of special changes in the clips (46 of them, *RAM*) only sets other lengths or an in-between clip; none is a hard cut. 0x3b5c60 moves a fade one step, evenly: +0 now, +4 end, +0xc start, +0x10 frames.
+
+**Out of bounds** (*Code*): 0x35f4e8 takes the feet, not the middle of the player, and adds 0.075 yards. 0x366030 then calls him out past the side line (*g_match* +0xd0) or end line (+0xd8), **unless a wall panel (table 15) is within 1 yard and beside him** (0x364838). So a side panel must reach past the end wall, or a runner pressed into the corner is out.
+**Solids are all boxes, posts or balls**, one each (*RAM*). Players are posts 0.45 yards thick, so a runner's middle stops 0.45 before a wall.
 
 **Controls** (*Code*): 0x283f38 is the ball carrier's, 0x284098 the controlled defender's. Both first call 0x283800, which fills a 0x68-byte record: +4, +8 the left stick (right and up positive), then a bit an action from +0x5c. Actions 11, 15 and 16, the fourth shoulder button (held, pressed), are read by neither of the two, so that button is free there.
 
