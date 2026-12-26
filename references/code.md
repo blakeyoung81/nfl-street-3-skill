@@ -84,10 +84,19 @@ Code unless marked; frames are sixtieths of a second.
 - **Any touch at speed is a stumble** (state 0x3a), whatever the angle: the test before it is the call at 0x1fe488.
 - **Seen in a running game** (same saved moment, with and without a patch): the stick held at 35, 50 or 65 degrees from straight on against the side of a big square solid leaves the runner standing still for good. Without turbo the feet leave the ground 10 frames after the press and a landing holds 18; a 90 degree cut takes 15.
 - **Outer corners stick too.** At the corner of a box the contact alternates between its two sides, and the second pushes him back along the first. A turned object built from two overlapping boxes also has a real notch between them, where he stops.
-- The stick snaps to straight when it is within about 20 degrees of an axis (seen at 20: straight; at 35: not).
+- **The stick snaps to straight** within 17 degrees of an axis: 0x3bd158 gives each axis its own dead zone of 0.3 (binding +8, 1/(1 - 0.3) at +0x10; the left stick is numbers 21 and 22) before 0x283980 turns the pair into a direction. Other directions are bent toward the axis, by up to 21 degrees at four fifths of a full push, and a full slanted push counts as 0.82. *Code and processor model.*
 - **Cuts:** 0x35b770 multiplies speed-up by 1.35 less a loss that grows with the turn, up to 0.6 for agile and 0.5 for clumsy players (constants at 0x35bd14, 0x35bd20, 0x35bd28, worked out once at start into 0x556280, 0x556284 and 0x556288, so a saved state keeps the old ones). The body turns at most 8 degrees a frame (0x550530).
 - **After switching player** the new one ignores the controller for 10 frames (byte 0x54f588). The same byte is also a look-ahead in frames in 0x281ac0, which picks a player.
 - A wall run may start 0.15 s after the grab (0x54fc60).
+
+### One step of the match, and what it costs
+From running the code of saved live moments in a processor model (`fluid/bench/` in the game folder, checked against saved joint matrices, which came out equal). About 0.5 to 0.64 million instructions and 10,000 cache misses a step.
+- **Order** (0x279360, once per sixtieth): controllers read (0x3bd4e8 stores, 0x3bd598 hands out), then 0x278ee8: 0x278f88 decisions and states, 0x2790b8 animation, 0x278ff0 movement and ground, 0x279030 touching, loose bodies and cloth, 0x2790f8, last the camera 0x322d28. A press is used in the step that reads it; what delay there is comes after, in drawing. When a frame is late, whole steps are repeated, each reading the controller again.
+- **Shares:** animation 19 to 31%, decisions 19 to 30%, movement 19 to 29%, touching 19 to 24%. Pairs of players (0x1ee6d8) are only 3 to 5%: sorting them would not pay.
+- **Ground under a player:** 0x203dd8 walks a tree, then asks 0x203ca8 for each triangle of the leaf; the first hit wins. This was 11% of a step, because of 11 small calls per triangle.
+- **Buttons:** 0x2c3c58 works out 19 records of 0x74 bytes through 0x2c3418, 8% of a step, nearly all for controllers nobody holds.
+- **Play camera:** 0x31f2f8 for each of 4 views (record from 0x322d08; +0xa8 what it follows, +0x2c wanted place, +4 place, +0x44 speed, +0x5c share of the distance per frame, usually 0.1). 0x3baa38 lets the speed grow slowly, so on a cut it drifts on the old way for about 20 frames.
+- `fluid/round4.py` changes the last four: same result for ground and buttons (all of memory equal over 60 steps in each of five moments, 5 to 10% less time by estimate), a round dead zone, and a critically damped spring for the camera. *Not Live.*
 
 ### Wall moves on a panel (table 15)
 `0x2915f8` takes a player and a move group, starts at a random clip of the group and tries each in turn. Code, with the limits read from RAM. A panel is accepted when:
