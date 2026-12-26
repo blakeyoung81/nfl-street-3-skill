@@ -412,3 +412,12 @@ Scripts: `rosters/build.py` and `rosters/toggle.py` in the mod project.
 - `graphics/lamps.py` reads the sets; `graphics/lit.py` draws posed players on a field with them, without the game.
 - The call at 0x399c48 (it asks for the field's number just before the set is chosen) is a good place to rewrite a set once per match. The set stays changed in memory, so write the original numbers back for the original field too.
 - A lamp can light players for free: raise the ground triangle's three numbers under it and tint them. The scenery's own glow shapes (materials with flag bit 29) show where the lamps are.
+
+## 18 Player shadow, screen color and haze
+*Code, numbers read from the program; not yet changed and seen in a game unless marked.*
+- **The player's shadow already points away from the sun.** It is one flat picture on four corners, shaped every frame by 0x1ea970 from the body and the direction of one light. In a light set: +0x10 number of shadows (1), +0x14 kind (1 = follows a light), +0x18 red, green, blue and strength (0.4 on Georgia to 0.7 on Ohio), +0x28 which light (3, the sun, on all ten). Up to four more pieces go up walls (0x1eafb8). Drawn by 0x3a4488 and 0x3a4818.
+- **A color over the whole picture, per field:** 0x4d6d08 + 4 x field: r, g, b, strength of 255. 0x4d6d30 + 4 x field: 0 = blend toward the color, 1 = push away from its opposite, which adds contrast. Set at match start by 0x272308, drawn by 0x391630 (0) and 0x3917e8 (1) as one see-through layer; strength 0 turns it off (Michigan, California, Illinois, Texas). New York and Ohio have 20%. Drawings made outside the game leave this out unless you add it.
+- **Haze:** 0x3a5c30 gives a field's record: near, far, kind (2), share, color. Kind 2: clear part = (65535 - near x share)/65536 + far x (1 - 0.75 x share)/65536 / distance. **But the drawing set up in 0x3a59f8 has haze off:** its flags are 0x40008 and 0x4020a, and only the fog cheat (0x2b) uses 0x40009 and 0x4020b and its own numbers. That fog was seen in a match (*Live*). Which shapes this covers was not traced.
+- The share is also handed to the lamp glows as 1 - share (0x32acb0).
+- **Added fields get all of this from the field they borrow** (number at 0x56b3e0), so one built on Georgia gets its 10% yellow-green (174, 187, 125).
+- No original field has a lamp glow in table 8 of its solids. Their lamp light is see-through shapes in the scenery.
