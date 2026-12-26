@@ -131,6 +131,9 @@ Results in the backyard with X:
 - `GRTI` type (0 hat, 1 eyes, 5 wrist, 6 glove, 7 sock, 8 shoe, 9 shirt, 10 pants, 11 chain, 12 medallion), `GEID` number within the type (what the player's `PHAT`, `PEWR`, `PWRT`, `PSHO`, `PJCT`, `PMED` hold), `GPKY` key over the whole table, `GRSI` model kind, `GBST` texture name, `GRNM` shown name.
 - Edit menus list every row of a type (0x133ef0). A row without an `LGER` row counts as open (0x22da60).
 - Most textures are found by name: `PLATEX_<GBST>_<slot>`, slots HAT, EYE, WRIST, SHOE, LOWERSHIN and so on (built at 0x1f7348). The name number is `h = h*base + letter`, upper case, 32 bits, base in the archive's `HSH1` part at +20.
+- **A player's own head and face go by name** (0x230a98, *Code*). For `PRTY` 0 or 2 with `PRFC` 255 the name is `PLNA` + `PFNA`, capitals, letters A to Z only, at most 27; any other `PRFC` gives `GEN%03d`. Then `HEAD_MODEL_<name>_2700` in PLAFACE, `PLATEX_FACE_<name>` in PLATEX, `HAIR_MODEL_<name>_2700` and `_1500` (with `HAT` before the number under a hat). No own hair: the generic hair for `PHAR` and the head shape. No face: `PLATEX_TEMPLATE_FACE`. So a new face needs a head model and one picture.
+- **What makes heads differ** (*Code* and files: decoded and drawn for 4 players). Group 0 of a head file is the same plain face in all of them, 710 points. Group 1 holds the difference: per packet, at address 1, x y z steps and the point's number inside the packet; at address 2 the same for normals. Groups 159 and 160 are the same pair for the far model. Rewriting the steps in place gives a new head. Points that belong to the neck, throat and back of the head are in other bones' space: leave them alone.
+- **Face picture:** 256x128, 8 bit. Face in the middle, ears beside it, eyeball top left, teeth bottom left. The front view of the head gives a head point for each picture point, so a front portrait can be laid on it. Eye centers in head units: x 1170, y 1940. The eyes are real holes with eyeballs behind them.
 - **Chains and medallions go by number instead** (0x1f8308): chain picture `0x3b7e + chain`; medallion `0x3b87 + 2*(medallion-1)`, +1 with a platinum chain (2, 4, 6, 8); `0x3656` without one. Model (0x1f9188): PLAJEWEL, 336 entries for each chain shape, 24 for each medallion shape. Medallions from 13 up share one plate: symbol on the upper two thirds, stones for the rim below.
 - `GRSI` to hat style: 0x1f8120. 0x1f7a10 switches body parts and skips kinds above 43. Only styles 15 and 16 hide the hair (0x1f88c0).
 - The seven head shapes of a hat are nearly one straight-line change of the first (typical error under 100 units of a 6,500 wide head, 190 for shape 2), so a new hat can be made once and moved to the others.
@@ -321,7 +324,7 @@ All in `TEMPLATE.DAT`. Entry 2 is what the game runs on; its tables are live in 
 |---|---|
 | `PLAY` | One row per player: `PGID` id, `TGID` team, `PPOS`, `PJEN` number, ten skills, `POVR`, looks as in section 11, `PSXP` portrait (498 is a blank face) |
 | `DCHT` | Depth chart: `PGID`, `TGID`, `PPOS`, `ddep` |
-| `TEAM` | `TDNA` name on screen, `TLNA` city, `TLGL` logo, `TORD` place in lists, `TTYP` type, `TVIS` open, `TROF`, `TRDE`, `TROV` ratings |
+| `TEAM` | `TDNA` name on screen, `TLNA` city, `TLGL` logo (the entry number in both `UIS_TMLO`, 128x128, and `UIS_BNRT`, 128x64 lying on its side; 8 bits, 173 entries, 170 and 171 are 1P and 2P), `TORD` place in lists, `TTYP` type, `TVIS` open, `TROF`, `TRDE`, `TROV` ratings |
 
 Teams 1-32 are the league, 34 the legends, 36-43 the divisions. The team card shows only the name and logo. (Live)
 
