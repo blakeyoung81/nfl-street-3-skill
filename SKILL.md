@@ -13,6 +13,7 @@ Everything here is about the US disc, SLUS-21482, checksum `E31B62CC`. Almost ev
 | Moves, tricks, plays, Gamebreakers, difficulty, cheats, databases, sound | [references/rules.md](references/rules.md) |
 | What the code does: walls, leaps, player record, states, animation tracks | [references/code.md](references/code.md) |
 | Skeletons, the animation format, how a move is picked, adding new moves | [references/animation.md](references/animation.md) |
+| Scenes with the players before, during and after a match: camera, moves, speech cue | [references/scenes.md](references/scenes.md) |
 | Which script does what, and how to run it | [references/tools-here.md](references/tools-here.md) |
 | Running, testing and patching in PCSX2, sharper art, button hook | [references/emulator.md](references/emulator.md) |
 | Working out an unknown format, changing the program, building a disc | [references/reverse-engineering.md](references/reverse-engineering.md) |

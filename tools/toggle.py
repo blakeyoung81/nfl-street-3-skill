@@ -2,10 +2,13 @@
 
 Runs right after the game reads controller 1. On a fresh press at the main menu (not on the screens after it, where a team list may be open) it finds the live
 tables and gives every PLAY, DCHT and TEAM row of the 32 teams and 8 division teams the right hidden bits for the other year (see build.py).
-The quick game settings list every team with no test at all, so that list gets the test for the hidden type too."""
+
+On the Quick Game settings page both years of every team are in the list, one after the other: Right goes from Steelers '26 to Steelers '06 and then to the next team, for each side alone.
+The two ids differ by 128, and a match runs with either. The page's own functions do the work: 0x11f950 and 0x11f978 ask for the team before and after, 0x11f86c for a name, which gets '06
+behind it for an original team."""
 import os, struct, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(H) + '/world/tools']
-OFF = 0xFF000; HOOK = 0x3DC14C; LIST = 0x234124; AT, ROOM = 0x464290, 1396; MENU = 0x1425A0; BUTTON = 0x01            # SELECT; 2 is L3, 4 is R3 (first button byte, 0 = pressed)
+OFF = 0xFF000; HOOK = 0x3DC14C; PREV = 0x11F950; NEXT = 0x11F978; NAME = 0x11F86C; AT, ROOM = 0x464290, 1396; MENU = 0x1425A0; BUTTON = 0x01            # SELECT; 2 is L3, 4 is R3 (first button byte, 0 = pressed)
 CODE = """
 addiu sp, sp, -48
 sd ra, 0(sp)
@@ -178,42 +181,113 @@ ld s1, 16(sp)
 ld s2, 24(sp)
 jr ra
 addiu sp, sp, 48
-list:                      # the quick game's team list asks for every team in order; leave out type 17, as the other lists do
-bne a3, zero, order
+after:                     # a1 team id -> v0 the one after it: the other year of the same team first
+addiu sp, sp, -32
+sd ra, 0(sp)
+sd s0, 8(sp)
+sd s1, 16(sp)
+lui s1, 0x13
+ori s1, s1, 0xe268
+jal kind
+move a0, a1
+move s0, a1
+beq t7, zero, walk
+andi t2, s0, 128
+beq t2, zero, out          # the year that is on comes first (ids under 128), then the other
+addiu s0, s0, 128
+addiu s0, s0, -256
+walk:                      # the game's own next or previous, past the teams of the other year
+move a1, s0
+.word 0x0220f809           # jalr s1
+move a0, zero
+jal kind
+move a0, v0
+move s0, v0
+beq t7, zero, out
+andi t2, s0, 128
+bne t2, zero, walk
+lui t0, 0x13
+ori t0, t0, 0xe2c0
+bne s1, t0, out
 nop
-j 0x22a1a0                 # a plain look-up by team id
-nop
-order:
-addiu sp, sp, -64
-sd ra, 48(sp)
-li t2, 6
-sw t2, 0(sp)
-lui t2, 0x5059
-ori t2, t2, 0x5454
-sw t2, 8(sp)               # TTYP
-lui t2, 0x4d41
-ori t2, t2, 0x4554
-sw t2, 12(sp)              # TEAM
-li t2, 3
-sw t2, 16(sp)
-li t2, 17
-sw t2, 24(sp)
-lui t2, 1
-ori t2, t2, 6              # is not
-sw t2, 32(sp)
-jal 0x22a1a0
-move t0, sp
-ld ra, 48(sp)
+addiu s0, s0, 128          # backwards, a team shows its other year first
+out:
+move v0, s0
+ld ra, 0(sp)
+ld s0, 8(sp)
+ld s1, 16(sp)
 jr ra
-addiu sp, sp, 64
+addiu sp, sp, 32
+before:
+addiu sp, sp, -32
+sd ra, 0(sp)
+sd s0, 8(sp)
+sd s1, 16(sp)
+lui s1, 0x13
+ori s1, s1, 0xe2c0
+jal kind
+move a0, a1
+move s0, a1
+beq t7, zero, walk
+andi t2, s0, 128
+beq t2, zero, walk
+nop
+beq zero, zero, out
+addiu s0, s0, -128
+kind:                      # a0 team id -> t7: has two years (1-32, 36-43, with or without 128)
+andi t4, a0, 127
+addiu t5, t4, -1
+sltiu t7, t5, 32
+addiu t5, t4, -36
+sltiu t5, t5, 8
+or t7, t7, t5
+sltiu t5, a0, 256
+jr ra
+and t7, t7, t5
+name:                      # a0 team id, a1 where the name goes
+addiu sp, sp, -32
+sd ra, 0(sp)
+sd s0, 8(sp)
+sd s1, 16(sp)
+move s0, a0
+jal 0x13e1d8
+move s1, a1
+jal kind
+move a0, s0
+beq t7, zero, named
+li t1, 0x27
+look:
+lbu t0, 0(s1)
+beq t0, t1, named          # it says '26 already
+nop
+bne t0, zero, look
+addiu s1, s1, 1
+li t0, 0x20
+sb t0, -1(s1)
+sb t1, 0(s1)
+li t0, 0x30
+sb t0, 1(s1)
+li t0, 0x36
+sb t0, 2(s1)
+sb zero, 3(s1)
+named:
+ld ra, 0(sp)
+ld s0, 8(sp)
+ld s1, 16(sp)
+jr ra
+addiu sp, sp, 32
 held:
 .word 0
 """
-LISTLEN = sum(1 for l in CODE[CODE.index('\nlist:') + 1:CODE.index('\nheld:')].splitlines()[1:] if l.split('#')[0].strip() and not l.split('#')[0].strip().endswith(':'))
+def lines(s): return [x for x in (l.split('#')[0].strip() for l in s.strip().splitlines()) if x]
+def where(label):
+    n = 0
+    for l in lines(CODE):
+        if l == label + ':': return AT + 4 * n
+        n += not l.endswith(':')
 def code(previous, word):
     from asm import asm, hi, lo
-    n = len(asm(CODE.replace('PREVIOUS', '0').replace('BUTTON', str(BUTTON)).replace('HELDHI', '0').replace('HELDLO', '0').replace('MENUHI', '0').replace('MENULO', '0').replace('WORDHI', '0').replace('WORDLO', '0'), AT))
-    held = AT + 4 * (n - 1); s = CODE
+    held = where('held'); s = CODE
     for k, v in (('PREVIOUS', previous), ('BUTTON', BUTTON), ('HELDHI', hi(held)), ('HELDLO', lo16(held)), ('MENUHI', hi(MENU)), ('MENULO', lo16(MENU)), ('WORDHI', word >> 16), ('WORDLO', word & 0xffff)): s = s.replace(k, str(v))
     c = asm(s, AT); assert 4 * len(c) <= ROOM, 4 * len(c); return c
 lo16 = lambda a: (a & 0xffff) - (0x10000 if a & 0x8000 else 0)
@@ -222,7 +296,9 @@ def patch(elf, original):
     g = lambda b, a: struct.unpack_from('<I', b, a - OFF)[0]
     assert elf[AT - OFF:AT - OFF + ROOM] == original[AT - OFF:AT - OFF + ROOM], 'something else now uses the space for the year switch'
     w = g(elf, HOOK); assert w >> 26 == 3; c = code((w & 0x3ffffff) << 2, g(elf, MENU)); struct.pack_into(f'<{len(c)}I', elf, AT - OFF, *c); struct.pack_into('<I', elf, HOOK - OFF, 3 << 26 | AT >> 2)
-    assert g(elf, LIST) == 0x0c08a868, 'something else changed the team list'; at = AT + 4 * (len(c) - 1 - LISTLEN); struct.pack_into('<I', elf, LIST - OFF, 3 << 26 | at >> 2); return 4 * len(c)
+    for at, was, to in ((PREV, 0x13E2C0, 'before'), (NEXT, 0x13E268, 'after'), (NAME, 0x13E1D8, 'name')):
+        assert g(elf, at) == 3 << 26 | was >> 2, f'something else changed the Quick Game settings at {at:#x}'; struct.pack_into('<I', elf, at - OFF, 3 << 26 | where(to) >> 2)
+    return 4 * len(c)
 if __name__ == '__main__':
     import capstone
     b = open(os.path.expanduser('~/ps2-tools/work/SLUS_214.82'), 'rb').read(); e = bytearray(b); print(patch(e, b), 'of', ROOM, 'bytes; menu word', hex(struct.unpack_from('<I', b, MENU - OFF)[0]), 'hook was', hex(struct.unpack_from('<I', b, HOOK - OFF)[0]))
