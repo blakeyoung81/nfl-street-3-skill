@@ -1,0 +1,165 @@
+"""New dances for NFL Street 3: puts them in ANIMDATA 74 and adds the D-pad control for them.
+  files(read) -> {'DATA/ANIMDATA.DAT': bytes}      patch(program) changes the game program (a bytearray) in place, same length
+D-pad after a play: up, down, left, right. The whole team joins in. The left stick stops a dance. Player state 0x50 (empty in the game) is "dancing"; see moves/README.md."""
+import os, struct, sys
+H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[p for p in (H,H+'/../../world/tools') if p not in sys.path]
+OFF=0xFF000; CODE=0x49b218; ROOM=1568; DATA=CODE+ROOM-32; STATE=0x50; ROW=0x4da358+24*STATE; CALL=0x1e7e78; GROUP=0x0b; TABLE=0x54e1e8
+PHASES=1<<4      # phases of play in which it works, one bit each (4: the play is over)
+HI=(DATA+0x8000)>>16; LO=(DATA&0xffff^0x8000)-0x8000; MASK=LO+16      # DATA: last button of each of 16 pads, a byte each; then PHASES
+SOURCE=f"""
+trig:
+addiu sp,sp,-64
+sd ra,0(sp)
+sd s0,8(sp)
+sd s1,16(sp)
+sd s2,40(sp)
+move s0,a0
+lbu a0,8(s0)
+sltiu t1,a0,16
+beq t1,zero,out            # no pad: a computer player
+lui s1,{HI}
+addu s1,s1,a0
+jal 0x285150               # the pad's list of button values
+nop
+li t0,1
+look:
+lw t1,0(v0)
+bne t1,zero,got
+addiu v0,v0,4
+addiu t0,t0,1
+slti t1,t0,5
+bne t1,zero,look
+nop
+li t0,0
+got:
+lbu t1,{LO}(s1)
+sb t0,{LO}(s1)
+bne t1,zero,out            # still held
+nop
+beq t0,zero,out
+sw t0,24(sp)
+jal inphase
+nop
+beq v0,zero,out
+lw t0,24(sp)
+addiu t0,t0,{GROUP-1}
+sll t0,t0,8
+lui t1,0x8001
+ori t1,t1,{STATE}
+or t0,t0,t1                # state, group, restart, no flag
+sw t0,32(sp)
+lui t2,{TABLE+0x8000>>16}
+lw t2,{(TABLE&0xffff^0x8000)-0x8000}(t2)
+lw s1,0(t2)                # first player
+li s2,14
+mate:
+lbu t1,1(s1)
+lbu t2,1(s0)
+bne t1,t2,next             # other team
+lw a1,0x34c(s1)
+lbu t1,0(a1)
+li t2,0x47
+beq t1,t2,next             # in a scene
+li t2,{STATE}
+lw t0,32(sp)
+li a0,0
+bne t1,t2,push
+move a2,s1
+sw t0,0(a1)                # already dancing: change the dance
+jal 0x2c1dd8
+nop
+beq zero,zero,next
+nop
+push:
+addiu a2,sp,32
+jal 0x2c2410
+move a3,s1
+next:
+addiu s2,s2,-1
+bne s2,zero,mate
+addiu s1,s1,0x1520
+out:
+move a0,s0
+ld ra,0(sp)
+ld s0,8(sp)
+ld s1,16(sp)
+ld s2,40(sp)
+j 0x1e7540                 # what the call did before
+addiu sp,sp,64
+inphase:
+addiu sp,sp,-16
+sd ra,0(sp)
+jal 0x279498
+nop
+lui t1,{HI}
+lw t1,{MASK}(t1)
+bit:
+beq v0,zero,ready
+nop
+srl t1,t1,1
+beq zero,zero,bit
+addiu v0,v0,-1
+ready:
+andi v0,t1,1
+ld ra,0(sp)
+jr ra
+addiu sp,sp,16
+update:                    # every frame while dancing; 1 = finished
+addiu sp,sp,-32
+sd ra,0(sp)
+sd s0,8(sp)
+move s0,a0
+lw t1,0xc(s0)
+andi t1,t1,4               # set by event 0xc004 near the end of the clip
+bne t1,zero,stop
+nop
+jal inphase
+nop
+beq v0,zero,stop
+lbu a0,8(s0)
+sltiu t1,a0,16
+beq t1,zero,go
+nop
+jal 0x285150
+nop
+lw t1,0x20(v0)
+lw t2,0x24(v0)
+or t1,t1,t2
+beq t1,zero,go             # left stick at rest
+nop
+stop:
+li v0,1
+beq zero,zero,leave
+nop
+go:
+li v0,0
+leave:
+ld ra,0(sp)
+ld s0,8(sp)
+jr ra
+addiu sp,sp,32
+"""
+def code():
+    from asm import asm
+    w=asm(SOURCE,CODE); n=[l.split('#')[0].strip() for l in SOURCE.splitlines()]; n=[l for l in n if l]; at=CODE; lab={}
+    for l in n:
+        if l.endswith(':'): lab[l[:-1]]=at
+        else: at+=4
+    assert at<=DATA; return w,lab
+def writes(phases=PHASES):
+    """{address: word} for the whole patch"""
+    w,lab=code(); d={CODE+4*i:x for i,x in enumerate(w)}; d.update({DATA+4*i:0 for i in range(4)}); d[DATA+16]=phases
+    d.update({ROW:0x2e6850,ROW+4:0x2c2d40,ROW+8:lab['update'],ROW+12:0x2c2d38,ROW+16:0x2c2d48}); d[CALL]=3<<26|lab['trig']>>2; return d
+def patch(b):
+    g=lambda a:struct.unpack_from('<I',b,a-OFF)[0]
+    assert g(CALL)==3<<26|0x1e7540>>2 and g(ROW)==0x2c2d38 and g(ROW+8)==0x319188,'the program is not the one this was written for'
+    for a,w in writes().items(): struct.pack_into('<I',b,a-OFF,w)
+def files(read):
+    from terf import Terf; from pack import terf_replace; from huff import unpack
+    t=Terf(read('DATA/ANIMDATA.DAT')); r=t.raw(74); old=unpack(r,t.comp[74][1])[0] if t.comp[74][0]==5 else r; new=terf_replace(t,{74:bank(old)}); return {'DATA/ANIMDATA.DAT':getattr(new,'b',new)}
+def bank(old):
+    import numpy as np; from animw import add_groups
+    Z=np.load(H+'/../dances.npz'); names=[str(n) for n in Z['names']]
+    return add_groups(old,[(GROUP+i,[((0xff,)*4,4.0,0x8000,Z[n+'_ang'],Z[n+'_yaw'],Z[n+'_pos'])]) for i,n in enumerate(names)])[0]
+if __name__=='__main__':
+    w,lab=code(); print(len(w)*4,'bytes of',ROOM-32,{k:hex(v) for k,v in lab.items()})

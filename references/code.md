@@ -1,0 +1,189 @@
+# NFL Street 3: what the code does
+
+Read with Ghidra on 25 December 2026 (see [ps2-tools.md](ps2-tools.md)). Rules, moves, plays, tricks and tables are in [rules.md](rules.md). Program `SLUS_214.82` from the original disc; address = file offset + 0xFF000. Our own words and names only.
+
+How each part was checked:
+- **RAM**: also agrees with memory in save states from real matches.
+- **Code**: read in the decompiled code only.
+- ***Guess***: fits, not proven.
+
+**Nothing here was tested by changing the running game.** Try a patch on a test disc first.
+
+## Units
+- **Angles** are whole numbers, 2^24 for a full turn: 0x400000 = 90°, 46603.38 per degree. 0 is +x, 90° is +y. RAM.
+- Distances are yards. Many limits are compared as squares: 2.0 means 1.41 yards.
+
+## Two kinds of wall
+The game has two separate wall systems. This matters for every new field.
+
+| | Leap | Wall move |
+|---|---|---|
+| Starts | The jump button, live play | By itself near an edge, or as part of a jump, catch or dive |
+| Needs | **A solid.** Never looks at table 15 | **A wall panel** (table 15) |
+| Code | State 0x62 | `0x2915f8` picks the move |
+| Clips | Group 0xfa | Groups 0xc3-0xc5, 0xd2, 0xe0, 0xe4-0xe6, 0xeb, 0xed |
+
+The codes in layout.md section 5 (`c8`, `be`, `b0`, `aa`) fit the **leap**, clip by clip. So they show that the *solid* works and say little about the panel. That match is by clip number and tags; the state byte was not watched live. **Settled on the high school field's end wall:** holding X there gave state 0x62 with clips `c9`, `ad`, `ab`, group 0xfa, and threw the runner about 3 yards back onto the field; 0x24 and 0x3a never appeared. So the jump button uses the solid, not the panel (one test).
+
+### Leap off a solid (state 0x62)
+| Address | What |
+|---|---|
+| 0x302858 | Asks for a leap. 0x300238 allows it: play is live, +0x33c is 0, and not already in one of 22 states |
+| 0x301300, 0x301558, 0x301b60 | Enter, every frame, controller input |
+| 0x1fdf18 | A player touched a solid. Pushes them out, then reacts by state; for 0x62 and 0x1c it calls 0x302338. 0x1fe590 does the same for movable objects |
+| 0x302338 | Grabs the wall |
+
+To grab the wall, all of these must hold (Code):
+- The player is on offense and +0x33c is 0.
+- Height above 0.3 yards (0x54fc54), in phase 0, 1 or 8 below, and no wall used yet in this leap.
+- The surface is not a floor or ceiling: up-down part of its direction 0.8 or less.
+
+The direction is then snapped to straight x or straight y, whichever is closer. **A slanted wall acts like a square one.** Coming in within 30° of head-on (0x54fc6c) counts as head-on and gives the climb.
+
+Phase is at player +0x158; height at +0x308; upward speed at +0x30c. Gravity is -32.2 (0x54fc3c).
+
+| Phase | What | Clip kind |
+|---|---|---|
+| 0 | Take-off | 1 |
+| 1, 6 | In the air | 2 |
+| 2 | Landing | 3 |
+| 3 | On the wall. The jump button springs off at once. So does waiting 0.25 s (0x54fc58), unless the stick is held: then the player lets go | 4 |
+| 4 | Along the wall, up to 0.75 s (0x54fc64) | 9 |
+| 5 | Springs off, or climbs if head-on | 5 |
+| 7 | Came down on a movable object (0x3026a8). The jump button, or 0.25 s, gives a second jump. Which objects count: *guess*, loose props | 6 |
+| 8 | Second jump | 1 |
+| 9 | Not worked out | 8 |
+| 10 | Trick in the air | 10 |
+
+The codes from our notes (numbers and tags RAM, meaning from the phases above):
+
+| Code | Clip | Tag says |
+|---|---|---|
+| `aa` | 170 | Kind 2: in the air |
+| `ac` | 172 | Kind 3: landing. Our notes say "leaping up" |
+| `b0` | 176 | Kind 1: take-off or second jump |
+| `be` | 190 | Kind 5, head-on: the climb |
+| `c8` | 200 | Kind 4, head-on: on the wall, just before the spring-off |
+
+`walltest.py` keeps only the low byte of the clip number and drops the high one, so one code can stand for several clips.
+
+### Wall moves on a panel (table 15)
+`0x2915f8` takes a player and a move group, starts at a random clip of the group and tries each in turn. Code, with the limits read from RAM. A panel is accepted when:
+- **Height** over 1.0. Height is the z of the **last** corner stored with z of 0.1 or more (0x204130).
+- **Two corners have z under 0.1.** The first two such corners, in stored order, form the base line (0x204018). A panel that starts above the ground can't work.
+- The player is on the side the normal points to.
+- The clip's direction is within 35° (0x54f67c) of square to the panel.
+- The clip's contact point is within 1.41 yards of the base line (0x54f680, squared); 3 yards for groups 0xe0 and 0xeb (0x54f684).
+- The player is within 1.41 yards of the base line, or 4 yards in states 0xc, 0xf, 0x17, 0x18, 0x1c, 0x22, 0x24 and 0x58.
+- An end of the panel is inside the sideline plus a yard, and no other panel blocks the way (0x291010).
+
+Result: +0x4dc angle, +0x4e0 and +0x4e4 contact point, +0x4e8 distance to the nearer end, +0x4ec panel number. It returns the clip, or 0xffff for none.
+
+Who asks:
+
+| Address | Move | Groups |
+|---|---|---|
+| 0x2bc3d0 | **Automatic**, every player every frame, no button. Within 1.95 yards of the sideline or end line (0x54f8d4), moving faster than a quarter of 0x556290 (0.163 yards a frame), within 65° of straight out | Ball carrier 0xc4, or 0xc5 on a failed skill roll; others 0xd2 or 0xc3 |
+| 0x2c1428 | Hurdle (state 0x24). No panel found: plain jump, 0x2c1740 | 0xe4, or 0xe6 on a failed roll |
+| 0x267070, 0x2675a8 | *Guess*: catches off the wall | 0xe0 |
+| 0x2b9488, 0x2d6668, 0x2c4228 | From states 0xc, 0xf and 0x22 | 0xed, 0xeb, 0xe5 |
+
+The skill roll compares player +0xc00 with a random number. So **the automatic wall move needs the panel close to the field's edge**, wherever the art is.
+
+Other users of table 15:
+- 0x3125f8 turns a runner along a panel within 4 yards (*guess*: computer players).
+- 0x29db68 checks panels for another set of contact moves.
+- 0x364a70 notes the panels that stand within 0.33 yards of the field's edge.
+
+## Collision file in memory
+Pointer at 0x54e540 (0x203fa0 returns it). Table `i` has its count at +0x10+8i and its pointer at +0x14+8i. RAM.
+
+| Address | What |
+|---|---|
+| 0x203ed0, 0x203f50 | Load, unload |
+| 0x203a38 | Turns offsets into pointers. Its record sizes agree with `coll.py` |
+| 0x203dd8 | Ground triangle under a point |
+| 0x2042c8 | Makes the panel table at 0x54e544: height, angle of the normal, the same angle turned round |
+
+## How objects are found by name
+1. 0x1f0628 opens `objdefs.dat` and walks the placement tables: 9 (names in table 3), 11 (table 5), 12 (table 6).
+2. 0x1f01c8 places one. 0x1fcd30 looks the name up and loads it once.
+3. 0x3eb5b0 finds a name in any TERF file and returns the entry number, or -1.
+4. 0x3ee3b0 is the hash: capitals, `h = h * base + code`, 32 bits.
+
+- **The base is stored in the file's own `HSH1` block**: tag, size, hash type (1), a 4 not worked out, bytes per hash (4), base (10 for OBJDEFS), then one hash per entry from +0x18. Check the type and base before hashing names for another file; type 2 is a different sum (0x3ec270).
+- Checked two ways. The hashes of all 8 names on a loaded field are in the game's memory. On the disc, `ALL_BUILD04` comes out as entry 90, the number our notes already had.
+- A name that isn't found is skipped silently (0x1f01c8 does nothing on -1). That is why a wrong name just gives no solid.
+- *Guess*: so a new name needs only a new entry and its hash in `objdefs.dat`. Nothing in this path keeps a fixed list of names. Not tried.
+
+**Table 8 is lights**, not solids. 0x32a550 matches its names (table 2) against 11 fixed ones in the program: glows, blooms and `DIRECTIONAL`. At most 40 per field. An unknown name gives no light. Code.
+
+Table 10 is loose props with names in table 4 (0x272170). Code.
+
+## Player record
+**The record starts at 0x6414a0,** 0x10 before the address in our notes, 0x1520 bytes each. Offsets below count from 0x6414a0; take off 0x10 for 0x6414b0. RAM: team and slot are right for all 14 players in four states.
+
+| Offset | What | Check |
+|---|---|---|
+| +0x1, +0x2 | Team 0 or 1, slot 0-6 | RAM |
+| +0xc | Flags. 0x4000 is probably "a person controls this player" | *Guess* |
+| +0x1a8 | Position x, y, z | RAM |
+| +0x1b4 | Position on the frame before. A touch can put the player back to it, so write both when moving someone | RAM |
+| +0x1c0 | Angle the player faces | RAM |
+| +0x1c4 | Speed, yards per frame | RAM |
+| +0x1c8 | Angle of movement | RAM |
+| +0x1d0 | Velocity x, y | RAM |
+| +0x33c | Time a Gamebreaker power started; not zero means it is on, and blocks leaps. 0 for everyone in three states | Code |
+| +0x344 | Mirrors the clip (which arm has the ball: *guess*) | Code |
+| +0x34c | Pointer to the **state stack** | RAM |
+| +0x35c | Pointer to the **animation tracks**. This is the "+0x34c" of our notes | RAM |
+| +0x42c to +0x42f | Kind, direction and two more tags that choose the clip | Code |
+| +0xc00, +0xc02, +0xc08 | Skills used by wall moves, leap height and jump speed | Code |
+
+### States
+Four bytes each, first byte the state; the one below it is what the player goes back to. Table at 0x4da358, 24 bytes per state: enter, leave, every frame, controller input, two more. RAM.
+
+**The list of states is in [rules.md](rules.md).** Leap is 0x62; 0x24, called a jump below, is the hurdle.
+
+0x2c29c0 replaces the state, 0x2c2410 puts one on top, 0x2c1dd8 runs its enter routine.
+
+### Animation
+- Tracks are 0x7c bytes, ten per player. Byte 1 is 2 while playing. Then 16-bit numbers: +2 **clip**, +4 **bank**, +8 **move group**. RAM.
+- **A clip number means nothing without its bank.** Clip 200 is in five banks. Log the group too: it says what the player is doing.
+- Read all ten tracks. The one playing is not always the first.
+- 0x3b4b00 starts a group; the clip is chosen by the tags at +0x42c. 0x3b2448 lists a group's clips.
+- Banks: table pointer 0x5565e0, count 0x5565c8, 0x20 each. RAM.
+
+| Group | What |
+|---|---|
+| 0x4a | Running (bank 7) |
+| 0x55, 0x56, 0x5b | Standing at the line |
+| 0x18, 0xb4 | Plain jump |
+| 0xcb | Celebrating |
+| 0xfa, 0xfc | Leap; 0xfc is a special ending (*guess*) |
+
+## Match
+| Address | What | Check |
+|---|---|---|
+| 0x279498 | Phase of play: 2 at the line, 3 live, 4 dead | RAM |
+| 0x31a430 | Player with the ball, or 0 | RAM, *guess* in part: nobody before the snap, one player after |
+| gp = 0x555bf0 | Ball carrier without a call: ball list at gp-0x5dd8, ball = list + 8 + byte1 x 0x108, id at +0xb4 (byte 0 = 1 for a player, byte 1 team, byte 2 slot). Player table at gp-0x7a08, seven a team; phase of play = first word at the pointer in gp-0x674c | RAM |
+| 0x365e48 | Team on offense | Code |
+| 0x365ff8 | Field turned round (byte 0x39 of the struct at pointer 0x5505ac): 1 on drives toward the other end. **Player positions are then half turned: scenery place = (-x, -y).** Anything that puts scenery beside a player must read it | RAM: byte 0 at a kickoff; 1 on a drive where a runner stored at y +28 stood at y -28 of the scenery |
+| 0x366b60, 0x366bb0 | Half the field's width and length | Code |
+| 0x2187c0 | Posts a game event (style names, sounds) | *Guess* |
+| 0x433be0, 0x433b60 | Random whole number, random 0 to 1 | Code |
+
+## Known addresses, looked at again
+All the routines in section 9 of layout.md do what it says. Four addresses are inside a bigger routine, so ask for either:
+
+| In the notes | Routine starts at |
+|---|---|
+| 0x38d1d8 | 0x38d0c0: picks the loading screen and remembers the last one (0x551ad9) |
+| 0x1f8bd4, 0x1f8de0 | 0x1f88c0: outfit setup |
+| 0x3dc14c | 0x3dbe70: reads one controller |
+| 0x3c77c4 | 0x3c7720: attaches a font |
+
+## Still open
+- Leap phase 9.
+- The rest is listed at the end of rules.md.

@@ -1,0 +1,188 @@
+# NFL Street 3: rules, moves, plays and data
+
+Worked out on 25 December 2026 from the program and saved memory. Same terms as [code.md](code.md): **RAM** agrees with memory from real matches, **Code** was read only, ***guess*** is not proven. **Live** was also tried by writing memory in a running match (a private test copy, 25 December). Nearly everything else was not. Unmarked lines are Code.
+
+Look things up with `scripts/codemap.py nfl3 fn ADDRESS` (what a routine touches, and which part of the game it is in) and `ghidra.sh show nfl3 ADDRESS`.
+
+## Quick answers for modding
+| To change | Look at |
+|---|---|
+| Points for any trick | Trick table in memory, or table TKPT/TPCC in TEMPLATE.DAT |
+| Gamebreaker cost and cap | One costs 3,000 meter points (0x2a34c0). The most a team can hold is at 0x54f7b8: 9,000 |
+| Yards for a first down | 0x2727b0; normal value at 0x56b418, 10 with the cheat |
+| Rubber-banding | Option 8 off, or make 0x268410 give 0 |
+| Computer strength | 0x2778e0 gives each team's level; numbers at 0x54f478 |
+| Turbo cost and refill | 0x566c18 cost by kind, +0x20 of a player's turbo record |
+| Fumbles | 0x3614a8 |
+| Plays, routes, blocking | IGDATA.DAT entries 8, 9, 12 (`tools/plays.py`) |
+| Cheats | One byte each at 0x55fba8 + number |
+
+## Player states
+The table is at 0x4da358. Names come from what each state does and from the trick it scores. States 0x00-0x6b; ones not listed are empty or not worked out.
+
+| State | What | How known |
+|---|---|---|
+| 0x01 | Run with the ball | RAM: the carrier after a handoff |
+| 0x02 | Chase the ball | RAM, Code |
+| 0x03 | Run to a point | Code |
+| 0x05 | Tackle try, from the button (0x2c5f88) | Code |
+| 0x07, 0x57 | Line up before the snap | RAM |
+| 0x09 | Play one clip | Code |
+| 0x0a, 0x3a | Wall move, failed and good | RAM |
+| 0x0b | Knocked back or getting up | *Guess* from RAM |
+| 0x0c | Dive (0x2b99e8) | *Guess*, strong: carrier near the goal line, or at a loose ball |
+| 0x0d, 0x0e, 0x32, 0x3e, 0x5d | After the play: standing about, celebrating | RAM |
+| 0x0f | Throwing a pass | Code |
+| 0x10, 0x65 | Being tackled | Code: holds the tackler, read by the fumble code |
+| 0x11 | Tackling | Code |
+| 0x12 | Quarterback looking to pass | Code and plays |
+| 0x13, 0x14, 0x15 | Run a route leg, cut, get open | Plays |
+| 0x16 | Cover a man | Plays |
+| 0x17, 0x18 | Going to the ball, set by catch and coverage code | *Guess* |
+| 0x19 | Pitch (0x2dc110) | Code: the pitch button |
+| 0x1a, 0x1b | Give a handoff, take one | RAM, plays |
+| 0x1c | Catching (0x267870) | Code |
+| 0x1e | Rush the passer | Plays |
+| 0x1f, 0x21 | Pass block, run block | Plays |
+| 0x20 | Locked with a blocker | RAM |
+| 0x22, 0x63 | Juke, Gamebreaker juke | Code: scores those tricks |
+| 0x23, 0x67 | Spin, Gamebreaker spin | Code |
+| 0x24 | **Hurdle.** Older notes call it "jump" | Code |
+| 0x28, 0x5c | Cover a zone | Plays |
+| 0x2a, 0x45, 0x46, 0x2d | Before the snap: defense, offense, center or quarterback | RAM |
+| 0x2b, 0x68 | Stiff arm, Gamebreaker stiff arm | Code |
+| 0x2f | Lead block along a path | Plays |
+| 0x30 | Wait, then go on | Plays |
+| 0x33, 0x34 | Wait or fake before a play step | Plays |
+| 0x47 | Celebration scene | RAM |
+| 0x55 | Read the play | Plays, *guess* |
+| 0x58 | Go up for the ball (0x2eb0b0) | Code |
+| 0x5a, 0x5b | Option run: take and give | Plays |
+| 0x5e | Rush move or block shed (0x2b2520) | *Guess* |
+| 0x60 | 0x2ff778, a button when the ball is loose or in mini-games | Not worked out |
+| 0x61, 0x62 | Leap off a solid | Code |
+| 0x64 | Gamebreaker tackle (0x303820) | Code |
+| 0x69 | Gamebreaker interception try (0x304448) | Code |
+
+This answers two old questions: 0x22 is the juke, 0xf the throw, 0xc probably the dive; **0x24 starts from the hurdle in the carrier's controls**, not from the leap button.
+
+**Controls.** 0x283f38 is the ball carrier, 0x284098 and 0x2844e0 defenders, 0x283800 reads the pad, 0x2847a0 is the shared entry. 0x282330 turns stick taps into juke and spin: tap for a normal move, hold longer than 0x54f59c frames for a style one, and juke or spin becomes the Gamebreaker kind when the team has one.
+
+**Skills.** Player +0xc00 on are the match copies of the ratings. +0xc10 is reaction: computer players rethink every (255 - it) / 32 frames at most, plus a delay by difficulty.
+
+## Plays
+Three databases in IGDATA.DAT: entry **8 defense, 9 offense, 12 one small set**. `tools/plays.py` prints any play as steps per player:
+
+```bash
+python3 tools/plays.py 9 "Go Long"
+```
+
+- PLYL one play, PLYS one row per player in it, **PSAL the steps that player follows**, SETL the formation, SETP and SETG where people stand, PBPL which plays a book lists, PBAI how often the computer calls each, PLPD pass targets, ARTL the drawing on the play screen.
+- **A step's code is a player state**, and its three values go into the state's bytes 1-3. The steps are put on the player's state stack at the snap. RAM: in one saved match all seven offensive stacks equal the plays "41_Counter" and "26_Crash", which share those steps.
+- Route legs: value 1 is distance in eighths of a yard, value 2 the direction in 128ths of a turn (32 = straight ahead), value 3 the speed out of 255. *Guess* for distance: 240 gives a sensible 30-yard bomb.
+- Handoff: value 1 the teammate, value 2 the kind. Odd is a fake: every play-action play uses one, and "WR Reverse" fakes to one man then gives to another.
+- **So new plays need no code**: change PSAL and PLYS rows and put the entry back. Not tried.
+
+The books are opened as PBT1 (offense) and PBD1 (defense) by 0x3563f0; 0x356d00 reloads.
+
+## The computer learns your plays
+0x359df8-0x35ac18. It keeps the last 24 plays of each team (0x1e0 bytes per team at `*(0x550524)` + 0x1c, 0x14 each) and the count at +0x3dc.
+- 0x35a728: each time the play being run now is in that list adds 0.106 if it was in the last 8 plays, 0.019 in the 8 before, 0.009 in the oldest 8 (RAM: 0x4f1a58).
+- That number makes computer defenders react and leave their zone sooner (0x2ef650, 0x2e25c0). Off in practice.
+- So repeating one play really does get punished.
+
+## Rubber-banding
+0x268410. Needs option 8 on and not practice. **It only helps a team with a person on it that is losing to a computer team.** Option 14 picks style points (gap / 100,000) or score (gap / 8); the result is 0, 1/3, 2/3 or 1, kept at `*(0x54f354)`.
+- 0x268750: raises the helped team's ability up to 25% and lowers the other's (0x4d6b18, 0x4d6b40).
+- 0x268850: changes the fumble chance (0x54f360-0x54f384, RAM).
+- 0x2688e8, 0x268980, 0x268a28, 0x268ac0: reaction and other delays.
+
+## Difficulty
+0x2778e0: 0 easy, 1 normal, 2 hard, kept apart for computer and human teams at `*(0x54f488)`.
+- 0x277950: four abilities -25% / +5% / +15%. 0x277a60: x0.35 / 1.15 / 1.25.
+- 0x277c88 to 0x277f90: delays by level. 0x278010: +15% or -15% on one number.
+- 0x278918: a computer carrier on hard has **half the fumble chance**.
+- 0x2786a0: computer teams start with 50% / 100% / 125% turbo.
+
+## Turbo
+`*(0x54f700)`, 0x78 bytes per team, 0x18 per player from +0x14: player, +0x18 amount (full = 1,000,000,000), +0x20 regained per frame, +0x24 used now, +0x26 delay, +0x28 maximum. RAM.
+0x298a10 checks and spends, 0x2977e0 cost by kind, 0x298048 fraction left, 0x2988b8 refills, 0x298628 clips that refill.
+
+## Fumbles
+0x3614a8(carrier, hitter) adds up a chance from the carrier's state and clip: more in style moves, in the air and when hit from behind; then rubber-banding, then difficulty, at most 95 in 100. 0x3613b8 makes the fumble. 0x366320 blocks it.
+
+## Tricks and style points
+Module 0x29f000-0x2a7600. **The table** is at `*(0x54f7bc)` + 0x18, 0x34 bytes per trick, filled by 0x380b08. RAM.
+
+| Offset | What |
+|---|---|
+| +0, +1, +2 | On, TKUP, TKZV |
+| +4, +8 | Style points, Gamebreaker points |
+| +0xc, +0x10 | Taken from the other team; scaled by another table if -1 |
+| +0x14, +0x18, +0x1c | TKST; how near a defender must be, yards; within what angle, degrees |
+| +0x20, +0x24, +0x28 | TKCO, TKBL, kind: 0 at once, 1 try, 2 failed, 3 worked |
+| +0x2c, +0x30 | Short name (0x526220, 0x14 each), long name (0x521400, 0x50 each) |
+
+- Moves score as a try, then pay out or fail. The failed copy is the number after the try (juke try 0x20, failed 0x21, done 0x22, beat a defender 0x23).
+- Style versions pay far more: juke 1,500, style juke 3,500, "He Got Shook" 2,000. Touchdown 10,000, wall catch 10,000, hotspot 20,000.
+- 0x2a1588 awards (trick, team, multiplier). 0x2a45a0 juke, 0x2a4ae0 spin, 0x2a5818 hurdle, 0x2a4450 stiff arm, 0x2a48f8 and 0x2a4dd0 their results.
+- Style points at `*(0x54f7bc)` +0 and +4, meter points at +8 and +0xc. Live: writing 1,500 to +8 filled half of the bar. The style number on screen only redraws when points are scored. 0x2a3700 / 0x2a3718, 0x2a34c8 / 0x2a3548 read and set.
+
+**Gamebreakers** 0x274e00-0x275800: per-team pointers at 0x556070; +0x54 earned, +0x58 used, +0x60 available. 0x275468 has one, 0x275090 uses it. Player **+0x33c is set to the time a Gamebreaker power started** (0x304448), so not zero means the power is on. That is why it blocks leaps. Code.
+
+## Cheats
+A byte each at 0x55fba8 + number (0x204b68 reads). They count only when the match type (0x36d790, kept at 0x550690) is 0.
+
+**Live:** in a match waiting at the line, writing 1 to 0x2b gave fog and to 0x1e gave big heads at once, and 0 took them away. 0x1f and 0x24 showed nothing there: the center hides the ball, and textures are loaded earlier. The others were not tried.
+
+0x14 endless turbo, 0x15 fumbles, 0x16 no fumbles, 0x18 no chains, 0x19 ten-yard downs, 0x1a and 0x1b lower the Gamebreaker meter's cap to 4,500 and 900 (the 2x and 10x cheats; as read, 900 is less than one costs, so check it in play), 0x1c tiny, 0x1d giant, 0x1e big heads, 0x1f big ball, 0x20 ants, 0x24 no textures, 0x26 speed, 0x27 catching, 0x28 tackling, 0x29 weak hurdles and leaps, 0x2a random sizes, 0x2b fog, 0x2d all chains. **Never checked by the match code:** 0x17, 0x22, 0x23, 0x25, 0x2c.
+
+**Odd:** from EA Field on, the cheat tables (CHCD, CHTS) use numbers 2 higher than the program does. *Guess*: some typed codes switch on something else than their name says. The live test above settles the byte numbers, not what a typed code does. Writing the byte avoids the question.
+
+## Match record
+`*(0x5505ac)`, usually 0x631390, 0x428 bytes.
+
+| Offset | What |
+|---|---|
+| +0 | Down, from 0 (*guess*) |
+| +4, +8, +0xc | Old and new first-down line, ball spot |
+| +0x2c, +0x30 | Last and current kind of play |
+| +0x34 | Flag bits (0x365ef0 tests, 0x365f10 sets) |
+| +0x38, +0x39 | Team on offense, field turned round |
+| +0x3c, +0x40 | Scores. Live: a score written here went back to 0 within a second, so it is copied from somewhere else (stat `Ptst`, 0x36a440: *guess*) |
+| +0xd0, +0xd4, +0xd8 | Half width, goal line, half length |
+| +0xe0, +0xf4 | Yards for a first down, possession |
+
+## Useful routines
+0x32e920 game mode; 0x366e40 players per team; 0x1e84d8 player by team and slot; 0x282df8 pad of a team (0xff = computer); 0x22f688 option by number; 0x26a8c0 / 0x26a910 player from and to a short reference; 0x319d58 the ball; 0x31a658 its position; 0x31a528 is it held by this player; 0x2fe678 nearest player of a team within an angle; 0x31e960 what the ball is doing (4 = in the air, 5 = loose: *guess*).
+
+## Databases
+The game has its own **SQL engine: 0x40f0f8 runs a query**, and 525 queries are plain text in the program with every name spelled backwards. `codemap.py nfl3 text TEAM` misses them, search `MAET`. `codemap.py nfl3 tag TEAM` finds both.
+
+`tools/dbdump.py` lists every table: no argument for all, `TEMPLATE:2 TKPT` for one.
+
+| File | Holds |
+|---|---|
+| TEMPLATE 1, 2, 4, 5 | Match, game facts, options and records, new save |
+| DB_TEAMS 1-32 | Teams |
+| STREAMED.DB | Names, story events, skills, drills, levels |
+| IGDATA 8, 9, 12 | Plays |
+
+Tables: TKPT, TPCC trick points; PORC, PBOR what makes the overall rating; POSG, DRPS positions; TSTR team styles; GTYP, GEAR, HAIR, TATO, FBSK, LOGO looks; CHAL, CHMD challenges; CHCD cheats; LKEN locked fields and events; UPST unlock points; RTSL and other RT.. tables the campaign; EXPL, SKLC levels and skills; CRPY, CRPP created players; HS.. records; NFTL, NFTP the NFL ladder; MGDT mini-games; MOIN, GINF the match.
+
+## Sound
+All EA formats. Each kind below except the films was opened with vgmstream (ps2-tools.md).
+| File | Holds |
+|---|---|
+| MUSIC.DAT | 15 songs, stereo, 22 kHz. Entry 0 decoded whole: 3:27 |
+| CHATDATA.DAT | 899 entries: speech (EA MicroTalk), plus the scripts that choose lines (entries 1-3) |
+| UISOUND, FIELDSFX, AMBBANK | Menu, field and crowd sounds |
+| MOVIEDAT.DAT | 16 films (MPCh) |
+
+vgmstream only reads. **Putting new music in needs an encoder for EA-XA**, not written.
+
+## Not worked out
+- States marked *guess*, and 0x60.
+- ANIMDATA.DAT's insides (253 entries). Clip numbers and groups are known, the motion data isn't.
+- The menu script player (0x178000-0x1b0000) beyond what layout.md says.
+- Online code: skipped on purpose, the servers are gone.

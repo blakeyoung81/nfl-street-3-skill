@@ -1,0 +1,39 @@
+114000	menus: start, options, credits, roster, challenge and campaign screens
+178000	menu script player
+1b0000	menus: online and memory card
+1d0000	screen and game loops
+1e4000	players and objects: setup, outfits
+200000	collision, wall panels
+204000	cheats and unlocks
+208000	database access: plays, gear, challenges, campaign, created players
+25c000	animation and movement setup
+264000	match: catching, rubber-banding, celebrations, clock, Gamebreakers, difficulty, play calling
+280000	match: player setup and control
+28d000	match: before the snap, wall moves
+294000	match: turbo, quarter end
+29f000	match: tricks and style points
+2a8000	player states
+2f1000	match: zones, blocking, pass tracking, pursuit
+2ff000	player states: leaps and Gamebreaker moves
+319000	ball
+320000	camera
+328000	lights and scene
+32c000	game modes, scores, mini-games
+340000	match sound and speech events
+348000	plays: loading, choosing, learning
+35c000	match rules: fumbles, field, downs
+367000	stats, records, trick table
+384000	online sync, save and load, loading screens
+39c000	drawing players, heads and ball
+3a4000	drawing and animation
+3b8000	C library, memory, fonts, pads
+3e4000	TERF files
+3f0000	low-level drawing and files
+404000	vectors and matrices
+408000	database engine and SQL
+420000	database and helpers
+438000	online, network and speech libraries
+450000	Sony libraries
+470000	sound library
+484000	online, network and speech libraries
+4bc000	data

@@ -1,0 +1,85 @@
+# Animation: skeletons, moves, and adding new ones
+
+Tools: `tools/anim.py` reads skeletons and banks, `tools/animw.py` adds moves to a bank, `tools/dances.py` is a worked example (new moves plus a button). How known: *RAM*, *Code*, *Live*, ***guess***, as in the other pages; *File* means a reader built from it gave sensible results on every bank tried.
+
+## Where it is
+`ANIMDATA.DAT`, 253 entries.
+
+| Entry | What | How known |
+|---|---|---|
+| 58, 59, 60 | Skeletons (`1LKS`). 58 is the players' | File, RAM |
+| 65-84 | Player move banks | RAM |
+
+Banks loaded for a match are listed at 0x4d6220 in 12-byte rows (entry, flag, pointer; -1 ends): 82 65 73 74 79 80 81 66 67 68 69 70 71 75 83 76. *Code, RAM.* 0x25c028 loads them. 0x25bf78 sizes the memory from the files themselves (each + 0x200), so a bank may grow. *Code.*
+
+Bank number by entry: 65→0, 66→1, 67→9, 68→2, 69→3, 70→10, 71→4, 72→5, 73→7, 74→6, 75→8, 76→11, 83 and 84→12. *File.*
+
+## Skeleton
+Joint count at +6 (u16), 16-byte records from +16: x, y, z from the parent (floats), parent (u8), 3 tags. The player has 29:
+
+| Joints | What |
+|---|---|
+| 0 | Hips |
+| 1-4, 5-8 | Right leg, left leg: hip, knee, ankle, toe |
+| 9-11, 12, 13 | Spine, neck, head |
+| 14-19, 20-25 | Right arm, left arm: collar, shoulder, elbow, forearm twist, wrist, palm |
+| 26-28 | Extra points, no angles of their own |
+
+Units are yards. Faces +z, left is +x. **With all angles at zero the arms point straight up and the toes point up.** Knees, elbows and toes turn only about x and forearm twist only about y (measured in the game's own moves). *File.*
+
+Turn order: a joint is Rz·Ry·Rx, the hips are Ry(facing)·Rz·Rx, and child = parent · offset · turn. *File.*
+
+## Bank
+| At | What |
+|---|---|
+| +0 | u16 type (1 = player), number, frame count, flags |
+| +8 | Groups |
+| +0xc | Scripts: count, then a pointer each |
+| +0x10 | Frames, when not split into sets |
+| +0x14 | Packing table, when not split into sets |
+| +0x18, +0x1c | Set count, and sets of 12 bytes: frame count, frame list, packing table |
+
+Flags: 1 packed angles, 4 one frame set per group, 8 has the two set fields, 0x200 frames are cached, 0x1000 already relocated. Pointers count from the start of the file; 0x3b0eb0 fixes them after loading. *Code, File.*
+
+**Group** = one kind of action, with several clips to pick from. Row of 16 bytes: u16 group, u16 flags, clip list, extra list, set row. A clip list is u16 count, u16 0, then per clip u16 clip number, u16 0, tag pointer. Tag bytes +4 to +7 are compared with player +0x42c to +0x42f. A match adds 100, 90, 80, 70, plus a random 0-10, and the best clip wins (0x26b208). *Code.*
+
+**Script:** u8 ticks per frame times 16 (a tick is 1/60 s), u8 word count, u16 bank, then words. Below 0x8000 is a frame number.
+
+| Word | What |
+|---|---|
+| 0x8000, 0x8001 | End, loop |
+| 0x8002, 0x8003 | Loop n times |
+| 0x8004 | Change speed |
+| 0xC0xx | Event for the player code (0x25b030). 0xC004 sets bit 4 at player +0xc: nearly finished |
+
+**Frame:** u8 joints, u8 flags, facing, x, y, z (yards times 4096), then the angles. **Packing table:** count (78 = 26 joints of 3), five pointers: base, scale, mirrored base, mirrored scale, and 78 pairs of (matching angle on the other side, bits). Angle = base + stored value, widened to 16 bits, times scale / 32768; 65536 is a full turn. An angle with 0 bits stays at its base. The mirrored lists swap left and right and flip y and z. Every five widths in a row must add up to 57 bits or fewer. *Code, File.*
+
+Clip numbers of 0x8000 and up are not in the bank. Where they come from is not worked out.
+
+## Playing a move
+| Address | What | How known |
+|---|---|---|
+| 0x3b4b00 | Start a group: speed, player +0x354, +0x358, +0x35c, group, player | Code |
+| 0x3b43a0 | Lists the clips of a group and calls its chooser | Code |
+| 0x56beb8 | Chooser per group, 0x10c of them, filled by 0x280c08. Usual one 0x26b1d0 | RAM |
+| 0x3b07c0 | Play one clip | Code |
+| 0x3b3a00 | Steps through a script | Code |
+| 0x39c858 | Unpacks a frame | Code |
+| 0x4da358 | Player states, 24 bytes each: enter, may be interrupted, every frame, controls, leave | Code |
+| 0x2c2410 | Put a state on top: set, stack (player +0x34c), new entry, player | Code |
+| 0x285150 | A pad's button values, 0xc4 bytes a pad | Code |
+
+State 9 only starts a clip: its every-frame routine says "finished" at once. A move that should last needs a state of its own. States 0x49-0x53 are empty.
+
+**Free groups** (no clips, usual chooser) include 0x0-0x9, 0xb-0x15, 0x17, 0x1a, 0x1b, 0x1d, 0x40, 0x41, 0x57-0x5a, 0x65-0x69, 0x6c-0x73, 0x88-0x8e. *RAM.* Check that no code starts one before using it.
+
+## Skin
+A DMF model (`dmf.py`) has 75 named bones. Its palette is a list of u32: weight (u16, 0x1000 = all), other bone, bone. So each point follows two neighbouring bones, in steps of 0.05 to 0.1. *File.* Which space the points are in, and the routine that mixes the matrices, are not worked out.
+
+## Making a new move
+1. Get motion from anywhere with a skeleton. NVIDIA's Kimodo writes one from a sentence; its bodies face the same way as the game's.
+2. Fit it to joints 0-25, keeping knees and elbows to one axis, and solve the legs so the feet stay where they were.
+3. `animw.add_groups()` puts it in entry 74, the smallest bank. All 347 old frames read back the same. *File.*
+4. Give it a state and something that starts it.
+
+Not yet watched in a match.

@@ -1,0 +1,268 @@
+# NFL Street 3: how the game is laid out
+
+US version, SLUS-21482, checksum **E31B62CC**, 640x448. Checked on the disc or in the running game unless marked *guess*. First written 2026-12-25.
+
+## Contents
+1 Where the tools are · 2 Disc files · 3 Archives · 4 Fields · 5 Solids and loose objects · 6 Players and gear · 7 Textures · 8 Menus, letters, loading screens · 9 Program map · 10 Memory in use · 11 Saves · 12 Playing and testing · 13 Recipes · 14 Unsolved
+
+## 1 Where the tools are
+The readers named here (`terf.py`, `smf.py`, `coll.py`, `tdb.py` and so on) are in [../tools](../tools); see [tools-here.md](tools-here.md). They read your own disc, found through `NFLS3_ISO`, and never write to it.
+
+Paths such as `world/tools/build.py`, `backyard/tools/`, `combine/`, `graphics/`, `art/`, `pcsx2/` and `team/` belong to the separate mod project (private). They are kept as pointers to worked examples: the mod adds fields 10 to 12, a mascot head, a walking figure, new menus and sharper pictures, and builds all of it into one disc from the untouched original.
+
+## 2 Disc files
+All in `DATA/`. The program is `SLUS_214.82`.
+
+| File | Holds |
+|---|---|
+| `ENVRNMT` | Fields: scenery, sky, solids. 117 entries, 9 per field |
+| `GAME0-9.QKL`, `FE.QKL` | Preload packs: copies of what each field and the menus need |
+| `PLAMODEL`, `PLAFACE`, `PLAHAIR`, `PLARHAIR`, `PLAHAT`, `PLAGLASS`, `PLAJEWEL` | Player models |
+| `PLATEX` | 16,259 player textures: skin, faces, jerseys, gear |
+| `PLADYNCL` | Rules for team colors, as text |
+| `OBJDEFS`, `OBJMODEL` | Barrels, crates, cones: physics as text, and models |
+| `LOADDATA` | 68 loading screens |
+| `UIS_*` | Menu pictures. `UIS_FSEL` 24 field photos, `UIS_TMLO` team logos, `UIS_PORT` portraits, `UIS_INGM` in game |
+| `MAINFLOW`, `PREGAME`, `GAMEOPTI`, `TEAMEDIT` … | Menu screens: EA "APT" movies (Flash-like) with their pictures and wording |
+| `TEMPLATE` | Databases: entry 1 match, 2 game facts (fields, gear, plays, teams), 4 scores and options, 5 a new save |
+| `DB_TEAMS` | Entries 1-32 are the NFL teams and players |
+| `FONTS`, `UIS_FONT` | Letters |
+| `ANIMDATA` | Animation. Not decoded |
+| `MOVIEDAT` | 16 movies, MPEG-2, 640x448 |
+| `CHATDATA`, `MUSIC`, `AMB*`, `UISOUND`, `FIELDSFX` | Speech, music, sound |
+
+## 3 Archives
+**TERF** (`.DAT`), tools `terf.py`, `pack.py`, `huff.py`, `nest.py`:
+- Header `TERF`, size, alignment (u16 at 12), entry count (u16 at 14). Then chunks: `HSH1` optional hashes, `DIR1` offset and size pairs counted from the start of `DATA`, `COMP` optional type and unpacked size, `DATA`.
+- Entries are opened by plain number, so new ones can go at the end.
+- Type 0 is stored, type 5 compressed. Type 5: bits read from the high end, blocks with 285 + 30 code lengths of 4 bits, deflate-like. Length code 284 means 227. Ends with an Adler-32 of the plain data.
+- Archives nest inside type 5 entries. `nest.walk(bytes)` visits every leaf; `dec.py NAME` unpacks one to `work/dec/`.
+
+**QL01** (`.QKL`): file names, then records of kind, file, entry, offset. Kind 0 is an archive's header, 1 one entry, 2 a whole file. They are copies: **change an archive and rebuild every pack that carries it** (`make_disc.py` `with_files()` does).
+
+**TDB**: EA database (`team/tdb.py`). Names in the program are byte-reversed.
+
+## 4 Fields
+
+| ID | Menu name | File prefix | First entry in ENVRNMT | First loading screen |
+|---|---|---|---|---|
+| 0 | Florida | DTP | 0 | 28 |
+| 1 | Washington, D.C. | IRT | 9 | 34 |
+| 2 | Michigan | All | 27 | 26 |
+| 3 | Colorado | CEN | 54 | 24 |
+| 4 | California | CAG | 63 | 20 |
+| 5 | Georgia | REC | 18 | 16 |
+| 6 | Illinois | CON | 45 | 22 |
+| 7 | New York | AQA | 36 | 18 |
+| 8 | Ohio | EARS | 72 | 30 |
+| 9 | Texas | LEG | 81 | 32 |
+| 10 | Salt Lake City | ours, on Georgia | 117 | 68 |
+| 11 | High school field | ours, on Georgia | 126 | 70 |
+| 12 | Backyard | ours, on Colorado | 135 | 72 |
+
+The nine parts: +0 scenery, +1 solids, +2 sky, +3 ground, +4 to +6 painted layers, +7 shadows, +8 a text file.
+
+**Space.** Units are about yards. x across, y along, z up, ground at 0. Sidelines x ±17.5, goal lines y ±40, ends ±50. Player one's team attacks toward −y.
+
+**Direction trap.** World fields are modelled facing +y and turned half round when written (`TURN` in `smfw.py`). Solids are not turned. A field written in game directions must set `TURN` to 1 while writing and restore it. Always check scenery against solids.
+
+**SMF models** (`smf.py` read, `smfw.Scene` write): textures up to 256x256 or so, 4 or 8 bits, sides powers of two from 8 to 512.
+- **Scenery colors are doubled:** 64 is neutral, over 127 wraps to black. `Scene` halves for you. The sky is not doubled: set `scene.gain = 1`.
+- Ground sits at about z −0.09, paint 0 to +0.014, shadows +0.02.
+- Budgets that worked: scenery up to 1.9 MB and 34,000 points, whole preload pack up to 6.5 MB.
+- Keep tall things back: goalposts at y ±64, because at ±50 the crossbar blocks the camera.
+
+## 5 Solids and loose objects
+**Collision file** (part +1, `coll.py`): magic 0x6c, 18 counts from 0x10 (each followed by an empty pointer), tables from 0xa4, then a search tree.
+- Table 1: ground triangles with surface type (2 grass, 3 dirt) and four brightness values that light the players. Not heights.
+- Table 3: object names, 24 letters. Table 9: placements: position, turn in degrees, name number.
+- Table 11: four spots for banners. Table 15: wall panels: normal plus four corners.
+
+**Wall panels** are what players run along and jump off. They must face the player and be over 1 yard high. Tested in the backyard:
+- Press X within about 2 yards of the panel. From 2.6 yards it is only a plain jump, which looks like a broken wall.
+- Animation codes (bytes 2-3 of an animation track, player +0x34c counted from 0x6414b0): `c800` wall spring-off, `aa00` plain jump, `6b00` running.
+- Corner order: use the original game's own rule, read from all 36 panels of the drive-in field: standing on the field and facing the wall, first corner on the **right** for x walls: `-x` normal goes high y to low y, `+x` low y to high y, and by the same turn `-y` goes low x to high x, `+y` high x to low x. As a formula, second minus first = the normal turned a quarter left. `makeworld.collision()` orders them for you. The reversed order also worked on both high school sidelines and the backyard's east and picket fences, but stopped the building wall's spring-off, so don't rely on it.
+- More animation codes: `b000` kick straight back off the wall, `be00` climbing it (both seen head on), `ac00` landing. These codes are the low bytes of clip numbers and, from the code, belong to the leap (state 0x62), which reacts to touching a **solid** and never reads the panel. So `c8`, `b0`, `be` show that the solid works; one live test at the high school field's end wall gave the leap (code.md). Details in code.md. The score shows style names such as "Loop da Loop".
+- **A panel does not stop anyone.** Without a solid behind it the runner goes straight through. It took a ball-carrier test to find this on two fields that looked right.
+- Put the panel just outside the sideline and about 0.9 yards in front of the solid (sideline 17.5, panel 17.47, solid 18.4). For a hard wall right at the line, 0.3 in front also works (panel 17.45, solid 17.75: he stops at about 17.2). A panel further out than where the solid stops him (about 0.6 before its face) never fires. A runner is out of bounds at about x 19.6, so walls further out are never reached.
+
+**Object names** are looked up in OBJDEFS by hash: for each capital letter `h = h*10 + code`, 32 bits (the 10 is stored in the file's `HSH1` block). We only use names that already resolve; adding a new entry and hash may also work (*guess*, not tried). A name that does not resolve gives no error: the solid is just missing (`DTP_*` failed this way). Free for new uses: `ALL_*`, `CAG_*`, `con_*`. Taken: `ALL_Build04-06` (entries 90-92) by the high school and Salt Lake City walls. Taken by the backyard: `IRT_BUILD01-04` (entries 170-173), and `OBJ_BARRE07`, `OBJ_CONE`, `OBJ_TRASH08` as barrel, cone and bin.
+
+**Physics text** (OBJDEFS): boxes and cylinders. X is the same, Y is up, Z is −(field y).
+
+**Making real things jumpable.** A thing needs up to four separate parts, and the game does not check that they agree:
+1. Its picture, in the scenery (`scenery()` in `yard.py`).
+2. Its solid shape, in physics text (`odf()`, `solids()`). Mass 0 means it never moves. One text can hold many boxes and posts, so four spare names cover a whole yard. Its placement is at 0,0,0 and the shapes carry the real positions.
+3. Wall panels on the sides a player can reach (`around()` inside `collision()`), a little over 1 yard high for furniture.
+4. For things that get knocked about (barrel, cone, bin): one of the game's own loose objects, recoloured (`models()`), placed in table 9 at its own half height.
+
+The new field must also carry these in its preload pack. That is the field dict's `swap`; `solids` replaces the text and `models` the 3D shapes.
+
+Results in the backyard with X:
+
+| Thing | Result |
+|---|---|
+| Fences, building wall | Wall spring-off |
+| Chair, fire pit, barrel | Hurdle; also jumped off a barrel's top |
+| Picnic table | Special move over the top |
+| Wheelbarrow, planter | Solid, but no clean jump seen |
+| Bin, cone behind the goal line | Not tested: the touchdown ends the play first. Put props on the playing side |
+
+**The drive-in base field's own invisible walls** are objects `REC_WALL07` and `REC_WALL08` (OBJDEFS 478, 479), placed at 0,0,0. Clearing its table 9 removes them along with the trash cans.
+
+**A wall behind an end zone** blocks part of the view when a play is pinned at the goal line. Keep it low (1.6 yards, still rideable), with a plain dark back at least 1 yard behind the front: 0.3 yards flickers through from the far end, and a single face shows its letters mirrored.
+
+**A figure that walks around** (`world/tools/walker.py`, used from `build.py`):
+- Field scenery is drawn straight from its place in memory, so rewriting a mesh's points (int16) each frame animates it. The routine is hooked at 0x2725e4 (originally a call to 0x271f48, once a frame, also while paused).
+- Eight whole poses and a path of 512 places are stored in the scenery file. They must sit right after the meshes: the game reuses everything after the textures once those are uploaded.
+- The routine finds its tables by scanning 0xA00000-0x1C00000 for the word `COAC`, 64 KB a frame, and scans again if the word is gone. Survives quitting to the menu and playing a second match.
+- Making one: a picture with arms straight out, `spark.py mesh`, `bl_mascot.py` (1,200 triangles), then a small script that bends arms and legs by share of height and width. No skeleton needed. Look at its preview strip before building.
+
+## 6 Players and gear
+**DMF models** (`dmf.py` read, `dmfw.py` writes rigid head gear): 75 bones, parts in named groups. Triangle facing alternates from the start of each strip.
+- Bodies 2,700 triangles near and 1,500 far; faces 770 and 400; gear 600 and 300.
+- **Always use the near version:** 63 records at 0x4df100-0x4e0440 hold the switch size (0.3 near, 0.0725 far). The disc sets them to 0.001. No speed loss was measurable.
+
+**Hats:** PLAHAT entry = `((style−1)*14 + shape*2) | 1` near, +1 far; 7 head shapes. Original styles 1-18. **Style 19 is our mascot head**, entries 253-266, worn by player slot 3 on field 11 (`gear.py`). A full head also needs its texture slot enlarged, hair and face parts hidden, and a neck.
+
+**Outfits:** 0x55d5a0, 0xbc bytes a player: +0x6c head shape, +0x70 hat style.
+
+## 7 Textures
+**MMAP** (`mmaptex.py` for player textures, `cards.linear` / `cards.put` or `backyard/tools/mmap8.py` for menu pictures).
+- Player textures are swizzled 8-bit with a half-size copy. Menu pictures and loading screens are plain rows.
+- Sizes: heads 256x128, torsos 256x256, field photos 512x256, loading screens 640x448.
+- HD skins: `hdplayers.py sheets`, `send`, `cut`. `cut` also adds back cloth grain that the upscaler smooths away (`detail()`): what the original has and the shrunken big picture lacks. 1,814 different player textures; four times larger, on a ComfyUI server (`COMFY_URL`).
+- The older jersey pictures in `art/upscaled` have invented colours: of 194 checked, 119 were more than 5 of 255 off at their worst spot, two more than 20 (Seahawks jersey `1b88ca25d584cae0`: purple trim). `art/install.py` copies them over `hd/players`. All 184 were remade with `hdplayers.py`: median error 1.9 instead of 5.4, worst 13.4 instead of 62.5 (measured on the files, not yet seen in the game). `hdplayers.py` keeps the original colours; check new pictures by shrinking them and comparing with the original.
+- Several folders can hold the same picture name, and the last one copied wins. On 2026-12-25 sharpened originals hid 92 redrawn menu and loading pictures. After adding a picture set, compare its names with what `art/ui/build.py OUT_FOLDER` writes, then look at a loading screen in the game.
+
+**Sharper originals** (`graphics/`, steps in its README): every field, menu, effect and football picture that `art/` has not redrawn, enlarged on the Mac with Real-ESRGAN.
+- `graphics/mmaps.py` lists every MMAP outside the character archives and which are still old. Formats in the header: 6 = swizzled 8-bit, 1 = 8-bit rows, 0 and 5 = 4-bit rows. Archives nest; `nest.walk` opens them.
+- STATMOD 131 and up are the team footballs, UIS_PORT the portraits, UIS_FSEL the field-select paintings, MINIGAMP the minigame paintings, STATMOD 113-123 splashes and glows.
+- The enlarger wipes grain off grass, dirt, concrete and snow. Add a grain map sized in yards, or the ground looks like plastic. Leave cracks and stains out of it: anything that stands out repeats like wallpaper.
+- 16-colour pictures enlarge into hard blotches. Blur them by about 1.3 original pixels first (`PRE`).
+- Glows and soft shadows: only smooth them. The game stacks many lamp glows (`b54c04`, `7259e7`), so any step in one shows as rings; `round_glow` rebuilds them without steps.
+- The enlarger misreads words 16 pixels high ("Team 1" became "Team !"). Letter them again. It also smears speckled see-through dirt: only resize that.
+- **Rain and snow** are one sheet, `afd3dd29363b4759` (256x128, 40 faint blobs in frames). The game stretches a blob into each streak. Sharpened, the blobs became hard chips and the rain turned into dashes. `graphics/keep.py DUMP` puts the original back. Found by comparing the pictures Florida uses with replacements off and on; checked in the game.
+- Lamp beams `ac0471`, `beb44c`, `c09ea0` have 16 brightness steps: `GLOW` in `graphics/fields.py` blurs them by about 2.6 original pixels before enlarging. Pictures in `SAME` stay at their first size.
+- To find who draws something: turn `LoadTextureReplacements` off, clear the dump folder, load that field, and compare the dump with the replacements. Do not filter by size: the rain sheet is 256 wide.
+- `graphics/check.py` finds pictures that drifted from their original. Look at its worst ones, then at the game.
+
+## 8 Menus, letters, loading screens
+- `loading.py`: tips worded in `screens.json`, scenes in `ui/scenes/`. The progress block shows through a hole at x 30-262, y 410-424 of 640x448; keep it transparent.
+- `panels.py`, `icons.py`, `cards.py`: badges, meters, posters, location pictures. `buttons.py` with `buttons.txt`: the 85 controller buttons, tick boxes, locks and online signs, which came in five clashing sets (LGENERAL 2-3, LCOMMON 1, ARTINGAM 0, UIS_BUTT, PGENERAL 2). `pictures.py` with `pictures.txt`: field-select paintings, minigame posters, city icons. `fonts.py`: 64 letter sheets.
+- `shapes.py` with `shapes.json`: 23 brush strokes, splats and torn frames (MAINFLOW 16, 23, 29, 31; LCOMMON 0; PGENERAL 1; UIS_INGM 10, 11, 14, 20, 21, 23). The game tints most of them and puts text on top, so keep the box and the plain color. The name plate `8609e4` is 128x64 and its text sits around y 28: a plate drawn only in the top half leaves the name hanging below it.
+- The Respect the Street map is four 256x256 pictures that join into one (left to right, top to bottom: `40c067`, `d8ed5b`, `6faef2`, `4b1b27`). The game puts city signs on top at fixed places, so `map.py` keeps coast, routes and names where they were. Seen in the game with California and Colorado in the right spots.
+- The game turns the team color chip `f8feb4` to three angles, so it must be round. Titles use `2b0f7d`.
+- PCSX2 reads the list of replacement pictures only at start. Restart it after adding files or it shows the old ones.
+- The picture model for `scenes.py` runs at cfg 1, so it ignores negative prompts. "No helmets, never a stadium" draws helmets and a stadium. Describe only what should be there. "Jersey" and "football player" also bring brand marks.
+- Pictures chosen by the `ENVR` table (`EPIC`, `EPC2`) show in the location list. **Quick Game's photo is separate:** baked into PREGAME entry 2 (`menuphoto.py`).
+- Letters in a match get a new texture name each time, so the `HD menu letters` patch writes them into memory. `ramfont.py` rewrites only its own section. It leaves the game's own drawing of ® © ★ in place (word 0x12481248 means "keep"); those areas must not reach into letters, or a, c, e and z of the headings show specks of the old ones (fixed 2026-12-25, seen clean in a match).
+- The logo, menu background and first loading screen use the custom team art listed in `art/pack.json`.
+
+## 9 Program map
+Address = file offset + 0xFF000. `gp` = 0x555bf0. **Below about 0x1D0000 is menu code and is wiped during matches.**
+
+| Address | What |
+|---|---|
+| 0x3cb3f8 | Reads the TV setting; returning 1 turns on real 16:9 |
+| 0x2725e4 | Per-frame field update call; a walking figure hooks it |
+| 0x3dc14c | Called every frame; test discs hook the controller here |
+| 0x555c98, 0x54e2bc | Frame counters. Use them for speed and to time tests |
+| 0x54f248 | Frame counter that runs in the menus, about 30 a second (the two above stay at 0 there) |
+| 0x2723c0 / 0x272980 | Set / get current field |
+| 0x271c30 | First archive entry of the field |
+| 0x22b5c8 | Opens a field's database row |
+| 0x4fea30 | Location order; twelve count checks at 0x13f838-0x13fcd0 and 0x11f4fc |
+| 0x38d1d8 | Picks the loading screen; table at 0x53bf40 |
+| 0x203a38 | Loads the solids |
+| 0x1f81e0, 0x1f8bd4, 0x1f8de0 | Hat style, gear texture, end of outfit setup |
+| 0x3c77c4 | Attaches a font; the letters patch hooks it |
+| 0x404e50 | Copies movie frames to the screen |
+
+**Live match memory:** players at 0x6414b0, 0x1520 bytes each, 14 of them (0-6 yours); position x, y, z at +0x198; animation tracks at +0x34c (the state stack is at +0x33c; code.md counts from 0x6414a0, so add 0x10). Positions are turned so the offense always goes +y; world position is the negative when byte 0x39 of the struct at 0x631390 is 1. `t9` objects are placed exactly as written in every match.
+
+## 10 Memory in use
+| Range | Used by |
+|---|---|
+| 0x8C000-0xAAFFF | Letters and movie patches |
+| 0xF8000-0xF8020 | Chosen extra field; walking figure's table address, scan place and step count at 0xF8004, 0xF8008, 0xF800C; test button mailbox at 0xF8010 |
+| 0x475600-0x475B97 | Our code on the disc: 1,432 bytes, 1,176 used on a test disc (256 free). The last word (0x475B94) keeps the checksum |
+
+Other unused functions that stay loaded: 0x49b218 (1,568 bytes), 0x464290 (1,396), 0x49ae88 (892), 0x4ba120 (616). Check again before using one.
+
+At most **four** extra fields: the order table has 14 places. Three are used.
+
+## 11 Saves
+Card saves: `BASLUS-21482C<name>` is a profile with one TDB database; `BASLUS-21482BOptions` is options. The game loads the last custom team on the card.
+
+| Table | Holds |
+|---|---|
+| `CRTM`, `CRPY`, `CRPP` | Custom team, its players, their 128x128 portraits |
+| `LTEM.TVIS` = 1 | Hidden teams open |
+| `LGER.GLCK`, `HLCK.HLCK`, `TLCK.TLCK`, `LFBS.LFBL`, `LDCL.DCLL`, `LKLG.LGLK`, `LKEN.ENLK` = 0 | Gear, hair, tattoos, balls, decals, logos, bonus fields open |
+| `CHTS.CHUL` = 1 | Cheats listed (`CHEN` turns one on) |
+| `CHIN.CICP` | Credits |
+
+Skills are ten fields up to 100: `PPSS PSPD PAGI PCTH PJUM PBTK PBLK PCOV PTAK PDFT`. That 100 is the cap is a *guess*. Team colors are numbers 0-127 in a 16-wide picker.
+
+Tools: `team/editor.py` in the mod project, `tools/unlock.py [card]` here. All refuse to run while the game has the card open.
+
+**Team size.** `CRPY` has room for 15 players and takes an eighth, but a match fields seven a team; the game chooses them itself at the start (table `DCHT`, in memory only). RAM, one match. What decides who sits out is not known.
+
+**A rideable animal** (in the mod project's backyard field). A 3D model that walks and can be ridden. Its routine sits on an unused function at 0x27abb0 (2,372 bytes free; 0x27a608 has 1,444 more), called from 0x2725e4 before whatever was there. It finds its tables in the loaded field by the word 0x44524843. State at 0xF8004-0xF800C. A small simulator of the routine, run for both field directions after every change, catches most mistakes without the game.
+
+## 12 Playing and testing
+Keyboard in PCSX2: Return Start, K X, L Circle, J Square, I Triangle, arrows D-pad.
+Runner: X jumps, Circle jukes, R2 turbo. Triangle after a play opens the photo camera (Start leaves it).
+
+Test disc: `make_disc.py OUT.iso --test`. Drive it from `world/tools`:
+
+    python emu.py "boot quick w:2 down:.9 x:3 shot" out.png
+
+`button:wait`, `shot`, `w:seconds`, `saveN`, `loadN`; `quick` waits for the Quick Game page by watching memory. Location opens on Texas; Right goes to Salt Lake City, the high school field, backyard, Florida. `backyard/tools/setup.sh` starts a custom-team match on a disc whose first extra field is the yard; on the combined disc the yard is three to the right of Texas.
+
+- The original disc and the finished disc have no button hook. Use the `[TESTPAD]` idea (a test-only patch) or a `--test` disc.
+- Idling at the title or main menu starts Demo Mode.
+- **Testing one object quickly.** Get a runner loose on a running play and save a state. Then for each object: load the state, wait until the runner moves (up to about 2 s), write a position 5 yards away to +0x198 and again to +0x1a4, hold the stick toward it, press X at a set distance, and log the position and animation code. Move the other players to one end first or they end the play. Moving players during a kick return ends it too.
+- `world/tools/walltest.py out.png right:9,0,1,0,15 left:-9,0,-1,0,15` does all this: hands off to player 1, parks the others, steers, jumps, and prints the path and codes. Start from a state saved at the line before a running play.
+- **Time tests by the frame counter, not the clock.** With other work on the Mac the game ran at 1 to 20 frames a second, and short button taps were never seen. A half-written save state (`.part`) then means slow, not hung: check that the frame counter still moves.
+- The coin toss varies, so a fixed list of button presses can end on a kick-off. Look at a picture before saving a state.
+- If every test ends at the same odd spot, the runner was already tackled when the state was saved. Make a new state; the results mean nothing.
+- Save states belong to one disc build. After a rebuild, boot fresh: an old state still holds the old solids and scenery.
+- During instant replay the match clock (0x54e2bc) stands still, so a script that waits on it looks hung. The game is fine.
+- The emulator refuses to save a state while the game writes to the memory card (just after quitting a match). Wait and try again.
+- Quick Game remembers the last field, so count Left/Right from there, not from Texas, and check the field number at 0x272980's variable or a picture.
+- To try a different wall panel, patch it in memory (search for its corner values as floats). It takes seconds instead of a rebuild.
+- `backyard/tools/play.py SECONDS out.png` plays downs by itself and makes a picture sheet. It must not press Circle after a play, which opens the replay.
+- Test for every field: name and photo in the list, loading screen, kick-off, plays both ways, run into each solid, score, pause menu.
+
+## 13 Recipes
+**New field.** Model it with `smfw.Scene` (copy `field_slc.py` or `yard.py`). Return a dict with `base`, nine `blobs`, `row` (names), `pics` (two photo and loading pairs), and optional `solids` and `swap`. Add it to `fields()` in `combine/make_disc.py`, last. Preview with `view1.sh`, build with `--test`, play, then run `combine/install.py`.
+
+**A field from a real place** (how the backyard was made; tools in `backyard/tools/`):
+1. Sort photos and phone scans (Scaniverse `.usdz`, opened in Blender) by which side they show. A scan gives true sizes and positions; photos give the pictures.
+2. Fix the scale. The game needs 35 x 100 yards. A small lawn has to be spread out lengthwise, while the things on it keep their real size.
+3. Flatten walls and fences from photos by marking four corners (`newcut.py`, `walls.py`). Cut trees out against clear sky (`trees.py`, `cut.py`). Paint one long ground picture with shadows and chalk (`ground.py`).
+4. Before building, list what each photo shows at both ends and every side: where a fence stops, what is open. The first version ran a fence 24 yards too far because nobody checked where it ended.
+5. Leave open sides open. Players run out of bounds; never add an invisible wall.
+6. Look from both ends in play. A fence right behind an end zone can block the camera for a moment.
+7. Keep photos, scans and the pictures made from them out of git.
+
+**New art for something on screen.** Dump its texture, draw it larger, save under the same name, put it in a folder `combine/install.py` copies.
+
+**New behaviour.** Prefer a section in `pcsx2/patches/`, plus its `Enable =` line in `pcsx2/gamesettings/`. Use the disc only for code that must go with new files.
+
+**New gear.** Follow `gear.py`: a new style number, models for seven head shapes near and far, one texture, and the three hooks.
+
+**New team or stats.** Edit the save, not the disc.
+
+## 14 Unsolved
+- Play-test of 25 December: the high school field, Salt Lake City and the backyard played both ways with walls, replay and pause fine; Texas unchanged. A wall behind an end zone hides a runner right against it if it is too tall: the high school field's end wall was cut from 1.6 to 1.15 yards (`hP` in the field's own script) and head, shoulders and ball now stay in view; the yard's fence was changed by its own session. Also checked: Texas, Florida and the high school field one after another without a restart, Restart Game on the high school field, a tutorial, Crush the Carrier on Salt Lake City, and a Respect the Street match all start. No match has been played to the final score.
+- Finished disc of 25 December, played on a private copy with the test hook added as a patch (emulator.md): Florida, the backyard and Salt Lake City one after another without a restart; the high school field with a runner at the lower end wall; Pickup Game from draft to match; a tutorial to its first prompt; Respect the Street to the play-picking screen. All fine. Not tested: a match to its final score, Street Online, two players, a real PlayStation 2.
+- Glow, beam and rain pictures need care when enlarged. On Florida, the same saved moment with replacement art off and on showed smooth lamp beams turning into stepped rings and long rain streaks into short dashes. The cause in the pictures was not traced; compare off and on before keeping such art.
+- Speech scripts are not decoded. Animation is being worked on. Plays are decoded: see rules.md.
+- Body and face models can be read, but only rigid head gear can be written.
+- Full-size movies: frames can't be replaced like textures.
+- A few sky specks at Salt Lake City. The mascot head's neck was not checked up close.
+
+**HD names the installer cannot work out.** `combine/hd.py` names textures from the disc at full size. The game also loads one piece of the backyard lawn at an odd size (`eaa6999287de78ce-6f0dab5f3d69e6e7-00001e13.png`, 2048x972). It was found by dumping textures during a match. `combine/install.py` copies it from `backyard/work/hdnew/`, which is local only; if the lawn's art changes, dump it again.
