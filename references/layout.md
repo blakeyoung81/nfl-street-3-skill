@@ -3,7 +3,7 @@
 US version, SLUS-21482, checksum **E31B62CC**, 640x448. Checked on the disc or in the running game unless marked *guess*. First written 2026-12-25.
 
 ## Contents
-1 Where the tools are · 2 Disc files · 3 Archives · 4 Fields · 5 Solids and loose objects · 6 Players and gear · 7 Textures · 8 Menus, letters, loading screens · 9 Program map · 10 Memory in use · 11 Saves · 12 Playing and testing · 13 Recipes · 14 Unsolved
+1 Where the tools are · 2 Disc files · 3 Archives · 4 Fields · 5 Solids and loose objects · 6 Players and gear · 7 Textures · 8 Menus, letters, loading screens · 9 Program map · 10 Memory in use · 11 Saves · 12 Playing and testing · 13 Recipes · 14 Unsolved, rosters · 15 Particle effects
 
 ## 1 Where the tools are
 The readers named here (`terf.py`, `smf.py`, `coll.py`, `tdb.py` and so on) are in [../tools](../tools); see [tools-here.md](tools-here.md). They read your own disc, found through `NFLS3_ISO`, and never write to it.
@@ -365,3 +365,15 @@ Teams 1-32 are the league, 34 the legends, 36-43 the divisions. The team card sh
 - **Everything open** in a new profile: the fields of section 11 set in entry 5, plus `UINF.UICA` for credits, and `DCAL.DCLL`, `LOGO.LGLK`, `TATO.TLCK` = 0 in entry 2. (Live: a new profile in memory has all of them open)
 
 Scripts: `rosters/build.py` and `rosters/toggle.py` in the mod project.
+
+## 15 Particle effects: dust, sparks, smoke, confetti
+
+`STATMOD.DAT` entries 24 to 100 and 110 are effect descriptions (`1.0b`, 663 to 759 bytes, numbers not aligned), 101 to 109 their picture sheets. Reader 0x3d9ac8, birth of a bit 0x3d7b78, rate 0x3d8150. `graphics/psf.py` in the mod project reads every field and prints them. (Code; all 78 read to the last byte)
+
+- **Fields that matter:** burst length (60ths of a second), ending mode (1 = one burst, 0 = goes on), colour and strength, rate per second, size and variation, speed, life from and to, spread, the most bits alive, name of the picture sheet.
+- **Names** resolve by hash as in OBJDEFS: PSF_DUST_FOOTSTEP 24, PSF_TRASH 57, PSF_FIREWORK4 87, PSF_BirdEscape 110.
+- **Which effect goes with which ground:** 0x328af8 (steps) and 0x328b58 (hits) turn the ground kind into a slot: 2 grass 35/36, 3 and 9 dust 24/25, 4 dirt 28/29, 6 snow 31/32, 7 water 33/34; the rest have none. Slot to entry: table at 0x4dc1ec, 12 bytes each.
+- **How many at once:** counts at 0x56b44c, one word per slot, set for the kinds of ground a field has: 14 step bursts and 3 hit bursts per kind (28 and 6 with dust only), 14 breaths, 8 fireworks. (Live: 39 saved states)
+- **Memory:** 88 bytes for each possible bit of each prepared burst, for the whole match. If the "own limit" byte is 0 the game uses 70 instead of the effect's number, so the fireworks never show more than 70 of about 130 sparks. Entries 84 and 85 reserve 400 and 1000 but never make more than about 40 and 200.
+- **Steps:** a foot starts no new puff while its last one is still there. Longer life means fewer puffs.
+
