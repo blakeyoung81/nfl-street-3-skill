@@ -228,6 +228,13 @@ All the routines in section 9 of layout.md do what it says. Four addresses are i
 | 0x3dc14c | 0x3dbe70: reads one controller |
 | 0x3c77c4 | 0x3c7720: attaches a font |
 
+## Frame loop, lamp glows and loading
+- **Match loop** (*Live*): counter 0x555c98 goes up by one a loop, and each loop is one 60th of play, so a late loop is slow motion, not a skipped step. Picture counter 0x553958 (0x3f3078). Clock in 60ths: word at 0x553954, then +0x20.
+- **Lamp glows** (*Code*, cost *Live*): 0x32ae88 draws them for each view. 0x3941e8 asks for the whole depth picture (640x224, 16 bit) to be copied from the graphics chip to memory every frame; interrupt 0x393e30 does it, buffer pointer at 0x551ba4. 0x392e18 reads one point of it for each lamp of type 1 and sets visible or not at +0x11; 0x3924d8 fades the glow. Byte 0x551b98 = 0 stops the copy. In PCSX2 the copy makes the main thread wait for the graphics chip: 156 of 290 samples at one line-up on a busy Mac. Live plays were not sampled.
+- **Load log** (*Live*): the game can log each file opened, each piece read and named steps, with its own clock (0x3ed240; on/off bytes 0x553880 and 0x553881, buffer size 0x553868, write place 0x55386c, start 0x553870). `Q` = from the pack, `i` = player pieces (also when they come from the pack), `-` = from the archive.
+- **Match load** (*Live*, one field, PCSX2): 8.7 s, half of it the players: about 120 separate reads from PLATEX, sorted by entry number (0x34c628). Asynchronous reads (0x3e7d80), such as the 12 from FIELDSFX, never use the pack (*Code*).
+- **Bare skin pictures** go by name `PLATEX_<part>_<build><skin>`, 9 parts, 3 builds, 12 tones, entries between 13521 and 13880. Nothing found uses their numbers directly (*Code*), so they may be renumbered if name, place and size move together (checked on files, not played).
+
 ## Still open
 - Leap phase 9.
 - The rest is listed at the end of rules.md.
