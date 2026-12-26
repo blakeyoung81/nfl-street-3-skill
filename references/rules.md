@@ -9,7 +9,8 @@ Look things up with `scripts/codemap.py nfl3 fn ADDRESS` (what a routine touches
 |---|---|
 | Points for any trick | Trick table in memory, or table TKPT/TPCC in TEMPLATE.DAT |
 | Gamebreaker cost and cap | One costs 3,000 meter points (0x2a34c0). The most a team can hold is at 0x54f7b8: 9,000 |
-| Yards for a first down | 0x2727b0; normal value at 0x56b418, 10 with the cheat |
+| Yards for a first down | 0x2727b0; normal value at 0x56b418 (20 in every saved match, RAM), 10 with the cheat |
+| Where the first-down line goes | 0x365db8. It is not ball + yards: the field is cut into fixed zones of that length from the offense's own goal line, and the line is the end of the ball's zone, so a new first down can have 0 to 20 yards to go. Past the goal it is goal + 1. The markers (0x1f6928), field line (0x39f228), down text (0x36b678) and rule (0x270058) all read record +8 |
 | Rubber-banding | Option 8 off, or make 0x268410 give 0 |
 | Computer strength | 0x2778e0 gives each team's level; numbers at 0x54f478 |
 | Turbo cost and refill | 0x566c18 cost by kind, +0x20 of a player's turbo record |
@@ -156,7 +157,7 @@ A byte each at 0x55fba8 + number (0x204b68 reads). They count only when the matc
 | Offset | What |
 |---|---|
 | +0 | Down, from 0 (*guess*) |
-| +4, +8, +0xc | Old and new first-down line, ball spot |
+| +4, +8, +0xc | Old and new first-down line, ball spot (x; its yards up the field are at +0x10) |
 | +0x2c, +0x30 | Last and current kind of play |
 | +0x34 | Flag bits (0x365ef0 tests, 0x365f10 sets) |
 | +0x38, +0x39 | Team on offense, field turned round |
