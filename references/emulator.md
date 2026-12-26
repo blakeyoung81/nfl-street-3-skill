@@ -67,7 +67,8 @@ patch=1,EE,003cb3f8,word,03e00008
 
 ## Driving the game
 - **PINE** is the emulator's control socket: `$TMPDIR/pcsx2.sock` for slot 28011, `pcsx2.sock.PORT` for others. `scripts/pine.py` reads and writes memory, waits for text to appear in memory, and takes pictures through a save state.
-- **One client only.** A second connection can hang or kill the emulator.
+- **One client only.** A second connection waits its turn. If it asks something and gives up before its turn comes, PCSX2 2.8.2 on a Mac closes without a message: macOS refuses the no-SIGPIPE option on a socket whose other end is gone, so the late answer kills the program. (Read in its source, `PINE.cpp`; the same steps with plain sockets died the same way. Not yet repeated on the emulator itself.)
+  - So: one lock per socket, no time limit on the first question, and don't kill a script that is still waiting for its first answer. After one answer, hanging up is safe. `scripts/pine.py` does the first two.
 - PINE can't press buttons. The dependable way is a test-only hook on the disc: a call the game makes every frame reads a "mailbox" word in low memory and merges it into the pad state (`build.py --test`, mailbox `0xF8010`). Never ship it.
 - PCSX2 refuses a save state while the game writes to the memory card ("The memory card is busy" in emulog.txt), for instance right after quitting a match. Ask again a few seconds later; it is not a hang.
 - To test a finished disc that has no button hook, add the hook as a patch in the private copy only. For NFL Street 3: assemble `build.PAD` at 0xFA000 and point the call at 0x3DC14C to it (memory only, so the checksum stays). Keep the code off the mailbox's 4 KB page: with code at 0xF8100 and the mailbox at 0xF8010, PCSX2 died on the first button press; at 0xFA000 it worked.

@@ -9,10 +9,16 @@
   pine.py SOCKET shot  OUT.png STATES_FOLDER  picture, taken through save slot 9
 
 SOCKET is <TMPDIR of the emulator>/pcsx2.sock (slot 28011) or pcsx2.sock.PORT. Also usable as a module: Pine(path)."""
-import glob, os, socket, struct, sys, time, zipfile
+import fcntl, glob, os, socket, struct, sys, time, zipfile
 
 class Pine:
-    def __init__(s, path): s.s = socket.socket(socket.AF_UNIX); s.s.settimeout(20); s.s.connect(path)
+    # PCSX2 on a Mac dies if a client asks something while another is connected and then gives up. So a second client is
+    # refused here, and the first question has no time limit. After one answer, hanging up is safe.
+    def __init__(s, path):
+        s.lock = open(path + '.lock', 'w'); s.s = socket.socket(socket.AF_UNIX)
+        try: fcntl.flock(s.lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError: raise ConnectionError(f'another program is already using {path}') from None
+        s.s.connect(path)
     def get(s, n):
         b = b''
         while len(b) < n:
@@ -21,7 +27,7 @@ class Pine:
             b += c
         return b
     def tx(s, m):
-        s.s.sendall(struct.pack('<I', len(m) + 4) + m); r = s.get(struct.unpack('<I', s.get(4))[0] - 4)
+        s.s.sendall(struct.pack('<I', len(m) + 4) + m); r = s.get(struct.unpack('<I', s.get(4))[0] - 4); s.s.settimeout(20)
         if r[0]: raise RuntimeError('the emulator refused the request (no game running?)')
         return r[1:]
     def status(s): return ('running', 'paused', 'stopped')[struct.unpack('<I', s.tx(b'\x0f'))[0]]
