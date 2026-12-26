@@ -66,10 +66,10 @@ Clip numbers of 0x8000 and up are not in the bank. Where they come from is not w
 | 0x3b3a00 | Steps through a script | Code |
 | 0x39c858 | Unpacks a frame | Code |
 | 0x4da358 | Player states, 24 bytes each: enter, may be interrupted, every frame, controls, leave | Code |
-| 0x2c2410 | Put a state on top: set, stack (player +0x34c), new entry, player | Code |
-| 0x285150 | A pad's button values, 0xc4 bytes a pad | Code |
+| 0x2c2410 | Put a state on top: set, stack (player +0x34c), new entry, player | Live |
+| 0x285150 | A pad's button values, 0xc4 bytes a pad; +0x20 and +0x24 are the left stick | Live |
 
-State 9 only starts a clip: its every-frame routine says "finished" at once. A move that should last needs a state of its own. States 0x49-0x53 are empty.
+State 9 only starts a clip: its every-frame routine says "finished" at once. A move that should last needs a state of its own. States 0x49-0x53 are empty; 0x50 is used by our dances.
 
 **Free groups** (no clips, usual chooser) include 0x0-0x9, 0xb-0x15, 0x17, 0x1a, 0x1b, 0x1d, 0x40, 0x41, 0x57-0x5a, 0x65-0x69, 0x6c-0x73, 0x88-0x8e. *RAM.* Check that no code starts one before using it.
 
@@ -82,4 +82,11 @@ A DMF model (`dmf.py`) has 75 named bones. Its palette is a list of u32: weight 
 3. `animw.add_groups()` puts it in entry 74, the smallest bank. All 347 old frames read back the same. *File.*
 4. Give it a state and something that starts it.
 
-Not yet watched in a match.
+*Live:* four dances were added this way as groups 0x0b-0x0e in entry 74, with player state 0x50. After a play the D-pad starts them for every player of that team, they blend in and out, and the next play runs as usual.
+
+**What the test showed** (*Live*):
+- Pad values 0-3 at 0x285150 are the D-pad: up, down, left, right.
+- A state that may not be interrupted (0x10, being tackled) keeps the new one waiting under it. The player starts dancing when he is up.
+- The phase of play goes 4 (over), 5 (between plays), 2 (at the line), 3 (live). Phase 4 lasts about 5 to 8 seconds.
+- Track bytes: +0x5c and +0x5e are the frame now and the next one, +0x60 how far between them.
+- Don't write program code into a running PCSX2 through PINE: it closed the emulator. Build it into the disc.
