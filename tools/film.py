@@ -7,7 +7,7 @@ import os, struct, subprocess, sys, wave
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H] if os.path.exists(H + '/iso.py') else [os.path.expanduser('~/.claude/skills/nfl-street-3/tools')]
 from iso import original
 from terf import Terf
-LOGO = 5; READY = {5: 'ghetto_ball.mpc'}      # finished films to put on the disc, by number; not in the public repo
+LOGO = 5; READY = {**dict.fromkeys((0, 1, 2, 3, 4, 6, 11), 'opening.mpc'), 5: 'ghetto_ball.mpc', **dict.fromkeys(range(12, 16), 'reward.mpc')}      # finished films to put on the disc, by number; not in the public repo
 
 def chunks(b):
     p = 0; o = []
