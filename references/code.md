@@ -174,6 +174,14 @@ Free: only 0x50 to 0x53 were looked at for new features, and all four hold the e
 **How a style move runs** (*Code*): the button routine puts juke 0x22 or spin 0x23 on top. Its clip sends 0xC006 (bit 1 at +0xc: fake out defenders, 0x274660), 0xC028 (bit 0x40000000: pay the trick) and 0xC004 (bit 4: over). While it runs +0x20e is 0, so the clip moves the player. At the end +0x20e = 1, +0x200 = 0.72, +0x204 and +0x208 = the facing at +0x1c0. If +9 is no longer 1 he was hit, and 0x0b takes over.
 Clips have the ball in the right hand. +0x344 = 1 means it is in the left: the routine then flips the track's mirror bit (0x3b0c80 reads it, 0x3b0c90 sets it; track +7, bit 0). Side 3 at +0x42d is his left, 6 his right.
 
+**Early presses, quick exits** (*Code*):
+- A press is lost while he is busy. 0x2c5c10(player) says whether he may start a move: not in states 5, 0xa, 0xb, 0xf, 0x10, 0x11, 0x19, 0x1a, 0x1b, 0x20, 0x22, 0x23, 0x24, 0x2b, 0x33, 0x5b, 0x65, 0x66.
+- In a controller's record: byte 0x64 bit 1 dive, bit 4 tackle or go up for the ball; 0x67 bit 0x20 juke or spin; 0x68 bit 0x20 leap; 0x69 bit 1 stiff arm.
+- A juke goes out when its button is let go. *0x54f5a4 leads to 0x10 bytes per controller; +4 is when the button went down. Setting +4 with the button up replays a tap.
+- Clip groups: juke 0x16 and 0xb3, spin 0x9a, tackle try 0x44. 0x3b41c8(share, track + 0x4c) sets how long a clip lasts against its normal time; the same call twice changes nothing.
+- 0x277c88 is how many frames a computer player on Normal needs to notice what the ball does (12; Easy 20; hardest 6).
+- 0x325990 runs the camera during a play; 0x325d10 eases its distance.
+
 **Controls** (*Code*): 0x283f38 is the ball carrier's, 0x284098 the controlled defender's. Both first call 0x283800, which fills a 0x68-byte record: +4, +8 the left stick (right and up positive), then a bit an action from +0x5c. Actions 11, 15 and 16, the fourth shoulder button (held, pressed), are read by neither of the two, so that button is free there.
 
 **Paying points** (*Code*): 0x2a0c28(team, trick, meter, taken, points, 0, 1, short name; on the stack long name, and at +8 stage 3). The long name is read from 0x521400 + 0x50 x number, and the number may be negative, so a name of your own can stand anywhere in memory that fits that step. Trick 0x70 is a plain one to use.
