@@ -18,11 +18,13 @@ Read one with `tools/apt.py MOVIE CONST all`; add to one with `tools/aptw.py`. T
 
 Characters start with a type: 1 shape, 2 text, 5 sprite, 7 picture, 9 movie. An import is a 0 in the character table. New data can go behind the old file; only the header's pointers and counts change. The stage is 649 x 480 and widescreen squeezes it, so check proportions in 16:9.
 
-Ready parts to import from `Common`: `Image` and `PaletteImage` (1 x 1, sized by their matrix; start values `_type`, `_nLib`, `_nItem`, `_nPalette`; `SetItem`, `SetPalette`), `StatMeter` (`SetStat`, 0-100). Libraries: 1 team logos, 2 player portraits, 3 field pictures, 4 other logos. Pictures arrive from the disc a moment after `SetItem`.
+Ready parts to import from `Common`: `Image` and `PaletteImage` (1 x 1, sized by their matrix; start values `_type`, `_nLib`, `_nItem`, `_nPalette`; `SetItem`, `SetPalette`), `StatMeter` (`SetStat`, 0-100). Libraries: 1 team logos, 2 player portraits, 3 field pictures, 4 other logos. Pictures arrive from the disc a moment after `SetItem`, but only while the part is visible. To load one early, keep it visible and move it off the screen (`_x` 2000).
 
 ## Script
 Flash 6 style byte code plus EA's short forms. Text in the code can be written straight in the movie file (0xa1, 0xa4, 0xa5), so the constants file can stay as it is.
 - Arguments go on the stack last one first, then their number.
+- A page's script runs before the texts and pictures of its parts exist. What it writes in the first frame is lost; wait a few frames.
+- An unset value counts as 0, so team 0 looks like "nothing yet". Compare id + 1.
 - **Don't name a returned field `key`.** The script read nothing back from it, while `sum` beside it worked. `rank` works. Probably the built-in `Key` object (*guess*).
 
 ## Asking the game something
