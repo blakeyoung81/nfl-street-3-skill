@@ -127,6 +127,14 @@ Results in the backyard with X:
 
 **Outfits:** 0x55d5a0, 0xbc bytes a player: +0x6c head shape, +0x70 hat style.
 
+**The gear list** is `GEAR` in `TEMPLATE` entry 2, 542 rows (*Code*, and read from the tables; adding rows is not yet seen in a running game):
+- `GRTI` type (0 hat, 1 eyes, 5 wrist, 6 glove, 7 sock, 8 shoe, 9 shirt, 10 pants, 11 chain, 12 medallion), `GEID` number within the type (what the player's `PHAT`, `PEWR`, `PWRT`, `PSHO`, `PJCT`, `PMED` hold), `GPKY` key over the whole table, `GRSI` model kind, `GBST` texture name, `GRNM` shown name.
+- Edit menus list every row of a type (0x133ef0). A row without an `LGER` row counts as open (0x22da60).
+- Most textures are found by name: `PLATEX_<GBST>_<slot>`, slots HAT, EYE, WRIST, SHOE, LOWERSHIN and so on (built at 0x1f7348). The name number is `h = h*base + letter`, upper case, 32 bits, base in the archive's `HSH1` part at +20.
+- **Chains and medallions go by number instead** (0x1f8308): chain picture `0x3b7e + chain`; medallion `0x3b87 + 2*(medallion-1)`, +1 with a platinum chain (2, 4, 6, 8); `0x3656` without one. Model (0x1f9188): PLAJEWEL, 336 entries for each chain shape, 24 for each medallion shape. Medallions from 13 up share one plate: symbol on the upper two thirds, stones for the rim below.
+- `GRSI` to hat style: 0x1f8120. 0x1f7a10 switches body parts and skips kinds above 43. Only styles 15 and 16 hide the hair (0x1f88c0).
+- The seven head shapes of a hat are nearly one straight-line change of the first (typical error under 100 units of a 6,500 wide head, 190 for shape 2), so a new hat can be made once and moved to the others.
+
 ## 7 Textures
 **MMAP** (`mmaptex.py` for player textures, `cards.linear` / `cards.put` or `backyard/tools/mmap8.py` for menu pictures).
 - Player textures are swizzled 8-bit with a half-size copy. Menu pictures and loading screens are plain rows.
@@ -136,7 +144,7 @@ Results in the backyard with X:
 - Several folders can hold the same picture name, and the last one copied wins. On 2026-12-25 sharpened originals hid 92 redrawn menu and loading pictures. After adding a picture set, compare its names with what `art/ui/build.py OUT_FOLDER` writes, then look at a loading screen in the game.
 
 **Sharper originals** (`graphics/`, steps in its README): every field, menu, effect and football picture that `art/` has not redrawn, enlarged on the Mac with Real-ESRGAN.
-- `graphics/mmaps.py` lists every MMAP outside the character archives and which are still old. Formats in the header: 6 = swizzled 8-bit, 1 = 8-bit rows, 0 and 5 = 4-bit rows. Archives nest; `nest.walk` opens them.
+- `graphics/mmaps.py` lists every MMAP outside the character archives and which are still old. Formats in the header: 6 = swizzled 8-bit, 1 = 8-bit rows, 0 and 5 = 4-bit rows. The 32x32 chain and medallion pictures in `PLATEX` are also format 5 but are swizzled: a 16x8 32-bit upload read back as 4-bit. All 96 decode and pack again to the same bytes. Their half-size copy holds only its top rows, a quirk of the original tool. Archives nest; `nest.walk` opens them.
 - STATMOD 131 and up are the team footballs, UIS_PORT the portraits, UIS_FSEL the field-select paintings, MINIGAMP the minigame paintings, STATMOD 113-123 splashes and glows.
 - The enlarger wipes grain off grass, dirt, concrete and snow. Add a grain map sized in yards, or the ground looks like plastic. Leave cracks and stains out of it: anything that stands out repeats like wallpaper.
 - 16-colour pictures enlarge into hard blotches. Blur them by about 1.3 original pixels first (`PRE`).

@@ -3,12 +3,12 @@
 Runs right after the game reads controller 1. On a fresh press at the main menu (not on the screens after it, where a team list may be open) it finds the live
 tables and gives every PLAY, DCHT and TEAM row of the 32 teams and 8 division teams the right hidden bits for the other year (see build.py).
 
-On the Quick Game settings page both years of every team are in the list, one after the other: Right goes from Steelers '26 to Steelers '06 and then to the next team, for each side alone.
-The two ids differ by 128, and a match runs with either. The page's own functions do the work: 0x11f950 and 0x11f978 ask for the team before and after, 0x11f86c for a name, which gets '06
-behind it for an original team."""
+Where teams are picked (the Quick Game settings, and the team screen of the other games) both years of every team are in the list, one after the other: Right goes from Steelers '26 to
+Steelers '06 and then to the next team, for each side alone. The two ids differ by 128, and a match runs with either. The screens' own calls for the team before, the team after and a name
+(which gets '06 behind it for an original team) go through here. The team screen's list left out type 17, which is The Trio and the year that is off; it now leaves out The Trio by its id."""
 import os, struct, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.dirname(H) + '/world/tools']
-OFF = 0xFF000; HOOK = 0x3DC14C; PREV = 0x11F950; NEXT = 0x11F978; NAME = 0x11F86C; AT, ROOM = 0x464290, 1396; MENU = 0x1425A0; BUTTON = 0x01            # SELECT; 2 is L3, 4 is R3 (first button byte, 0 = pressed)
+OFF = 0xFF000; HOOK = 0x3DC14C; PREV = 0x11F950, 0x24E12C; NEXT = 0x11F978, 0x24E0C4; NAME = 0x11F86C, 0x24E064; OPENS = 0x11F3F0, 0x11F43C; AT, ROOM = 0x464290, 1396; MENU = 0x1425A0; BUTTON = 0x01            # SELECT; 2 is L3, 4 is R3 (first button byte, 0 = pressed)
 CODE = """
 addiu sp, sp, -48
 sd ra, 0(sp)
@@ -186,6 +186,7 @@ addiu sp, sp, -32
 sd ra, 0(sp)
 sd s0, 8(sp)
 sd s1, 16(sp)
+sd a0, 24(sp)              # which side's list
 lui s1, 0x13
 ori s1, s1, 0xe268
 jal kind
@@ -199,7 +200,19 @@ addiu s0, s0, -256
 walk:                      # the game's own next or previous, past the teams of the other year
 move a1, s0
 .word 0x0220f809           # jalr s1
-move a0, zero
+ld a0, 24(sp)
+li t0, 54
+beq v0, t0, walk           # The Trio is not for playing against
+move s0, v0
+li t0, COPY
+bne v0, t0, real
+nop
+jal saved                  # the disc's copy of the custom team: only when the saved one is not loaded
+ld a0, 24(sp)
+bne v0, zero, walk
+nop
+real:
+move v0, s0
 jal kind
 move a0, v0
 move s0, v0
@@ -223,6 +236,7 @@ addiu sp, sp, -32
 sd ra, 0(sp)
 sd s0, 8(sp)
 sd s1, 16(sp)
+sd a0, 24(sp)              # which side's list
 lui s1, 0x13
 ori s1, s1, 0xe2c0
 jal kind
@@ -244,6 +258,54 @@ or t7, t7, t5
 sltiu t5, a0, 256
 jr ra
 and t7, t7, t5
+saved:                     # a0 side -> v0: the custom team from the memory card is in that side's list
+sll t0, a0, 5
+sll t1, a0, 3
+addu t0, t0, t1
+sll t1, a0, 2
+addu t0, t0, t1            # 0x2c a side
+lui a0, 0x5d
+ori a0, a0, 0x4e10
+addu a0, a0, t0
+move a1, zero
+j 0x234250
+move a2, zero
+opens:                     # the Quick Game settings open: s0 is free there. Team 1 is the custom team the first time, and it is remembered after that
+addiu sp, sp, -16
+sd ra, 0(sp)
+jal saved
+move a0, zero
+li t2, COPY
+beq v0, zero, copied
+lui t0, 0x55
+move t2, zero
+copied:
+lui t1, HELDHI
+lw t3, FIRSTLO(t1)
+li t4, 1
+sw t4, FIRSTLO(t1)
+bne t3, zero, sides
+addiu t0, t0, 0x2478
+sw t2, 0(t0)
+sides:
+li t5, 2
+side:
+lw t3, 0(t0)
+beq t3, zero, custom
+li t4, COPY
+beq t3, t4, custom
+li t4, 33                  # a second player's own team, which may be gone
+bne t3, t4, kept
+nop
+custom:
+sw t2, 0(t0)
+kept:
+addiu t5, t5, -1
+bne t5, zero, side
+addiu t0, t0, 4
+ld ra, 0(sp)
+jr ra
+addiu sp, sp, 16
 name:                      # a0 team id, a1 where the name goes
 addiu sp, sp, -32
 sd ra, 0(sp)
@@ -278,6 +340,7 @@ jr ra
 addiu sp, sp, 32
 held:
 .word 0
+.word 0
 """
 def lines(s): return [x for x in (l.split('#')[0].strip() for l in s.strip().splitlines()) if x]
 def where(label):
@@ -288,7 +351,7 @@ def where(label):
 def code(previous, word):
     from asm import asm, hi, lo
     held = where('held'); s = CODE
-    for k, v in (('PREVIOUS', previous), ('BUTTON', BUTTON), ('HELDHI', hi(held)), ('HELDLO', lo16(held)), ('MENUHI', hi(MENU)), ('MENULO', lo16(MENU)), ('WORDHI', word >> 16), ('WORDLO', word & 0xffff)): s = s.replace(k, str(v))
+    for k, v in (('PREVIOUS', previous), ('BUTTON', BUTTON), ('HELDHI', hi(held)), ('HELDLO', lo16(held)), ('FIRSTLO', lo16(held + 4)), ('COPY', 59), ('MENUHI', hi(MENU)), ('MENULO', lo16(MENU)), ('WORDHI', word >> 16), ('WORDLO', word & 0xffff)): s = s.replace(k, str(v))
     c = asm(s, AT); assert 4 * len(c) <= ROOM, 4 * len(c); return c
 lo16 = lambda a: (a & 0xffff) - (0x10000 if a & 0x8000 else 0)
 def patch(elf, original):
@@ -296,8 +359,13 @@ def patch(elf, original):
     g = lambda b, a: struct.unpack_from('<I', b, a - OFF)[0]
     assert elf[AT - OFF:AT - OFF + ROOM] == original[AT - OFF:AT - OFF + ROOM], 'something else now uses the space for the year switch'
     w = g(elf, HOOK); assert w >> 26 == 3; c = code((w & 0x3ffffff) << 2, g(elf, MENU)); struct.pack_into(f'<{len(c)}I', elf, AT - OFF, *c); struct.pack_into('<I', elf, HOOK - OFF, 3 << 26 | AT >> 2)
-    for at, was, to in ((PREV, 0x13E2C0, 'before'), (NEXT, 0x13E268, 'after'), (NAME, 0x13E1D8, 'name')):
-        assert g(elf, at) == 3 << 26 | was >> 2, f'something else changed the Quick Game settings at {at:#x}'; struct.pack_into('<I', elf, at - OFF, 3 << 26 | where(to) >> 2)
+    for at, new in ((0x233DBC, 0x35088892), (0x233DC4, 0x35084754), (0x233DD4, 0x240C0036)):      # TTYP is not 17 -> TGID is not 54
+        assert g(elf, at) == g(original, at) and g(elf, at) >> 16 == new >> 16; struct.pack_into('<I', elf, at - OFF, new)
+    for at in (0x233DF0, 0x233DF4): assert g(elf, at) == g(original, at); struct.pack_into('<I', elf, at - OFF, 0x240C0063)      # either side may take the custom team
+    a, z = OPENS; assert elf[a - OFF:z - OFF] == original[a - OFF:z - OFF], 'something else changed how the Quick Game settings open'      # it turned the custom team and the legends into the Bears
+    w = [0xAF82C8A0, 3 << 26 | where('opens') >> 2, 0]; w += [0] * ((z - a) // 4 - len(w)); struct.pack_into(f'<{len(w)}I', elf, a - OFF, *w)
+    for at, was, to in [(a, w, t) for A, w, t in ((PREV, 0x13E2C0, 'before'), (NEXT, 0x13E268, 'after'), (NAME, 0x13E1D8, 'name')) for a in A]:
+        assert g(elf, at) == 3 << 26 | was >> 2, f'something else changed a team screen at {at:#x}'; struct.pack_into('<I', elf, at - OFF, 3 << 26 | where(to) >> 2)
     return 4 * len(c)
 if __name__ == '__main__':
     import capstone
