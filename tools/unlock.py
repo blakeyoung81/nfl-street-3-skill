@@ -4,9 +4,10 @@
 
 Backs the card up first and refuses to run while the game has it open. Players, stats, records and
 progress are kept; only the lock switches and store credits change."""
-import pathlib, shutil, subprocess, sys, time
+import pathlib, shutil, sys, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'team'))
 import tdb, ps2card, game
+from game import in_use
 
 RICH = 9_999_999
 # table, field, the value that means "open"
@@ -19,13 +20,6 @@ OPEN = (('LTEM', 'TVIS', 1),   # NFL Legends, the eight all-star teams, The Trio
         ('LDCL', 'DCLL', 0),   # decals
         ('LKLG', 'LGLK', 0),   # logos
         ('CHTS', 'CHUL', 1))   # cheats listed in the Cheats menu, all left switched off
-
-def in_use(card):
-    """True if anything has the card open, or PCSX2 is running. Test copies inside this project have cards of their own."""
-    if subprocess.run(['lsof', '-t', str(card)], capture_output=True, text=True).stdout.strip(): return True
-    if card.resolve().parent != game.CARDS.resolve(): return False
-    ps = subprocess.run(['ps', '-Axo', 'command='], capture_output=True, text=True).stdout.splitlines()
-    return any('.app/Contents/MacOS/PCSX2' in l.split(' -')[0] and '/NFL-Street-3/' not in l.split('.app/')[0] for l in ps)
 
 def unlock(blob):
     d = tdb.DB(bytearray(blob)); done = {}

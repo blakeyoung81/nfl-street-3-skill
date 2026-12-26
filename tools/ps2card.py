@@ -1,5 +1,5 @@
 """Minimal PS2 memory card (.ps2 image with ECC) reader and writer."""
-import struct, time
+import os, struct, time
 PAR = [bin(i).count('1') & 1 for i in range(256)]
 CPM = []
 for _b in range(256):
@@ -16,7 +16,8 @@ def ecc(chunk):
 USED = 0x80000000
 class Card:
     def __init__(s, path):
-        s.path = path; s.img = bytearray(open(path, 'rb').read())
+        s.path = path
+        with open(path, 'rb') as f: s.img = bytearray(f.read())
         assert s.img[:28] == b'Sony PS2 Memory Card Format ', 'not a formatted PS2 card'
         s.psz, s.ppc = struct.unpack_from('<HH', s.img, 0x28)
         s.clusters, s.alloc, s.aend, s.root = struct.unpack_from('<IIII', s.img, 0x30)
@@ -89,7 +90,15 @@ class Card:
             c = s.alloc + root[k // per]; d = bytearray(s.rd(c)); d[k % per * 512:(k % per + 1) * 512] = e; s.wr(c, bytes(d))
         edit(slot, s.ent(0x8427, 2 + len(files), first, save))
         if slot == rn: r = bytearray(s.rd(s.alloc + s.root)[:512]); struct.pack_into('<I', r, 4, rn + 1); edit(0, bytes(r))
-    def save(s, path=None): open(path or s.path, 'wb').write(s.img)
+    def save(s, path=None):
+        """Write a full copy next to the card, then swap it in, so a crash or a full disk can't leave half a card."""
+        to = os.path.realpath(path or s.path); tmp = f'{to}.{os.getpid()}.new'
+        try:
+            with open(tmp, 'wb') as f: f.write(s.img); f.flush(); os.fsync(f.fileno())
+            if os.path.exists(to): os.chmod(tmp, os.stat(to).st_mode & 0o777)
+            os.replace(tmp, to)
+        finally:
+            if os.path.exists(tmp): os.remove(tmp)
 def blank():
     """Return a freshly formatted, empty 8 MB card image."""
     c = Card.__new__(Card); c.path = None; c.psz, c.ppc, c.csz, c.spare, c.stride = 512, 2, 1024, 16, 528
