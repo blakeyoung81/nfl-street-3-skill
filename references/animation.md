@@ -81,12 +81,13 @@ A DMF model (`dmf.py`) has 75 named bones. Its palette is a list of u32: weight 
 - Hand banks: 79 (right, group 2) and 80 (left, group 3), 393 frames and 12 clips each. Loaded in a match. A frame is 2 bytes, then 17 x 3 plain s16 angles (104 bytes): no position or turn, unlike body frames. *File.*
 - The third angle curls a finger: more is tighter on the right hand, less on the left. *File, drawn as a stick figure.*
 - A player has two finger tracks a hand: controls at +0xff0 (12 bytes a hand), tracks at +0x1008 (0xf8 a hand), +0x11f8 (0x194 a hand); the hand clip and variant are bytes +0x42c, +0x42d. *Code.*
-- Script command **0xc013** takes two values, the hand and the clip, and starts that hand's group (0x26a778, then 0x26a6c8). *Code. Not tried in the game yet.*
+- Script command **0xc013** takes two values, the hand and the clip, and starts that hand's group (0x26a778, then 0x26a6c8). First value 1 = right, 0 = left (a byte table at 0x54f3b8 holds 0, 1, so it stays as it is). Write each as 0xA000 + value. *Code. Not tried in the game yet.*
 - No readable script in banks 65-76, 83 and 84 uses it. *File.* In one match, looked at between plays, all 14 players had empty finger tracks, so the fingers kept one shape. *RAM.* Other code that starts group 2 (0x269990, 0x269cb0) may still move them at other times.
 
 ## Making a new move
 1. Get motion from anywhere with a skeleton. NVIDIA's Kimodo writes one from a sentence; its bodies face the same way as the game's.
 2. Fit it to joints 0-25, keeping knees and elbows to one axis, and solve the legs so the feet stay where they were.
+   Without any motion file: write key poses as hand positions, body lean and foot positions, and solve arms and legs from those. Smooth the direction each elbow points over time. Taken frame by frame it flips when the hand passes close to the shoulder: the worst in-between error of one move fell from 18 cm to 6 cm. *Drawn as stick figures, not tried in the game yet.*
 3. `animw.add_groups()` puts it in entry 74, the smallest bank. All 347 old frames read back the same. *File.*
 4. The game blends each angle on its own between frames. The same pose can be written two ways (x+180, 180-y, z+180), so keep each frame in the way nearest the one before, or an arm swings round between frames. Store moves with quick wrists at 30 frames a second, not 15: the worst in-between error of one dance was 25 cm at 15.
 5. Give it a state and something that starts it.
