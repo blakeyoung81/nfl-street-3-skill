@@ -82,7 +82,10 @@ Code unless marked; frames are sixtieths of a second.
 - **Clip lengths of a leap** (from the animation file): feet leave the ground 12 frames after the press, 9 with turbo; a landing holds him 20, or 15 with turbo. The turbo speed is 1.4: 0x54fc7c for take-off (set in 0x300340), 0x54fc80 for landing (0x300560).
 - **Slanted walls stop him dead.** 0x1fe17c to 0x1fe22b puts x and y back one by one, which is a slide only on walls square to the field. In a calculation over every angle, about half the ways in stopped a player who was moving along the wall.
 - **Any touch at speed is a stumble** (state 0x3a), whatever the angle: the test before it is the call at 0x1fe488.
-- **Cuts:** 0x35b770 multiplies speed-up by 1.35 less a loss that grows with the turn, up to 0.6 for agile and 0.5 for clumsy players (constants at 0x35bd14, 0x35bd20, 0x35bd28). The body turns at most 8 degrees a frame (0x550530).
+- **Seen in a running game** (same saved moment, with and without a patch): the stick held at 35, 50 or 65 degrees from straight on against the side of a big square solid leaves the runner standing still for good. Without turbo the feet leave the ground 10 frames after the press and a landing holds 18; a 90 degree cut takes 15.
+- **Outer corners stick too.** At the corner of a box the contact alternates between its two sides, and the second pushes him back along the first. A turned object built from two overlapping boxes also has a real notch between them, where he stops.
+- The stick snaps to straight when it is within about 20 degrees of an axis (seen at 20: straight; at 35: not).
+- **Cuts:** 0x35b770 multiplies speed-up by 1.35 less a loss that grows with the turn, up to 0.6 for agile and 0.5 for clumsy players (constants at 0x35bd14, 0x35bd20, 0x35bd28, worked out once at start into 0x556280, 0x556284 and 0x556288, so a saved state keeps the old ones). The body turns at most 8 degrees a frame (0x550530).
 - **After switching player** the new one ignores the controller for 10 frames (byte 0x54f588). The same byte is also a look-ahead in frames in 0x281ac0, which picks a player.
 - A wall run may start 0.15 s after the grab (0x54fc60).
 
