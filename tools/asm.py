@@ -26,6 +26,8 @@ def asm(src, base):
         elif op in('lwc1','swc1'): m=re.match(r'(.*)\((\w+)\)$',a[1]); w=((49 if op[0]=='l' else 57)<<26)|(R[m[2]]<<21)|(f(a[0])<<16)|(num(m[1] or '0')&0xffff)      # decimals: registers $f0-$f31
         elif op in('mtc1','mfc1'): w=(17<<26)|((4 if op=='mtc1' else 0)<<21)|(R[a[0]]<<16)|(f(a[1])<<11)
         elif op in FP: w=(17<<26)|(16<<21)|(f(a[2])<<16)|(f(a[1])<<11)|(f(a[0])<<6)|FP[op]
+        elif op in('mula.s','madda.s'): w=(17<<26)|(16<<21)|(f(a[1])<<16)|(f(a[0])<<11)|{'mula.s':0x1a,'madda.s':0x1e}[op]      # the result stays in the adder
+        elif op=='madd.s': w=(17<<26)|(16<<21)|(f(a[2])<<16)|(f(a[1])<<11)|(f(a[0])<<6)|0x1c
         elif op=='sqrt.s': w=(17<<26)|(16<<21)|(f(a[1])<<16)|(f(a[0])<<6)|4                          # this chip takes the source in the second slot
         elif op in('mov.s','neg.s','cvt.w.s'): w=(17<<26)|(16<<21)|(f(a[1])<<11)|(f(a[0])<<6)|{'mov.s':6,'neg.s':7,'cvt.w.s':0x24}[op]
         elif op=='cvt.s.w': w=(17<<26)|(20<<21)|(f(a[1])<<11)|(f(a[0])<<6)|0x20
