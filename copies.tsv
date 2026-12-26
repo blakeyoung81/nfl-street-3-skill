@@ -47,3 +47,5 @@ P/moves/tools/pose.py	tools/pose.py
 P/moves/tools/kimodo.py	tools/kimodo.py
 P/moves/tools/choreo.py	tools/choreo.py
 P/moves/tools/twist.py	tools/twist.py
+P/quickgame/apt.py	tools/apt.py
+P/quickgame/aptw.py	tools/aptw.py
