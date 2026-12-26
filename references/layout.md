@@ -157,6 +157,10 @@ Results in the backyard with X:
 - The picture model for `scenes.py` runs at cfg 1, so it ignores negative prompts. "No helmets, never a stadium" draws helmets and a stadium. Describe only what should be there. "Jersey" and "football player" also bring brand marks.
 - Pictures chosen by the `ENVR` table (`EPIC`, `EPC2`) show in the location list. **Quick Game's photo is separate:** baked into PREGAME entry 2 (`menuphoto.py`).
 - Letters in a match get a new texture name each time, so the `HD menu letters` patch writes them into memory. `ramfont.py` rewrites only its own section. It leaves the game's own drawing of ® © ★ in place (word 0x12481248 means "keep"); those areas must not reach into letters, or a, c, e and z of the headings show specks of the old ones (fixed 2026-12-25, seen clean in a match).
+- **Where the game shows its own name.** `art/ui/brand.py` covers all of these with the new logo; full names in `art/ui/brand/names.json`. NFL Street 3: BOOT 0, MAINFLOW 1, UIS_COMN 16, UIS_FRON 35 (main menu), UIS_ONRE 0, UIS_BNRT 0. Street 2: LGENERAL 1. EA Sports and BIG: LGENERAL 4 and 5, QGENERAL 0, UIS_COMN 5 to 7, CHNL_IMG. In matches: the hanging banner `334f95` (Texas and New York seen), the subway sign `7e0d2c`, the New York sign `64bdeb`, the green flag `cc5ba9`, the box prints `8957d5` and `fe7934`, and two footballs in STATMOD. The 93 created-team flags from UIS_BNRT 44 on, plus the two player flags at the end, have a small one printed sideways.
+- The music pop-up is several pictures: round badge, orange bar and an end tab. The tab is `693316`, a picture the game composes, which is not in any archive; changing `ae499c` or `63f6c7` alone does nothing there. (Seen in the game)
+- The main menu draws its logo half see-through. A replacement with alpha 255 instead of 128 comes out solid. (Seen in the game)
+- Play-call icons in UIS_INGM 0 to 6 get their color from the game, so draw them grey. `bfedd8` is the bottom edge of the pause box.
 - The logo, menu background and first loading screen use the custom team art listed in `art/pack.json`.
 
 ## 9 Program map

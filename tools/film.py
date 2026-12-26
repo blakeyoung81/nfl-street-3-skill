@@ -1,13 +1,13 @@
 """Films on the disc (DATA/MOVIEDAT.DAT, 16 of them): read the pieces, and put a new one in place of an old one.
-usage: film.py FRAMESFOLDER SOUND.wav OUT.mpc     makes a new film in the shape of film 5, the EA Sports BIG logo at startup (120 PNGs named 0000.png up; 48 kHz stereo, 192192 samples)
+usage: film.py FRAMESFOLDER SOUND.wav OUT.mpc     makes a film from PNGs named 0000.png up (a multiple of 5 of them) and 48 kHz stereo sound, 8008 samples per 5 pictures
 
 A film is chunks of (4-letter name, u32 size with these 8 bytes, body): MPCh = one MPEG-2 picture, SCHl = sound header, SCCl = number of
-sound blocks, SCDl = one sound block, SCEl = end. The new film keeps the old one's order, sound header, block lengths and first header."""
+sound blocks, SCDl = one sound block, SCEl = end. New films follow film 5, the EA Sports BIG logo at startup: its order, sound header, block lengths and first header."""
 import os, struct, subprocess, sys, wave
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H] if os.path.exists(H + '/iso.py') else [os.path.expanduser('~/.claude/skills/nfl-street-3/tools')]
 from iso import original
 from terf import Terf
-LOGO = 5; READY = H + '/ghetto_ball.mpc'      # the finished film, not in the public repo
+LOGO = 5; READY = {5: 'ghetto_ball.mpc'}      # finished films to put on the disc, by number; not in the public repo
 
 def chunks(b):
     p = 0; o = []
@@ -55,16 +55,20 @@ def pictures(folder, frames, limit):
     return out
 
 def make(folder, wav, out):
-    old = chunks(Terf(original('DATA/MOVIEDAT.DAT')).raw(LOGO)); size = len(join(old)); first = next(d for t, d in old if t == b'MPCh'); head = first[:first.find(b'\0\0\1\xb8')]
-    counts = [struct.unpack_from('<I', d)[0] for t, d in old if t == b'SCDl']; frames = sum(t == b'MPCh' for t, _ in old)
-    w = wave.open(wav); assert (w.getframerate(), w.getnchannels(), w.getnframes()) == (48000, 2, sum(counts)); s = struct.unpack(f'<{2 * sum(counts)}h', w.readframes(sum(counts)))
-    snd = sound([s[0::2], s[1::2]], counts); pic = pictures(folder, frames, size - sum(map(len, snd)) - 60000); pic[0] = head + pic[0]
-    pic = [d + bytes(-len(d) % 4) for d in pic]; a, b = iter(pic), iter(snd)
-    new = join([(t, next(a) if t == b'MPCh' else next(b) if t == b'SCDl' else d) for t, d in old]); assert len(new) <= size, (len(new), size)
-    open(out, 'wb').write(new); print(len(new), 'of', size, 'bytes; biggest picture', max(map(len, pic)), 'old', max(len(d) for t, d in old if t == b'MPCh'))
+    old = chunks(Terf(original('DATA/MOVIEDAT.DAT')).raw(LOGO)); first = old[0][1]; head = first[:first.find(b'\0\0\1\xb8')]; tone = next(d for t, d in old if t == b'SCHl')
+    n = len([x for x in os.listdir(folder) if x.endswith('.png')]); assert n and n % 5 == 0, n; counts = [1624, 1596, 1596, 1596, 1596] * (n // 5); total = sum(counts)
+    i = tone.index(b'\x85\3'); assert int.from_bytes(tone[i + 2:i + 5], 'big') == 192192; tone = tone[:i + 2] + total.to_bytes(3, 'big') + tone[i + 5:]      # the header holds the number of samples
+    w = wave.open(wav); assert (w.getframerate(), w.getnchannels(), w.getnframes()) == (48000, 2, total), (w.getnframes(), total); s = struct.unpack(f'<{2 * total}h', w.readframes(total))
+    snd = sound([s[0::2], s[1::2]], counts); pic = pictures(folder, n, int(17600 * n)); pic[0] = head + pic[0]; pic = [d + bytes(-len(d) % 4) for d in pic]
+    new = [(b'MPCh', pic[0]), (b'SCHl', tone), (b'MPCh', pic[1]), (b'SCCl', struct.pack('<I', n))]
+    for i in range(n): new += ([(b'MPCh', pic[i + 2])] if i + 2 < n else []) + [(b'SCDl', snd[i])]
+    new = join(new + [(b'SCEl', b'')]); open(out, 'wb').write(new); print(len(new), 'bytes,', n, 'pictures, biggest', max(map(len, pic)))
 
-def moviedat(film=None, which=LOGO):
-    """the whole film archive with one film swapped, same length and nothing else moved: for `files` in combine/make_disc.py"""
-    film = film or open(READY, 'rb').read(); b = bytearray(original('DATA/MOVIEDAT.DAT')); t = Terf(bytes(b)); o, z = t.ent[which]; assert len(film) <= z and t.comp[which][0] == 0
-    p = t.data + o; b[p:p + z] = film + bytes(z - len(film)); struct.pack_into('<I', b, t.ch['DIR1'][0] + 12 + 8 * which, len(film)); return bytes(b)
+def moviedat(films=None):
+    """the whole film archive with films swapped, {number: file}. Same length, nothing else moved: for `files` in combine/make_disc.py"""
+    b = bytearray(original('DATA/MOVIEDAT.DAT')); t = Terf(bytes(b))
+    for i, name in (films or READY).items():
+        d = open(os.path.join(H, name), 'rb').read(); o, z = t.ent[i]; assert len(d) <= z and t.comp[i][0] == 0, (i, len(d), z)
+        p = t.data + o; b[p:p + z] = d + bytes(z - len(d)); struct.pack_into('<I', b, t.ch['DIR1'][0] + 12 + 8 * i, len(d))
+    return bytes(b)
 if __name__ == '__main__': make(*sys.argv[1:4])
