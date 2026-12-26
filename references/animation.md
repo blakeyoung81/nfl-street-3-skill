@@ -74,7 +74,7 @@ State 9 only starts a clip: its every-frame routine says "finished" at once. A m
 **Free groups** (no clips, usual chooser) include 0x0-0x9, 0xb-0x15, 0x17, 0x1a, 0x1b, 0x1d, 0x40, 0x41, 0x57-0x5a, 0x65-0x69, 0x6c-0x73, 0x88-0x8e. *RAM.* Check that no code starts one before using it.
 
 ## Skin
-A DMF model (`dmf.py`) has 75 named bones. Its palette is a list of u32: weight (u16, 0x1000 = all), other bone, bone. So each point follows two neighbouring bones, in steps of 0.05 to 0.1. *File.* Which space the points are in, and the routine that mixes the matrices, are not worked out.
+A DMF model (`dmf.py`) has 75 named bones. Its palette is a list of u32: weight (u16, 0x1000 = all), other bone, bone. So each point follows two neighbouring bones, in steps of 0.05 to 0.1. *File.* *Live:* seen up close with arms overhead, deep knee bends and high knees, both the original bodies and our detailed ones bend cleanly at elbows, shoulders and knees, so the weights need no repair. Which space the points are in, and the routine that mixes the matrices, are not worked out.
 
 ## Making a new move
 1. Get motion from anywhere with a skeleton. NVIDIA's Kimodo writes one from a sentence; its bodies face the same way as the game's.
