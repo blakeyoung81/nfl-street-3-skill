@@ -307,6 +307,6 @@ Teams 1-32 are the league, 34 the legends, 36-43 the divisions. The team card sh
 - **Hiding a team.** `TTYP` 17 is left out of the lists; 24 is not. The query is built at 0x234088. Its mode 0, used by the quick game settings, has no such test; the call at 0x234124 is where to add one. (Code, Live)
 - **Two seasons on one disc.** Both sit in the same tables. The one that is off has 128 added to `TGID` in `PLAY`, `DCHT` and `TEAM`, and type 17. A routine at 0x464290, hooked on the controller read at 0x3dc14c, swaps them on SELECT at the main menu. Byte 0x552ba9 is 1 only there; swap nowhere else, since an open list holds copies. (Live)
 - **Shirts** (`PSRT`): 25-56 are the 32 teams in alphabetical order with the 49ers after the Falcons, 57-88 their throwbacks. (Read from `GEAR.GEID`; an Eagles throwback was seen on the field)
-- **Everything open** in a new profile: the fields of section 11 set in entry 5, plus `UINF.UICA` for credits, and `DCAL.DCLL`, `LOGO.LGLK`, `TATO.TLCK` = 0 in entry 2. (Written, not yet seen on screen)
+- **Everything open** in a new profile: the fields of section 11 set in entry 5, plus `UINF.UICA` for credits, and `DCAL.DCLL`, `LOGO.LGLK`, `TATO.TLCK` = 0 in entry 2. (Live: a new profile in memory has all of them open)
 
 Scripts: `rosters/build.py` and `rosters/toggle.py` in the mod project.
