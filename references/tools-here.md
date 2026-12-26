@@ -24,6 +24,7 @@ Run the ones with a command from anywhere; import the others from inside `tools/
 | `mmaptex.py` | Player textures: decode and encode |
 | `texname.py`, `names.py` | The name PCSX2 gives a texture, worked out from the disc |
 | `tdb.py`, `ps2card.py`, `game.py` | EA databases, memory cards, and whether the game has a card open |
+| `toggle.py` | Example: a season switch on SELECT at the main menu. Needs both seasons in the tables (layout.md, section 14) |
 | `asm.py`, `elf.py` | Small assembler; find and list code in the program |
 
 `texname.py` needs a small library, built once from the repo's top folder:

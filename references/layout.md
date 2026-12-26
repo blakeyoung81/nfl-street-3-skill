@@ -188,7 +188,7 @@ Address = file offset + 0xFF000. `gp` = 0x555bf0. **Below about 0x1D0000 is menu
 | 0xF8000-0xF8020 | Chosen extra field; walking figure's table address, scan place and step count at 0xF8004, 0xF8008, 0xF800C; test button mailbox at 0xF8010 |
 | 0x475600-0x475B97 | Our code on the disc: 1,432 bytes, 1,176 used on a test disc (256 free). The last word (0x475B94) keeps the checksum |
 
-Other unused functions that stay loaded: 0x49b218 (1,568 bytes), 0x464290 (1,396), 0x49ae88 (892), 0x4ba120 (616). Check again before using one.
+Other unused functions that stay loaded: 0x49b218 (1,568 bytes), 0x49ae88 (892), 0x4ba120 (616). 0x464290 (1,396) holds the season switch, 732 bytes. Check again before using one.
 
 At most **four** extra fields: the order table has 14 places. Three are used.
 
@@ -271,7 +271,7 @@ Test disc: `make_disc.py OUT.iso --test`. Drive it from `world/tools`:
 
 **New gear.** Follow `gear.py`: a new style number, models for seven head shapes near and far, one texture, and the three hooks.
 
-**New film.** `MOVIEDAT.DAT` is a plain TERF with 16 unpacked films. No QKL holds a copy, so only this file changes. Tool: `tools/film.py` (`moviedat(film, which)` returns the whole archive). *Live*: a new film 5 played at startup on a private copy, and the game went on normally.
+**New film.** `MOVIEDAT.DAT` is a plain TERF with 16 unpacked films. No QKL holds a copy, so only this file changes. Tool: `tools/film.py` (`moviedat(film, which)` returns the whole archive). *Live*: a new film 5 played at startup on a private copy, and the game went on normally. Its sound was recorded from the finished disc and matches, in step with the picture. To record sound without playing it: `Backend = Null`, `OutputMuted = false` (muting silences recordings too) and a `ToggleVideoCapture` key in the test copy.
 - Which is which: 5 the EA Sports BIG logo at startup (4.0 s, 120 pictures), 7 THX, 6 the game's opening, 12-15 the Respect rewards, 11 the projector film, 8-10 rating cards without sound, 0-4 trailers.
 - A film is chunks: 4-letter name, u32 size including these 8 bytes, body. `MPCh` one picture, `SCHl` sound header, `SCCl` number of sound blocks, `SCDl` a sound block, `SCEl` end. Order: picture, `SCHl`, picture, `SCCl`, then picture and sound in turn, two pictures ahead.
 - Pictures: MPEG-2 main profile, progressive, 29.97 a second, no B pictures, a full picture every 10, sequence header only before the first, bodies padded to 4 bytes. Biggest on the disc is about 110 KB.
@@ -290,3 +290,23 @@ Test disc: `make_disc.py OUT.iso --test`. Drive it from `world/tools`:
 - A few sky specks at Salt Lake City. The mascot head's neck was not checked up close.
 
 **HD names the installer cannot work out.** `combine/hd.py` names textures from the disc at full size. The game also loads one piece of the backyard lawn at an odd size (`eaa6999287de78ce-6f0dab5f3d69e6e7-00001e13.png`, 2048x972). It was found by dumping textures during a match. `combine/install.py` copies it from `backyard/work/hdnew/`, which is local only; if the lawn's art changes, dump it again.
+
+## 14 Rosters, teams and a second season
+All in `TEMPLATE.DAT`. Entry 2 is what the game runs on; its tables are live in memory under the name STAT (list of open databases at 0x553ae8: next, ?, name; tables hang off +4). Entry 1 is the match (GAME), entry 5 a new profile.
+
+| Table | Holds |
+|---|---|
+| `PLAY` | One row per player: `PGID` id, `TGID` team, `PPOS`, `PJEN` number, ten skills, `POVR`, looks as in section 11, `PSXP` portrait (498 is a blank face) |
+| `DCHT` | Depth chart: `PGID`, `TGID`, `PPOS`, `ddep` |
+| `TEAM` | `TDNA` name on screen, `TLNA` city, `TLGL` logo, `TORD` place in lists, `TTYP` type, `TVIS` open, `TROF`, `TRDE`, `TROV` ratings |
+
+Teams 1-32 are the league, 34 the legends, 36-43 the divisions. The team card shows only the name and logo. (Live)
+
+- **Adding rows.** A table can be made larger if the tables keep their order and row size, and each checksum is redone. 1,429 player rows and 110 team rows run. (Live)
+- **The match table holds 60 teams.** The team screens copy every team into `TEAM` of entry 1, and rows past its size are dropped with no error; the custom team, last in, vanishes first. Raise the size in the table's header (u16 at +20, checksum at +36). Entry 1 stores only the rows in use, so do not insert space for the empty ones: that crashes. (Live)
+- **Hiding a team.** `TTYP` 17 is left out of the lists; 24 is not. The query is built at 0x234088. Its mode 0, used by the quick game settings, has no such test; the call at 0x234124 is where to add one. (Code, Live)
+- **Two seasons on one disc.** Both sit in the same tables. The one that is off has 128 added to `TGID` in `PLAY`, `DCHT` and `TEAM`, and type 17. A routine at 0x464290, hooked on the controller read at 0x3dc14c, swaps them on SELECT at the main menu. Byte 0x552ba9 is 1 only there; swap nowhere else, since an open list holds copies. (Live)
+- **Shirts** (`PSRT`): 25-56 are the 32 teams in alphabetical order with the 49ers after the Falcons, 57-88 their throwbacks. (Read from `GEAR.GEID`; an Eagles throwback was seen on the field)
+- **Everything open** in a new profile: the fields of section 11 set in entry 5, plus `UINF.UICA` for credits, and `DCAL.DCLL`, `LOGO.LGLK`, `TATO.TLCK` = 0 in entry 2. (Written, not yet seen on screen)
+
+Scripts: `rosters/build.py` and `rosters/toggle.py` in the mod project.

@@ -25,6 +25,7 @@ P/graphics/names.py	tools/names.py
 P/map/dbdump.py	tools/dbdump.py
 P/map/plays.py	tools/plays.py
 P/team/tdb.py	tools/tdb.py
+P/rosters/toggle.py	tools/toggle.py
 P/team/ps2card.py	tools/ps2card.py
 P/team/game.py	tools/game.py
 P/unlock/unlock.py	tools/unlock.py
