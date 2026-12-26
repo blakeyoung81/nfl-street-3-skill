@@ -41,7 +41,7 @@ def add_groups(b,groups):
         for tags,rate,end,A,yaw,pos in clips:
             n0=len(frames)
             for t in range(len(A)): frames.append(len(out)); out+=frame(wrap(A[t]),yaw[t],pos[t],T)
-            w=[n0+t for t in range(len(A))]; w[-3:-3]=[0xC004]; w.append(end); assert len(w)<256
+            w=[n0+t for t in range(len(A))]; k=max(1,round(12/rate)); w[-k:-k]=[0xC004]; w.append(end); assert len(w)<256
             scripts.append(put(struct.pack('<BBH',int(rate*16),len(w),B.id)+struct.pack(f'<{len(w)}H',*w))); c=len(scripts)-1; made[gid].append(c)
             lst.append((c,put(tag0[:4]+bytes(tags)+tag0[8:])))
         fp=put(struct.pack(f'<{len(frames)}I',*frames)); sets.append((len(frames),fp,meta)); cl=put(struct.pack('<2H',len(lst),0)+b''.join(struct.pack('<2HI',c,0,t) for c,t in lst)); ex=put(struct.pack('<2I',1,0)); ginfo.append((gid,B.groups[0][1],cl,ex,ex+4))

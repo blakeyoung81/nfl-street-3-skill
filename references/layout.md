@@ -28,7 +28,7 @@ All in `DATA/`. The program is `SLUS_214.82`.
 | `DB_TEAMS` | Entries 1-32 are the NFL teams and players |
 | `FONTS`, `UIS_FONT` | Letters |
 | `ANIMDATA` | Animation. Not decoded |
-| `MOVIEDAT` | 16 movies, MPEG-2, 640x448 |
+| `MOVIEDAT` | 16 films, MPEG-2, 640x448. Can be replaced: see 13, New film |
 | `CHATDATA`, `MUSIC`, `AMB*`, `UISOUND`, `FIELDSFX` | Speech, music, sound |
 
 ## 3 Archives
@@ -254,6 +254,14 @@ Test disc: `make_disc.py OUT.iso --test`. Drive it from `world/tools`:
 
 **New gear.** Follow `gear.py`: a new style number, models for seven head shapes near and far, one texture, and the three hooks.
 
+**New film.** `MOVIEDAT.DAT` is a plain TERF with 16 unpacked films. No QKL holds a copy, so only this file changes. Tool: `tools/film.py` (`moviedat(film, which)` returns the whole archive). *Live*: a new film 5 played at startup on a private copy, and the game went on normally.
+- Which is which: 5 the EA Sports BIG logo at startup (4.0 s, 120 pictures), 7 THX, 6 the game's opening, 12-15 the Respect rewards, 11 the projector film, 8-10 rating cards without sound, 0-4 trailers.
+- A film is chunks: 4-letter name, u32 size including these 8 bytes, body. `MPCh` one picture, `SCHl` sound header, `SCCl` number of sound blocks, `SCDl` a sound block, `SCEl` end. Order: picture, `SCHl`, picture, `SCCl`, then picture and sound in turn, two pictures ahead.
+- Pictures: MPEG-2 main profile, progressive, 29.97 a second, no B pictures, a full picture every 10, sequence header only before the first, bodies padded to 4 bytes. Biggest on the disc is about 110 KB.
+- Sound: EA ADPCM R2, stereo, 48 kHz in films 1, 5 and 7, else 44.1. Block = u32 samples, u32 offset per channel, then 15 bytes for every 28 samples: filter and shift, 14 bytes of data. `0xEE` starts a plain group: last sample, the one before it, then 28 big-endian samples. Blocks run 1624, 1596 x4 at 48 kHz. *Checked*: our reading equals ffmpeg's sample for sample.
+- Keep the new film no longer than the old one and only its size in `DIR1` changes; nothing else moves. ffmpeg opens an extracted film directly, which is the quick check.
+- The wide-screen films patch shows only lines 56-391 of 448. Keep lettering inside them.
+
 **New team or stats.** Edit the save, not the disc.
 
 ## 14 Unsolved
@@ -262,7 +270,6 @@ Test disc: `make_disc.py OUT.iso --test`. Drive it from `world/tools`:
 - Glow, beam and rain pictures need care when enlarged. On Florida, the same saved moment with replacement art off and on showed smooth lamp beams turning into stepped rings and long rain streaks into short dashes. The cause in the pictures was not traced; compare off and on before keeping such art.
 - Speech scripts are not decoded. Animation is being worked on. Plays are decoded: see rules.md.
 - Body and face models can be read, but only rigid head gear can be written.
-- Full-size movies: frames can't be replaced like textures.
 - A few sky specks at Salt Lake City. The mascot head's neck was not checked up close.
 
 **HD names the installer cannot work out.** `combine/hd.py` names textures from the disc at full size. The game also loads one piece of the backyard lawn at an odd size (`eaa6999287de78ce-6f0dab5f3d69e6e7-00001e13.png`, 2048x972). It was found by dumping textures during a match. `combine/install.py` copies it from `backyard/work/hdnew/`, which is local only; if the lawn's art changes, dump it again.

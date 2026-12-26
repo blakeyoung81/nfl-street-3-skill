@@ -80,11 +80,14 @@ A DMF model (`dmf.py`) has 75 named bones. Its palette is a list of u32: weight 
 1. Get motion from anywhere with a skeleton. NVIDIA's Kimodo writes one from a sentence; its bodies face the same way as the game's.
 2. Fit it to joints 0-25, keeping knees and elbows to one axis, and solve the legs so the feet stay where they were.
 3. `animw.add_groups()` puts it in entry 74, the smallest bank. All 347 old frames read back the same. *File.*
-4. Give it a state and something that starts it.
+4. The game blends each angle on its own between frames. The same pose can be written two ways (x+180, 180-y, z+180), so keep each frame in the way nearest the one before, or an arm swings round between frames. Store moves with quick wrists at 30 frames a second, not 15: the worst in-between error of one dance was 25 cm at 15.
+5. Give it a state and something that starts it.
 
-*Live:* four dances were added this way as groups 0x0b-0x0e in entry 74, with player state 0x50. After a play the D-pad starts them for every player of that team, they blend in and out, and the next play runs as usual.
+*Live:* nine dances were added this way as groups 0x0b-0x0e in entry 74, with player state 0x50. After a play the D-pad starts them for every player of that team, they blend in and out, and the next play runs as usual.
 
 **What the test showed** (*Live*):
+- With two or three clips in a group and tag bytes 0xff on all, each player gets a random one.
+- To look at players up close, write x and y (floats) at player +0x1a8, +0x1b4 and +0x2b0. All three are needed. Between plays the players stay where they are put, so they can be lined up in front of the camera.
 - Pad values 0-3 at 0x285150 are the D-pad: up, down, left, right.
 - A state that may not be interrupted (0x10, being tackled) keeps the new one waiting under it. The player starts dancing when he is up.
 - The phase of play goes 4 (over), 5 (between plays), 2 (at the line), 3 (live). Phase 4 lasts about 5 to 8 seconds.

@@ -20,6 +20,7 @@ P/world/tools/walltest.py	tools/walltest.py
 P/moves/tools/anim.py	tools/anim.py
 P/moves/tools/animw.py	tools/animw.py
 P/moves/tools/dances.py	tools/dances.py
+P/intro/film.py	tools/film.py
 P/graphics/names.py	tools/names.py
 P/map/dbdump.py	tools/dbdump.py
 P/map/plays.py	tools/plays.py

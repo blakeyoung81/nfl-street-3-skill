@@ -177,7 +177,7 @@ All EA formats. Each kind below except the films was opened with vgmstream (ps2-
 | MUSIC.DAT | 15 songs, stereo, 22 kHz. Entry 0 decoded whole: 3:27 |
 | CHATDATA.DAT | 899 entries: speech (EA MicroTalk), plus the scripts that choose lines (entries 1-3) |
 | UISOUND, FIELDSFX, AMBBANK | Menu, field and crowd sounds |
-| MOVIEDAT.DAT | 16 films (MPCh) |
+| MOVIEDAT.DAT | 16 films (MPCh); sound is EA ADPCM R2, and `tools/film.py` writes it (layout.md 13) |
 
 vgmstream only reads. **Putting new music in needs an encoder for EA-XA**, not written.
 

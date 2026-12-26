@@ -20,6 +20,7 @@ Run the ones with a command from anywhere; import the others from inside `tools/
 | `dmf.py`, `dmfw.py` | Player models: read; write rigid head gear |
 | `anim.py`, `animw.py` | Animation banks and skeletons: read; add moves |
 | `dances.py` | Example: new dances and a D-pad control for them. Needs a `dances.npz` you make |
+| `film.py FRAMES SOUND.wav OUT.mpc` | Makes a new startup film from 120 pictures and a sound file; `moviedat()` puts a film in the archive. Needs ffmpeg |
 | `mmaptex.py` | Player textures: decode and encode |
 | `texname.py`, `names.py` | The name PCSX2 gives a texture, worked out from the disc |
 | `tdb.py`, `ps2card.py`, `game.py` | EA databases, memory cards, and whether the game has a card open |

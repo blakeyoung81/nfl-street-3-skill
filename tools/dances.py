@@ -159,7 +159,8 @@ def files(read):
     t=Terf(read('DATA/ANIMDATA.DAT')); r=t.raw(74); old=unpack(r,t.comp[74][1])[0] if t.comp[74][0]==5 else r; new=terf_replace(t,{74:bank(old)}); return {'DATA/ANIMDATA.DAT':getattr(new,'b',new)}
 def bank(old):
     import numpy as np; from animw import add_groups
-    Z=np.load(H+'/../dances.npz'); names=[str(n) for n in Z['names']]
-    return add_groups(old,[(GROUP+i,[((0xff,)*4,4.0,0x8000,Z[n+'_ang'],Z[n+'_yaw'],Z[n+'_pos'])]) for i,n in enumerate(names)])[0]
+    Z=np.load(H+'/../dances.npz'); G={}      # several dances on one button: tags 0xff on all of them, so the game picks at random for each player
+    for n,g,r in zip(Z['names'],Z['button'],Z['ticks']): n=str(n); G.setdefault(GROUP+int(g),[]).append(((0xff,)*4,float(r),0x8000,Z[n+'_ang'],Z[n+'_yaw'],Z[n+'_pos']))
+    return add_groups(old,sorted(G.items()))[0]
 if __name__=='__main__':
     w,lab=code(); print(len(w)*4,'bytes of',ROOM-32,{k:hex(v) for k,v in lab.items()})
