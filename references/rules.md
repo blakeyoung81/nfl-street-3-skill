@@ -179,13 +179,14 @@ All EA formats. Each kind below except the films was opened with vgmstream (ps2-
 | UISOUND, FIELDSFX, AMBBANK | Menu, field and crowd sounds |
 | MOVIEDAT.DAT | 16 films (MPCh); sound is EA ADPCM R2, and `tools/film.py` writes it (layout.md 13) |
 
-**New songs.** `tools/songs.py` reads and writes them; `tools/eaxa.c` is the decoder and encoder. The decoder gives the same samples as vgmstream on all 15 songs. *Not yet heard in a running game.*
+**New songs.** `tools/songs.py` reads and writes them; `tools/eaxa.c` is the decoder and encoder. The decoder gives the same samples as vgmstream on all 15 songs. *Live*: 15 new songs played in the jukebox, the menus and a match.
 - A song is chunks: `SCHl` header, `SCCl` number of blocks, `SCDl` blocks, `SCEl` end. Keep the headers and block lengths of the song you replace, and give the new one exactly the same number of samples: then every size on the disc stays.
 - `SCDl` body: u32 samples, u32 offset per channel. At 8 + that offset + the chunk's own 8 bytes: **the last two samples (s16, newest first), then** 15 bytes for every 28 samples: filter << 4 | shift, then 28 four-bit values, high half first. The two samples are only roughly what the decoder had; write the exact ones so that every way of reading agrees.
 - Filters: A = 0, 240, 460, 392; B = 0, 0, -208, -220. sample = (value * 2^(20 - shift) + A * last + B * the one before + 128) >> 8.
-- Names are in `TEMPLATE.DAT` entry 2, table **EATX**: SNID number, SNTI title, SNAL album, SNAR artist, 49 characters each. SNID n is MUSIC.DAT entry n-1 (two songs' lengths fit). FE.QKL copies only that archive's header and entry 5, so the names have no second copy.
+- Names are in `TEMPLATE.DAT` entry 2, table **EATX**: SNID number, SNTI title, SNAL album, SNAR artist, 49 characters each. SNID n is MUSIC.DAT entry n-1 (*Live*, all 15). The jukebox and the pop-up both show these names. FE.QKL copies only that archive's header and entry 5, so the names have no second copy.
 - A table's checksum sits at the start of the next table. The disc's own value after GOPT is wrong, so correct only the one for the table you changed.
 - The credits (STREAMED.DB) name the songs too.
+- **Checking sound without hearing it:** in the test copy set the sound backend to Null and a key for video capture. The recording still has the game's sound; match it against your song (cross-correlation in 2-second pieces). Jukebox: Circle previews the marked song. The game plays music at about a third of its level in the file.
 
 ## Not worked out
 - States marked *guess*, and 0x60.
