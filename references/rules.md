@@ -213,6 +213,8 @@ All EA formats. Each kind below except the films was opened with vgmstream (ps2-
 - Names are in `TEMPLATE.DAT` entry 2, table **EATX**: SNID number, SNTI title, SNAL album, SNAR artist, 49 characters each. SNID n is MUSIC.DAT entry n-1 (*Live*, all 15). The jukebox and the pop-up both show these names. FE.QKL copies only that archive's header and entry 5, so the names have no second copy.
 - A table's checksum sits at the start of the next table. The disc's own value after GOPT is wrong, so correct only the one for the table you changed.
 - The credits (STREAMED.DB) name the songs too.
+- **How loud the game plays things.** Options 3 speech, 4 effects, 5 music go 0 to 10 and start at 10, 10, 5 (table at 0x4d3390, 16 bytes each: tag, start value, flags; live values at 0x5619b0). 0x21f3a0(group, 0-100) sets a group: 1 effects, 2 music, 3 speech. The bytes 0x54e869, 0x54e86a, 0x54e86b (effects, music, speech; all 50) are the level at half slider, so raising 0x54e86a makes the music louder also for saves that hold the old setting. *Live*: 50 to 80 gave 4 dB.
+- While the third speech channel is on and the flag at 0x54e8de is set, 0x223c78 sets the music every frame to slider x the word at 0x5502d4 (40) / 100. *Live*. A pause turns music to 20 (0x21fde0, *Code*).
 - **Checking sound without hearing it:** in the test copy set the sound backend to Null and a key for video capture. The recording still has the game's sound; match it against your song (cross-correlation in 2-second pieces). Jukebox: Circle previews the marked song. The game plays music at about a third of its level in the file.
 
 ## Not worked out
