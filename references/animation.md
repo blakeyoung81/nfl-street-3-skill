@@ -89,7 +89,9 @@ A DMF model (`dmf.py`) has 75 named bones. Its palette is a list of u32: weight 
 - With two or three clips in a group and tag bytes 0xff on all, each player gets a random one.
 - To look at players up close, write x and y (floats) at player +0x1a8, +0x1b4 and +0x2b0. All three are needed. Between plays the players stay where they are put, so they can be lined up in front of the camera.
 - Pad values 0-3 at 0x285150 are the D-pad: up, down, left, right.
-- A state that may not be interrupted (0x10, being tackled) keeps the new one waiting under it. The player starts dancing when he is up.
+- A state that may not be interrupted (0x10, being tackled; 0x0b, on the ground, about 6 s) keeps the new one waiting under it. When the tackle ends the game puts 0x3e ("wait around") there instead, so a waiting state is lost.
+- The game sends 0x3e to the ball carrier again and again until he takes it, then he tosses the ball. A state of your own must refuse to be interrupted (row word 1 returns 0) while 0x3e is under it, or it lasts one frame. The break waits for him.
+- To cut 0x0b short, write the new entry over it and call 0x2c1dd8 (enter).
 - The phase of play goes 4 (over), 5 (between plays), 2 (at the line), 3 (live). Phase 4 lasts about 5 to 8 seconds.
 - Track bytes: +0x5c and +0x5e are the frame now and the next one, +0x60 how far between them.
 - Don't write program code into a running PCSX2 through PINE: it closed the emulator. Build it into the disc.

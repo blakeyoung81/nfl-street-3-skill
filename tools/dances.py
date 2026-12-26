@@ -60,11 +60,19 @@ lw a1,0x34c(s1)
 lbu t1,0(a1)
 li t2,0x47
 beq t1,t2,next             # in a scene
-li t2,{STATE}
+li t2,0x0b
 lw t0,32(sp)
 li a0,0
-bne t1,t2,push
+beq t1,t2,swap             # getting up after a tackle (about 6 s, and it takes no other state): spring up and dance
 move a2,s1
+li t2,{STATE}
+bne t1,t2,push
+nop
+swap:
+lw t1,0xc(s1)
+li t2,-5
+and t1,t1,t2
+sw t1,0xc(s1)              # the old move's "nearly finished" would end the dance at once
 sw t0,0(a1)                # already dancing: change the dance
 jal 0x2c1dd8
 nop
@@ -104,6 +112,12 @@ andi v0,t1,1
 ld ra,0(sp)
 jr ra
 addiu sp,sp,16
+busy:                      # may something replace the dance? yes, unless "wait around" (0x3e) is under it: the game sends that to the ball carrier every frame
+lw v0,0x34c(a0)
+lbu v0,4(v0)
+addiu v0,v0,-0x3e
+jr ra
+sltu v0,zero,v0
 update:                    # every frame while dancing; 1 = finished
 addiu sp,sp,-32
 sd ra,0(sp)
@@ -149,7 +163,7 @@ def code():
 def writes(phases=PHASES):
     """{address: word} for the whole patch"""
     w,lab=code(); d={CODE+4*i:x for i,x in enumerate(w)}; d.update({DATA+4*i:0 for i in range(4)}); d[DATA+16]=phases
-    d.update({ROW:0x2e6850,ROW+4:0x2c2d40,ROW+8:lab['update'],ROW+12:0x2c2d38,ROW+16:0x2c2d48}); d[CALL]=3<<26|lab['trig']>>2; return d
+    d.update({ROW:0x2e6850,ROW+4:lab['busy'],ROW+8:lab['update'],ROW+12:0x2c2d38,ROW+16:0x2c2d48}); d[CALL]=3<<26|lab['trig']>>2; return d
 def patch(b):
     g=lambda a:struct.unpack_from('<I',b,a-OFF)[0]
     assert g(CALL)==3<<26|0x1e7540>>2 and g(ROW)==0x2c2d38 and g(ROW+8)==0x319188,'the program is not the one this was written for'
