@@ -75,6 +75,17 @@ Seen in a match unless marked Code.
 - After the second jump (phase 8, then 1) a wall can still be grabbed, so object, then wall, works. The second jump carries a runner 4 to 5 yards; put the object about 3 yards from the wall. The game pays it as the trick "Launchpad", 3,000.
 - A running leap from 2.7 to 3.4 yards out lands on tops 0.8 to 1.25 yards high. On a 2-yard chair the runner always grabbed the side instead.
 
+### What makes movement feel stiff
+Code unless marked; frames are sixtieths of a second.
+- **Order in a frame:** controller and each player's state (0x1e7cb8, state call at 0x1e7e68), animation, movement (0x1e8020, 0x35cee0), then touching solids (0x1feae8). A player is pushed out of a wall after he has moved, and the stick overwrites his direction on the next frame.
+- **A press counts for one frame only.** Buttons are rebuilt every frame (0x2c3c58, one 0x74-byte record per controller at the pointer in 0x54f940, +4; jump is bit 0x20 of byte 0x68). Pressed a frame too early, in a move or a landing, it is lost.
+- **Clip lengths of a leap** (from the animation file): feet leave the ground 12 frames after the press, 9 with turbo; a landing holds him 20, or 15 with turbo. The turbo speed is 1.4: 0x54fc7c for take-off (set in 0x300340), 0x54fc80 for landing (0x300560).
+- **Slanted walls stop him dead.** 0x1fe17c to 0x1fe22b puts x and y back one by one, which is a slide only on walls square to the field. In a calculation over every angle, about half the ways in stopped a player who was moving along the wall.
+- **Any touch at speed is a stumble** (state 0x3a), whatever the angle: the test before it is the call at 0x1fe488.
+- **Cuts:** 0x35b770 multiplies speed-up by 1.35 less a loss that grows with the turn, up to 0.6 for agile and 0.5 for clumsy players (constants at 0x35bd14, 0x35bd20, 0x35bd28). The body turns at most 8 degrees a frame (0x550530).
+- **After switching player** the new one ignores the controller for 10 frames (byte 0x54f588). The same byte is also a look-ahead in frames in 0x281ac0, which picks a player.
+- A wall run may start 0.15 s after the grab (0x54fc60).
+
 ### Wall moves on a panel (table 15)
 `0x2915f8` takes a player and a move group, starts at a random clip of the group and tries each in turn. Code, with the limits read from RAM. A panel is accepted when:
 - **Height** over 1.0. Height is the z of the **last** corner stored with z of 0.1 or more (0x204130).
