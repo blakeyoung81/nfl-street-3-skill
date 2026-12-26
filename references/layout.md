@@ -120,6 +120,9 @@ Results in the backyard with X:
 
 ## 6 Players and gear
 **DMF models** (`dmf.py` read, `dmfw.py` writes rigid head gear): 75 bones, parts in named groups. Triangle facing alternates from the start of each strip.
+- **Create-a-player lists** (*Code*): the head shape list starts at 0x105800, with its count (7) at 0x105804. Names come from the pointer table 0x4fe5a0, and 0x106870 says which are allowed for each build. The editor's build is at 0x5564bc and comes from the weight (0x12eff8); its nine picks are at 0x5d3b10.
+- **Skin pictures are found by name** (*Code*): 0x34eb30(name) gives the entry number or -1. 0x34ed98 looks up `PLATEX_FACE_CAP%02d` for skins 1-12, and 0x1f76a8 looks up `PLATEX_<part>_<build><skin>` for each part no clothing covers. Brows and stubble are one 64x64 layer on top (0x34ee10).
+- `PYBT` is 3 bits in every player table (rosters, created players, saves), and the game uses only 0-3. *File.* Read by 0x230bc0, set by 0x230d28.
 - Bodies 2,700 triangles near and 1,500 far; faces 770 and 400; gear 600 and 300.
 - **Always use the near version:** 63 records at 0x4df100-0x4e0440 hold the switch size (0.3 near, 0.0725 far). The disc sets them to 0.001. No speed loss was measurable.
 

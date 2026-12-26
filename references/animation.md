@@ -74,7 +74,18 @@ State 9 only starts a clip: its every-frame routine says "finished" at once. A m
 **Free groups** (no clips, usual chooser) include 0x0-0x9, 0xb-0x15, 0x17, 0x1a, 0x1b, 0x1d, 0x40, 0x41, 0x57-0x5a, 0x65-0x69, 0x6c-0x73, 0x88-0x8e. *RAM.* Check that no code starts one before using it.
 
 ## Skin
-A DMF model (`dmf.py`) has 75 named bones. Its palette is a list of u32: weight (u16, 0x1000 = all), other bone, bone. So each point follows two neighbouring bones, in steps of 0.05 to 0.1. *File.* *Live:* seen up close with arms overhead, deep knee bends and high knees, both the original bodies and our detailed ones bend cleanly at elbows, shoulders and knees, so the weights need no repair. The exception is an upper arm twisted far past what the game's moves do (see "Making a new move"). Which space the points are in, and the routine that mixes the matrices, are not worked out.
+A DMF model (`dmf.py`) has 75 named bones. Its palette is a list of u32: weight (u16, 0x1000 = all), other bone, bone. So each point follows two neighbouring bones, in steps of 0.05 to 0.1. *File.* *Live:* seen up close with arms overhead, deep knee bends and high knees, both the original bodies and our detailed ones bend cleanly at elbows, shoulders and knees, so the weights need no repair. The exception is an upper arm twisted far past what the game's moves do (see "Making a new move"). The routine that mixes the matrices is not worked out.
+
+- **Where the points are:** in the frame of the second bone, 32,768 units to a yard. The bone in the low byte is the second one and has the weight; the next byte is the first one. *File:* with this reading all four original bodies meet their heads with no gap at the collar.
+- **Palette slot 0 is not in the list:** it is the high byte of the packet's count word. `dmf.py` leaves it out, so put it in front before looking bones up. *File.*
+- **Reference pose:** the table of 75 x 3 s16 angles at header +0x50, used with the bone offsets of ANIMDATA entry 58. *File.*
+
+## Head shapes
+*Code and file; not yet tried in a running game.*
+- The create-a-player head is `PLAMODEL` 11 (near) and 12 (far). Group 0 is the base, 754 triangles and 710 points. Groups 1-52 are shapes (row flag 0x100): a short list of (dx, dy, dz, point number) and the same for normals. Tools that count points must skip them.
+- The game adds value x weight for each shape, by point number (0x42c9f8, loop 0x42cb00). The weights are a float table, slot n at 4n, filled by 0x1f5c70 from nine picks. Pick 2 is the head shape, pick 8 the build.
+- Which shapes a menu choice uses: table 0x4ca0b0, 0x48 bytes a row. 1-6 are expressions, 7-12 and 19 head shapes, 40-43 the neck for each build. 4, 6 and 40 are empty. **13 and 14 are used by no choice**, so they are free for a new face.
+- Bodies in `PLAMODEL`, near then far: 1-2 heavy, 3-4 muscular, 5-6 thin, 7-8 athletic. 0x34b9a0(kind, body, distance) picks the model.
 
 ## Hands
 - Each hand has 17 joints of its own: wrist, little finger 4, ring 3, middle 3, index 3, thumb 3. Skeletons are entries 59 (right) and 60 (left). *File.*

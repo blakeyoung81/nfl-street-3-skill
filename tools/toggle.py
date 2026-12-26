@@ -210,7 +210,9 @@ nop
 jal saved                  # the disc's copy of the custom team: only when the saved one is not loaded
 ld a0, 24(sp)
 bne v0, zero, walk
-nop
+li a1, COPY                # that looked through the whole list: stand on the copy again
+jal find
+ld a0, 24(sp)
 real:
 move v0, s0
 jal kind
@@ -259,6 +261,8 @@ sltiu t5, a0, 256
 jr ra
 and t7, t7, t5
 saved:                     # a0 side -> v0: the custom team from the memory card is in that side's list
+move a1, zero
+find:                      # a0 side, a1 team id: the list moves to that team
 sll t0, a0, 5
 sll t1, a0, 3
 addu t0, t0, t1
@@ -267,7 +271,6 @@ addu t0, t0, t1            # 0x2c a side
 lui a0, 0x5d
 ori a0, a0, 0x4e10
 addu a0, a0, t0
-move a1, zero
 j 0x234250
 move a2, zero
 opens:                     # the Quick Game settings open: s0 is free there. Team 1 is the custom team the first time, and it is remembered after that
