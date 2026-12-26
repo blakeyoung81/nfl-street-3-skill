@@ -397,6 +397,9 @@ Scripts: `rosters/build.py` and `rosters/toggle.py` in the mod project.
 - **Ground kind** is byte 8 of a table 1 record. Kind 9 (Texas) prepares no dust at all. (*Live* for Texas)
 
 
+- **More triangles on players gain little** (Files): flat faces are off the smooth shape by 0.12 in for half of a body's edges and 0.51 in for 98%, on a 74 in player. One dot of the PS2 picture is about 0.7 in at 8 yards (62 degree view assumed). Heads, hats and most hair are closer still.
+- **Drawing places** (Files and saved matches, not play): 10 near ones (two a player) of 1,293 units and 18 far ones of 734, 16 bytes a unit, at most 175 matrices. To grow the near ones change halfword 0x551DB8, the lower half of 0x4F8838 (that number + 24) and the menu's list at 0x4F8848 together.
+
 ## 17 Light on players
 *Code and File unless marked. Checked by drawing players outside the game with the same sums, not yet in a running match.*
 - **Every field has its own lights in the program**, 0x4f9ce0 (0), 0x4fa5f0, 0x4faf00, 0x4fa168, 0x4faa78, 0x4fbcc0, 0x4fc148, 0x4fb838, 0x4fc5d0, 0x4fca58 (9), in the order of the field's number (0x56b3e0). 0x399c68 picks one at the start of a match, 0x399d78 the menu's (0x4f9788). The pointer in use is at 0x5fb740. New fields use the set of the field they borrow, and a field that keeps the borrowed solids also keeps **the borrowed ground light**: players then darken in a shadow that isn't drawn there. Give each its own numbers (`graphics/playerlight.py`: `OWN`, `own_solids`, `block`), with the sun on the side the drawn shadows fall away from.
@@ -408,3 +411,4 @@ Scripts: `rosters/build.py` and `rosters/toggle.py` in the mod project.
 - The sums, per corner: even light + each color x how far the corner faces that light, stopped at 255, times the picture / 128.
 - `graphics/lamps.py` reads the sets; `graphics/lit.py` draws posed players on a field with them, without the game.
 - The call at 0x399c48 (it asks for the field's number just before the set is chosen) is a good place to rewrite a set once per match. The set stays changed in memory, so write the original numbers back for the original field too.
+- A lamp can light players for free: raise the ground triangle's three numbers under it and tint them. The scenery's own glow shapes (materials with flag bit 29) show where the lamps are.
