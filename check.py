@@ -20,6 +20,6 @@ for f in filter(None, files):
         for n, r in RE:
             if re.search(r, l) and f != 'check.py': bad.append((f, i, n))
         for w in words:
-            if re.search(r'(?<![A-Za-z])' + re.escape(w) + r'(?![A-Za-z])', l.replace('blakeyoung81', ''), re.I) and f != 'refresh.py': bad.append((f, i, 'private word'))
+            if re.search(r'(?<![A-Za-z])' + re.escape(w) + r'(?![A-Za-z])', l.replace('blakeyoung81', ''), re.I): bad.append((f, i, 'private word'))
 for b in bad: print('%s:%d  %s' % b)
 sys.exit('check: nothing was published. Fix the lines above.' if bad else 0)
