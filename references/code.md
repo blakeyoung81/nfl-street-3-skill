@@ -95,8 +95,9 @@ From running the code of saved live moments in a processor model (`fluid/bench/`
 - **Shares:** animation 19 to 31%, decisions 19 to 30%, movement 19 to 29%, touching 19 to 24%. Pairs of players (0x1ee6d8) are only 3 to 5%: sorting them would not pay.
 - **Ground under a player:** 0x203dd8 walks a tree, then asks 0x203ca8 for each triangle of the leaf; the first hit wins. This was 11% of a step, because of 11 small calls per triangle.
 - **Buttons:** 0x2c3c58 works out 19 records of 0x74 bytes through 0x2c3418, 8% of a step, nearly all for controllers nobody holds.
+- **Bodies touching:** 0x249b40 starts a list, 0x249908 tests one pair (two stretches with a thickness), 0x249b70 ends it. The test is a small vector unit program at 0x50cb20, sent by 0x249c00; a model that skips that transfer lets everybody pass through each other. *Code and processor model.*
 - **Play camera:** 0x31f2f8 for each of 4 views (record from 0x322d08; +0xa8 what it follows, +0x2c wanted place, +4 place, +0x44 speed, +0x5c share of the distance per frame, usually 0.1). 0x3baa38 lets the speed grow slowly, so on a cut it drifts on the old way for about 20 frames.
-- `fluid/round4.py` changes the last four: same result for ground and buttons (all of memory equal over 60 steps in each of five moments, 5 to 10% less time by estimate), a round dead zone, and a critically damped spring for the camera. *Not Live.*
+- `fluid/round4.py` changes the last four: same result for ground and buttons (all of memory equal over up to 240 steps from each of six moments, with bodies touching; 5 to 10% less time by estimate), a round dead zone, and a critically damped spring for the camera. *Not Live.*
 
 ### Wall moves on a panel (table 15)
 `0x2915f8` takes a player and a move group, starts at a random clip of the group and tries each in turn. Code, with the limits read from RAM. A panel is accepted when:
