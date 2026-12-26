@@ -169,11 +169,11 @@ Kept live in the GAME database (list at 0x553ae8, layouts in `TEMPLATE.DAT` entr
 | TEAM, PLGA | the two teams, everyone playing | team numbers are 0 and 1 here, not the ones on the disc, so match teams by name |
 | PGOF | a player with the ball | gaat, gaya, gatd, gain passes tried, yards, touchdowns, intercepted; guat, guya, gutd, gufu runs, yards, touchdowns, fumbles; gcca, gcya, gctd, gcdr catches, yards, touchdowns, drops; galN, gulN, gcrL longest pass, run, catch |
 | PGDE | a defender | gdta tackles, gdtl for a loss, glsk sacks, gsin interceptions, gsit returned for a touchdown, gdpd broken up, glff forced, glfr recovered, glsa safeties |
-| TSGA | a team | tsTy, tsop, tsor total, passing, running yards; tssn snaps; tspa, tsra passes and runs called; ts1d first downs; ts3d, ts3c third downs tried and made; tstP style points |
+| TSGA | a team | tsTy, tsop, tsor total, passing, running yards; tssn snaps; tspa, tsra passes and runs called; ts1d first downs; ts3d, ts3c third downs tried and made; tstP some of the style points (the stats screen shows `*(0x54f7bc)` +0 and +4 instead; 15,082 against 34,191 in one match. RAM) |
 
 - gacm and tspc look like completions but also count the opening kick and later ones. Add up the catches instead.
 - Rows appear only once someone has done something. Yards are signed (field type 2). SCOS, the scoring summary, was empty in every match read.
-- **When a match ends** (*Code*, 0x364e40): a team is ahead and its score has reached option 1, at 0x5619c0 (options are 16 bytes each from 0x5619b0; usually 36). Option 14 at 0x561a90 is 1 when playing by style points.
+- **When a match ends** (*Code*, 0x364e40; *RAM*: agrees with four saved endings of standard matches at a lowered winning score): a team is ahead and its score has reached option 1, at 0x5619c0 (options are 16 bytes each from 0x5619b0; usually 36). Option 14 at 0x561a90 is 1 when playing by style points. The tables keep the finished match through the final score, stats, records and rematch screens (*RAM*).
 - Match type 0x550690 is 99 in the menus. Bytes `*(0x54f5a4)`+6 and +7 are the controllers of team 0 and 1, 0xff for the computer; both are 0xff in the demo. Field number: 0x56b3e0 (EVID). Game mode: 0x54ffe8 (5 is Standard).
 
 ## Useful routines
