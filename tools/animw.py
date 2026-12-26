@@ -38,13 +38,28 @@ def add_groups(b,groups):
         sgn=np.tile([1,-1,-1],26); sw=np.array([3*SW[i//3]+i%3 for i in range(78)]); h=lambda v:put(struct.pack('<78h',*[int(x) for x in v]))
         p=[h(base),h(scale),h(wrap(base[sw]*sgn)),h(scale[sw]*sgn)]; bp=put(b''.join(bytes((int(sw[i]),int(bits[i]))) for i in range(78))); meta=put(struct.pack('<6I',78,*p,bp))
         frames=[]; lst=[]; made[gid]=[]
-        for tags,rate,end,A,yaw,pos in clips:
+        for tags,rate,end,A,yaw,pos,*ev in clips:            # ev: optional {frame index: [script words to put before it]}
             n0=len(frames)
             for t in range(len(A)): frames.append(len(out)); out+=frame(wrap(A[t]),yaw[t],pos[t],T)
-            w=[n0+t for t in range(len(A))]; k=max(1,round(12/rate)); w[-k:-k]=[0xC004]; w.append(end); assert len(w)<256
+            w=[n0+t for t in range(len(A))]; k=max(1,round(12/rate)); ev=ev[0] if ev else {}; ev={**ev,len(A)-k:ev.get(len(A)-k,[])+[0xC004]}; w=[y for t,x in enumerate(w) for y in ev.get(t,[])+[x]]; w.append(end); assert len(w)<256
             scripts.append(put(struct.pack('<BBH',int(rate*16),len(w),B.id)+struct.pack(f'<{len(w)}H',*w))); c=len(scripts)-1; made[gid].append(c)
             lst.append((c,put(tag0[:4]+bytes(tags)+tag0[8:])))
         fp=put(struct.pack(f'<{len(frames)}I',*frames)); sets.append((len(frames),fp,meta)); cl=put(struct.pack('<2H',len(lst),0)+b''.join(struct.pack('<2HI',c,0,t) for c,t in lst)); ex=put(struct.pack('<2I',1,0)); ginfo.append((gid,B.groups[0][1],cl,ex,ex+4))
     pg=put(struct.pack('<I',len(B.groups)+len(ginfo))+b[B.pg+4:B.pg+4+16*len(B.groups)]+b''.join(struct.pack('<2H3I',*g) for g in ginfo))
     ps=put(struct.pack(f'<{len(scripts)+1}I',len(scripts),*scripts)); pset=put(b[B.pset:B.pset+12*ns]+b''.join(struct.pack('<3I',*s) for s in sets)); pn=put(struct.pack('<I',ns+len(sets)))
     struct.pack_into('<2I',out,8,pg,ps); struct.pack_into('<2I',out,0x18,pn,pset); return bytes(out),made
+def add_hand_clips(b,clips):
+    """clips: [(ticks per frame, end word, [frame index into F], F [n,17,3] degrees)] -> bank bytes with the clips at the end of its one group's list (ANIMDATA 79 right, 80 left)"""
+    B=Bank(b); assert B.type==4 and B.fl==8 and len(B.groups)==1; out=bytearray(b); off=list(U(f'{B.nf}I',b,B.pf)); scripts=list(B.scripts); lst=list(B.clips(0)); tag=lst[0][2]
+    def put(x): out.extend(bytes(-len(out)%4)); o=len(out); out.extend(x); return o
+    seen={}
+    for rate,end,ix,F in clips:
+        n=[]
+        for i in ix:
+            k=np.round(np.asarray(F[i])*65536/360).astype(int); k=(k+32768&65535)-32768; k=struct.pack('<51h',*k.reshape(-1).tolist())
+            if k not in seen: seen[k]=len(off); off.append(put(b[off[0]:off[0]+2]+k))
+            n.append(seen[k])
+        assert len(n)<255; scripts.append(put(struct.pack('<BBH',int(rate*16),len(n)+1,B.id)+struct.pack(f'<{len(n)+1}H',*n,end))); lst.append((len(scripts)-1,0,tag))
+    gid,gf,_,x,y=B.groups[0]; cl=put(struct.pack('<2H',len(lst),0)+b''.join(struct.pack('<2HI',*c) for c in lst))
+    pg=put(struct.pack('<I2H3I',1,gid,gf,cl,x,y)); ps=put(struct.pack(f'<{len(scripts)+1}I',len(scripts),*scripts)); pf=put(struct.pack(f'<{len(off)}I',*off))
+    struct.pack_into('<H',out,4,len(off)); struct.pack_into('<3I',out,8,pg,ps,pf); return bytes(out)

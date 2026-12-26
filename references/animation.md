@@ -74,33 +74,38 @@ State 9 only starts a clip: its every-frame routine says "finished" at once. A m
 **Free groups** (no clips, usual chooser) include 0x0-0x9, 0xb-0x15, 0x17, 0x1a, 0x1b, 0x1d, 0x40, 0x41, 0x57-0x5a, 0x65-0x69, 0x6c-0x73, 0x88-0x8e. *RAM.* Check that no code starts one before using it.
 
 ## Skin
-A DMF model (`dmf.py`) has 75 named bones. Its palette is a list of u32: weight (u16, 0x1000 = all), other bone, bone. So each point follows two neighbouring bones, in steps of 0.05 to 0.1. *File.* *Live:* seen up close with arms overhead, deep knee bends and high knees, both the original bodies and our detailed ones bend cleanly at elbows, shoulders and knees, so the weights need no repair. Which space the points are in, and the routine that mixes the matrices, are not worked out.
+A DMF model (`dmf.py`) has 75 named bones. Its palette is a list of u32: weight (u16, 0x1000 = all), other bone, bone. So each point follows two neighbouring bones, in steps of 0.05 to 0.1. *File.* *Live:* seen up close with arms overhead, deep knee bends and high knees, both the original bodies and our detailed ones bend cleanly at elbows, shoulders and knees, so the weights need no repair. The exception is an upper arm twisted far past what the game's moves do (see "Making a new move"). Which space the points are in, and the routine that mixes the matrices, are not worked out.
 
 ## Hands
 - Each hand has 17 joints of its own: wrist, little finger 4, ring 3, middle 3, index 3, thumb 3. Skeletons are entries 59 (right) and 60 (left). *File.*
 - Hand banks: 79 (right, group 2) and 80 (left, group 3), 393 frames and 12 clips each. Loaded in a match. A frame is 2 bytes, then 17 x 3 plain s16 angles (104 bytes): no position or turn, unlike body frames. *File.*
 - The third angle curls a finger: more is tighter on the right hand, less on the left. *File, drawn as a stick figure.*
 - A player has two finger tracks a hand: controls at +0xff0 (12 bytes a hand), tracks at +0x1008 (0xf8 a hand), +0x11f8 (0x194 a hand); the hand clip and variant are bytes +0x42c, +0x42d. *Code.*
-- Script command **0xc013** takes two values, the hand and the clip, and starts that hand's group (0x26a778, then 0x26a6c8). First value 1 = right, 0 = left (a byte table at 0x54f3b8 holds 0, 1, so it stays as it is). Write each as 0xA000 + value. *Code. Not tried in the game yet.*
+- Script command **0xc013** takes two values, the hand and the clip, and starts that hand's group (0x26a778, then 0x26a6c8). First value 1 = right, 0 = left (a byte table at 0x54f3b8 holds 0, 1, so it stays as it is). Write each as 0xA000 + value. *Live:* fists, open hands and pointing fingers show in dances, on gloved and bare hands.
+- **End a hand clip with 0x8000, as the 12 originals do.** The hand then goes back to normal by itself within about a second, also when the dance is cut short. With 0x8001 (loop) the hand stayed clenched into the next plays. *Live.*
+- With no finger track the hand is loose and open. *Live.*
 - No readable script in banks 65-76, 83 and 84 uses it. *File.* In one match, looked at between plays, all 14 players had empty finger tracks, so the fingers kept one shape. *RAM.* Other code that starts group 2 (0x269990, 0x269cb0) may still move them at other times.
 
 ## Making a new move
 1. Get motion from anywhere with a skeleton. NVIDIA's Kimodo writes one from a sentence; its bodies face the same way as the game's.
 2. Fit it to joints 0-25, keeping knees and elbows to one axis, and solve the legs so the feet stay where they were.
-   Without any motion file: write key poses as hand positions, body lean and foot positions, and solve arms and legs from those. Smooth the direction each elbow points over time. Taken frame by frame it flips when the hand passes close to the shoulder: the worst in-between error of one move fell from 18 cm to 6 cm. *Drawn as stick figures, not tried in the game yet.*
+   Without any motion file: write key poses as hand positions, body lean and foot positions, and solve arms and legs from those. Smooth the direction each elbow points over time. Taken frame by frame it flips when the hand passes close to the shoulder: the worst in-between error of one move fell from 18 cm to 6 cm. *Live:* seven dances were made this way.
+   **Check the shoulders.** An arm can reach the right place with its upper arm twisted about its own length, and then the sleeve tears at the shoulder. `twist.py` compares twist and direction with about 2,700 of the game's own poses. One dance was up to 113 degrees past them and tore; after solving its elbows again it no longer tore in the close-ups taken. A raised hand can keep its place while the elbow moves round. *Live.*
+   Start from level collar bones (about 95 degrees right, -95 left, the usual angle in entry 73): a standing pose taken from a motion file had one shoulder hunched, and every move built on it was lopsided. *File.*
 3. `animw.add_groups()` puts it in entry 74, the smallest bank. All 347 old frames read back the same. *File.*
 4. The game blends each angle on its own between frames. The same pose can be written two ways (x+180, 180-y, z+180), so keep each frame in the way nearest the one before, or an arm swings round between frames. Store moves with quick wrists at 30 frames a second, not 15: the worst in-between error of one dance was 25 cm at 15.
 5. Give it a state and something that starts it.
 
-*Live:* nine dances were added this way as groups 0x0b-0x0e in entry 74, with player state 0x50. After a play the D-pad starts them for every player of that team, they blend in and out, and the next play runs as usual.
+*Live:* 17 dances were added this way as groups 0x0b-0x0e in entry 74, with player state 0x50. After a play the D-pad starts them for every player of that team, they blend in and out, and the next play runs as usual.
 
 **What the test showed** (*Live*):
-- With two or three clips in a group and tag bytes 0xff on all, each player gets a random one.
+- With two to five clips in a group and tag bytes 0xff on all, each player gets a random one.
 - To look at players up close, write x and y (floats) at player +0x1a8, +0x1b4 and +0x2b0. All three are needed. Between plays the players stay where they are put, so they can be lined up in front of the camera.
 - Pad values 0-3 at 0x285150 are the D-pad: up, down, left, right.
 - A state that may not be interrupted (0x10, being tackled; 0x0b, on the ground, about 6 s) keeps the new one waiting under it. When the tackle ends the game puts 0x3e ("wait around") there instead, so a waiting state is lost.
 - The game sends 0x3e to the ball carrier again and again until he takes it, then he tosses the ball. A state of your own must refuse to be interrupted (row word 1 returns 0) while 0x3e is under it, or it lasts one frame. The break waits for him.
 - To cut 0x0b short, write the new entry over it and call 0x2c1dd8 (enter).
 - The phase of play goes 4 (over), 5 (between plays), 2 (at the line), 3 (live). Phase 4 lasts about 5 to 8 seconds.
+- Bank 74 grew from 29,892 to 139,544 bytes and still loaded and played, on the newest build with every other change.
 - Track bytes: +0x5c and +0x5e are the frame now and the next one, +0x60 how far between them.
 - Don't write program code into a running PCSX2 through PINE: it closed the emulator. Build it into the disc.

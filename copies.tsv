@@ -42,3 +42,8 @@ S/scripts/ghidra/nfl-street-3-parts.tsv	scripts/ghidra/nfl-street-3-parts.tsv
 S/references/emulator.md	references/emulator.md
 S/references/reverse-engineering.md	references/reverse-engineering.md
 S/references/tools.md	references/ps2-tools.md
+P/moves/tools/hands.py	tools/hands.py
+P/moves/tools/pose.py	tools/pose.py
+P/moves/tools/kimodo.py	tools/kimodo.py
+P/moves/tools/choreo.py	tools/choreo.py
+P/moves/tools/twist.py	tools/twist.py

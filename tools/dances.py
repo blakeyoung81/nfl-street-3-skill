@@ -170,11 +170,13 @@ def patch(b):
     for a,w in writes().items(): struct.pack_into('<I',b,a-OFF,w)
 def files(read):
     from terf import Terf; from pack import terf_replace; from huff import unpack
-    t=Terf(read('DATA/ANIMDATA.DAT')); r=t.raw(74); old=unpack(r,t.comp[74][1])[0] if t.comp[74][0]==5 else r; new=terf_replace(t,{74:bank(old)}); return {'DATA/ANIMDATA.DAT':getattr(new,'b',new)}
+    import hands
+    t=Terf(read('DATA/ANIMDATA.DAT')); get=lambda k:unpack(t.raw(k),t.comp[k][1])[0] if t.comp[k][0]==5 else t.raw(k)
+    new=terf_replace(t,{74:bank(get(74)),79:hands.bank(get(79),'r'),80:hands.bank(get(80),'l')}); return {'DATA/ANIMDATA.DAT':getattr(new,'b',new)}
 def bank(old):
-    import numpy as np; from animw import add_groups
+    import numpy as np, hands; from animw import add_groups
     Z=np.load(H+'/../dances.npz'); G={}      # several dances on one button: tags 0xff on all of them, so the game picks at random for each player
-    for n,g,r in zip(Z['names'],Z['button'],Z['ticks']): n=str(n); G.setdefault(GROUP+int(g),[]).append(((0xff,)*4,float(r),0x8000,Z[n+'_ang'],Z[n+'_yaw'],Z[n+'_pos']))
+    for n,g,r in zip(Z['names'],Z['button'],Z['ticks']): n=str(n); G.setdefault(GROUP+int(g),[]).append(((0xff,)*4,float(r),0x8000,Z[n+'_ang'],Z[n+'_yaw'],Z[n+'_pos'],hands.events(n,len(Z[n+'_ang']),float(r))))
     return add_groups(old,sorted(G.items()))[0]
 if __name__=='__main__':
     w,lab=code(); print(len(w)*4,'bytes of',ROOM-32,{k:hex(v) for k,v in lab.items()})
