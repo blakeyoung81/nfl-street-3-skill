@@ -207,9 +207,26 @@ Skills are ten fields up to 100: `PPSS PSPD PAGI PCTH PJUM PBTK PBLK PCOV PTAK P
 
 Tools: `team/editor.py` in the mod project, `tools/unlock.py [card]` here. All refuse to run while the game has the card open.
 
-**Team size.** `CRPY` has room for 15 players and takes an eighth, but a match fields seven a team; the game chooses them itself at the start (table `DCHT`, in memory only). RAM, one match. What decides who sits out is not known.
+**Team size.** `CRPY` has room for 15 players; ten were played. A match fields seven a team.
 
-**A rideable animal** (in the mod project's backyard field). A 3D model that walks and can be ridden. Its routine sits on an unused function at 0x27abb0 (2,372 bytes free; 0x27a608 has 1,444 more), called from 0x2725e4 before whatever was there. It finds its tables in the loaded field by the word 0x44524843. State at 0xF8004-0xF800C. A small simulator of the routine, run for both field directions after every change, catches most mistakes without the game.
+**Who plays** (Code, and three matches). 0x234a90 copies the team at the start, picks a random style and calls 0x1ee040 and 0x1eda00, which keep taking the best (player, spot) pair. The score (0x1ed8f0) is the skills that matter for the spot, times 1.1 if `PBPO` names that spot. 0x1edd80 puts the seven into spots (list at 0x55d220, 14 a team) and 0x1ea7f0 writes `DCHT`. To force seven players, give them 100 for every skill and the rest 50. A gap of 5 was too small.
+
+**Looks in `CRPY`** (lists from `TEMPLATE:2` tables HAIR, CPHR, GEAR and FCHR; seen in a match unless marked).
+
+| Field | Holds |
+|---|---|
+| `PHAR`, `PHA1` | Hair style and color: 0 black, 1 blond, 2 dirty blond, 3 blue, 4 brown, 5 light brown, 6 red brown, 7 gray, 8 green, 9 pink, 10 purple, 11 red |
+| `PFFH`, `PFHC` | Beard: 0 none, 1 beard, 3 goatee, 5-8 mustaches, 9-11 sideburns; its color (*guess*) |
+| `PSKI` | Skin, 0-11 |
+| `PEWR`, `PHAT`, `PSRT`, `PPNT` | Glasses, hat, shirt, pants. Shirt 117 is a hoodie in team colors, which hides the number |
+| `PYBT`, `PWGT`, `PHGT` | Build (0 biggest, 1 strong, 3 average, 2 slim), pounds over 160, inches |
+| `PSXP`, `PPOS`, `PBPO` | Portrait number, position, natural spot |
+
+**Names over players** show only `PLNA`, up to 13 letters. For a full name, put all of it there and leave `PFNA` empty. In memory the first name is at player +0xbb7.
+
+**Portraits.** `CRPP` holds nine. A tenth can go on the disc: UIS_PORT.DAT entries 675-692 are blank 128x128 pictures, and `PSXP` = the entry number points at one. Not seen in a menu yet.
+
+**A rideable animal** (in the mod project's backyard field). A 3D model that walks and can be ridden. Its routine sits on an unused function at 0x27abb0 (2,372 bytes free; 0x27a608 has 1,444 more), called from 0x2725e4 before whatever was there. It finds its tables in the loaded field by the word 0x44524843. State at 0xF8004-0xF800C. A small simulator of the routine, run for both field directions after every change, catches most mistakes without the game. 0x27a608 now holds the second-jump hook (code.md).
 
 ## 12 Playing and testing
 Keyboard in PCSX2: Return Start, K X, L Circle, J Square, I Triangle, arrows D-pad.

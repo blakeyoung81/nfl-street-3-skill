@@ -50,7 +50,7 @@ Phase is at player +0x158; height at +0x308; upward speed at +0x30c. Gravity is 
 | 3 | On the wall. The jump button springs off at once. So does waiting 0.25 s (0x54fc58), unless the stick is held: then the player lets go | 4 |
 | 4 | Along the wall, up to 0.75 s (0x54fc64) | 9 |
 | 5 | Springs off, or climbs if head-on | 5 |
-| 7 | Came down on a movable object (0x3026a8). The jump button, or 0.25 s, gives a second jump. Which objects count: *guess*, loose props | 6 |
+| 7 | Came down on a movable object (0x3026a8). A **fresh** press of the jump button within 0.25 s (0x54fc68) gives a second jump. After that, with the stick held he steps off (phase 9, 0x300b18); without it he jumps again. See "Second jumps" below | 6 |
 | 8 | Second jump | 1 |
 | 9 | Not worked out | 8 |
 | 10 | Trick in the air | 10 |
@@ -66,6 +66,14 @@ The codes from our notes (numbers and tags RAM, meaning from the phases above):
 | `c8` | 200 | Kind 4, head-on: on the wall, just before the spring-off |
 
 `walltest.py` keeps only the low byte of the clip number and drops the high one, so one code can stand for several clips.
+
+#### Second jumps
+Seen in a match unless marked Code.
+- 0x3026a8(player, place, direction) starts phase 7. It wants phase 1, falling, and +0x33c at 0. Only 0x1fe590, the touch routine for **movable** objects, calls it, so tops of fixed solids do nothing in the original game.
+- **To allow it on fixed solids:** hook the call at 0x1fe478 (a leaping player touches a solid). The up part of the touched face is at 0x18(sp) there. If its size is over 0.8 and the player's height (+0x308) is over 0.35, jump to 0x3026a8 with a1 = player + 0x1a8; otherwise go on to 0x302338. The height test keeps the ground out.
+- It also works for things that are not solids: calling 0x3026a8 yourself when the player is low over a moving figure makes him jump off its back.
+- After the second jump (phase 8, then 1) a wall can still be grabbed, so object, then wall, works. The second jump carries a runner 4 to 5 yards; put the object about 3 yards from the wall. The game pays it as the trick "Launchpad", 3,000.
+- A running leap from 2.7 to 3.4 yards out lands on tops 0.8 to 1.25 yards high. On a 2-yard chair the runner always grabbed the side instead.
 
 ### Wall moves on a panel (table 15)
 `0x2915f8` takes a player and a move group, starts at a random clip of the group and tries each in turn. Code, with the limits read from RAM. A panel is accepted when:
