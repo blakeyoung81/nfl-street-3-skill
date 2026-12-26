@@ -298,6 +298,8 @@ Test disc: `make_disc.py OUT.iso --test`. Drive it from `world/tools`:
 ## 14 Rosters, teams and a second season
 All in `TEMPLATE.DAT`. Entry 2 is what the game runs on; its tables are live in memory under the name STAT (list of open databases at 0x553ae8: next, ?, name; tables hang off +4). Entry 1 is the match (GAME), entry 5 a new profile.
 
+**A live table** (all counts are 16 bits; *Code*, 0x40c3a8 and 0x40bfa8): +4 next table, +0x14 rows, +0x1c name, +0x20 row size, +0x24 bit that marks a row as removed, +0x42 room, +0x44 slots used **including removed ones**, +0x46 removed rows, +0x48 first removed row. Rows in use = +0x44 minus +0x46. A removed row's first two bytes hold the number of the next removed row, so leave them alone. Reading +0x44 as 32 bits works until a created team has been unloaded, then runs through all of memory.
+
 | Table | Holds |
 |---|---|
 | `PLAY` | One row per player: `PGID` id, `TGID` team, `PPOS`, `PJEN` number, ten skills, `POVR`, looks as in section 11, `PSXP` portrait (498 is a blank face) |
