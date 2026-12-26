@@ -81,7 +81,14 @@ python3 tools/plays.py 9 "Go Long"
 - **A step's code is a player state**, and its three values go into the state's bytes 1-3. The steps are put on the player's state stack at the snap. RAM: in one saved match all seven offensive stacks equal the plays "41_Counter" and "26_Crash", which share those steps.
 - Route legs: value 1 is distance in eighths of a yard, value 2 the direction in 128ths of a turn (32 = straight ahead), value 3 the speed out of 255. *Guess* for distance: 240 gives a sensible 30-yard bomb.
 - Handoff: value 1 the teammate, value 2 the kind. Odd is a fake: every play-action play uses one, and "WR Reverse" fakes to one man then gives to another.
-- **So new plays need no code**: change PSAL and PLYS rows and put the entry back. Not tried.
+- **New plays need no code, and none has to be replaced** (*Code*; the enlarged file is built and every old row checked, not run yet). The tables are full, so make them longer (row count and capacity in the table header, table offsets, size, checksums), then add rows. `plays/disc_plays.py` in the mod project does it.
+- What one offensive play needs in entry 9: PLYL (type, flags, name `NN_Name`), seven PLYS rows, PSAL steps (at most 8, the step number has 3 bits; the last has code 255), ARTL drawings, two PBPL rows, PBAI, PLPD for a pass (whom the computer throws to, percent) or PLRD for a run. Numbers still free: PLYL 278-511, PBPL from 695.
+- PBPL `PBST` is the menu: 10 all, 33 run, 34 pass, 35 trick. Audibles are saved as places in list 10, so add new plays at its end (`ord_`).
+- Player slots: 0 quarterback, 1 back, 2 and 3 receivers, 4-6 line. Route directions are 128ths of a turn: 32 straight ahead, 0 right, 64 left. Lengths are eighths of a yard.
+- **The drawing on a play card is lines, not a picture.** ARTL has up to 12 segments from the player's circle (`SETP.artx, arty`), y down. A straight one ends at `ax, ay`; with `at` = 1 it is a curve that ends at `au, av` and bends toward `ax, ay`. `ct` on the last one: 2 arrow, 1 block. The game draws the circles itself (checked by redrawing old cards).
+- PLYL flag 0x20000 is a direct snap to the back. PLYT: 2 pass by someone else, 3 pass, 4 play action, 5 screen, 12 run, 15 pitch, 16 reverse, 17 option, 18 trick handoff.
+- **Which plays a person is offered** (0x208338): table USOP, `USPD` the number in front of the name, `USPX` its place in the list, 255 closed. It is in TEMPLATE 2 and 5 and in every card profile, so an old profile must be changed too. Numbers up to 106 have a row; 101-106 were unused. Computer teams see every play.
+- The computer picks with PBAI: `AIGR` the situation (0-17), `prct` the weight, one set for each PBPL row. It picks its defense by formation, so a new offensive play needs nothing there (0x217ed8).
 
 The books are opened as PBT1 (offense) and PBD1 (defense) by 0x3563f0; 0x356d00 reloads.
 
