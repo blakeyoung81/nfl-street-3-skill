@@ -142,6 +142,9 @@ Pointer at 0x54e540 (0x203fa0 returns it). Table `i` has its count at +0x10+8i a
 
 Table 10 is loose props with names in table 4 (0x272170). Code.
 
+## The camera of a picture
+0x3baaf0 takes a camera block as an argument: +4 x (across), +8 y (along the field), +0xc z (up), then angles as whole numbers with 2^24 for a full circle: +0x14 pitch (-90 degrees looks level), +0x18 roll, +0x1c yaw (0 looks toward +y). Passing a block of your own there puts the camera anywhere, for example in front of a player's face (*Live*). On every other drive the field is turned round, so a player's x and y from the record have to change sign first.
+
 ## Player record
 **The record starts at 0x6414a0,** 0x10 before the address in our notes, 0x1520 bytes each. Offsets below count from 0x6414a0; take off 0x10 for 0x6414b0. RAM: team and slot are right for all 14 players in four states.
 
