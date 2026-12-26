@@ -85,6 +85,19 @@ Read in the program unless marked; yards, and 2^24 to a turn in the player recor
 - Running is group 0x4a (0x2a9dd8), sideways and backward 0xa0 (0x2ad258): two clips of neighbouring speeds, mixed by speed, with cycle length from the same table (0x2aad00; rows of 12 bytes: cycle length at +0x18, speed at +0x1c). **A new running clip needs the stride of its row, or the feet slide.**
 - `fluid/round3.py` in the game folder uses all this: lean, hips toward the run, follow-through, soft landings, reaction to hits. *Checked by calculation, not Live.*
 
+### Between the poses, and running speed
+- Most moves are stored at 15 poses a second and mixed in straight lines, so hands and feet are typically 4-8 cm off a smooth path. *File.*
+- 0x3b30e0 lists what to mix at 0x5ee000: up to 24 entries of 44 bytes from +4, two for each track (this pose and the next). 0x39dfe8 mixes them; the call for each player is at 0x1e83ac. *Code.*
+- Script reader, at track +0x4c: +0 script, +4 ticks, +0xc ticks left, +0x10 earlier pose, +0x12 later pose, +0x14 share, +0x18 next word, +0x1f loop depth, +0x20 loop places. The second loop place (+0x28 to +0x2f) is never used by the disc's scripts. gp is 0x555bf0. *Code, File.*
+- A smooth curve through four poses needs only the pose before and the pose after, kept in that spare place. With half the poses of 152 real 30-a-second moves left out, the worst hand or foot error fell from 7.3 to 4.9 cm. *Simulated, not Live.*
+- **Speed tables are inside bank 73,** in the group's "extra" list: u16 2, i32 number of rows at +4, least and greatest speed at +0xc, then 12-byte rows from +0x18: cycle in seconds, speed in yards per 1/60 second (negative = backward), clip. *File.*
+- In the original many rows do not fit their clip: a planted foot slides about 1 yard a second on average at the row's speed. New cycle lengths and small leg corrections bring that to about 0.2. *File, not Live.*
+
+### Changing or adding clips in a bank with one shared frame set (flags 0x9: 65-70, 73, 84)
+- Poses can be rewritten in place with the bank's own packing table, at no cost in memory. The finest step is about 0.05 degrees; very few angles fall outside the range.
+- To add clips: the script table stands right behind the frame table. Put the script table at the end of the file and let the frame table grow into its old place. New clip lists go at the end; new clips may use an old clip's tag pointer, and equal tags let the game's own random 0-10 choose. All old clips read back the same. *File; the new clips also played in a simulation of the game's code, not Live.*
+- Copy a script's command words as they are; only the pose numbers change.
+
 ## Skin
 A DMF model (`dmf.py`) has 75 named bones. Its palette is a list of u32: weight (u16, 0x1000 = all), other bone, bone. So each point follows two neighbouring bones, in steps of 0.05 to 0.1. *File.* *Live:* seen up close with arms overhead, deep knee bends and high knees, both the original bodies and our detailed ones bend cleanly at elbows, shoulders and knees, so the weights need no repair. The exception is an upper arm twisted far past what the game's moves do (see "Making a new move"). The routine that mixes the matrices is not worked out.
 
