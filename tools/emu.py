@@ -1,5 +1,5 @@
 """Drive the private WorldTest copy of PCSX2 over its PINE socket: launch, press buttons, screenshots."""
-import socket, struct, glob, os, sys, subprocess, time, zipfile, io, tempfile
+import fcntl, socket, struct, glob, os, sys, subprocess, time, zipfile, io, tempfile
 WK=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','work')); HOME=WK+'/home'; SS=HOME+'/Library/Application Support/PCSX2/sstates'
 EXE=WK+'/emu/WorldTest.app/Contents/MacOS/PCSX2'; PORT='28066'
 MB=0xF8010
@@ -24,9 +24,21 @@ class Emu:
             time.sleep(.3)
         for p in r: os.kill(int(p),9)
     def socks(s): return [x for d in {'/tmp',os.environ.get('TMPDIR','/tmp').rstrip('/')} for x in glob.glob(d+'/pcsx2.sock.'+PORT)]
-    def conn(s): s.s=socket.socket(socket.AF_UNIX); s.s.settimeout(20); s.s.connect(s.socks()[0]); return s
+    lock=None
+    def conn(s):
+        """PCSX2 on a Mac dies if a client asks something while another is connected, then gives up. So one script at a time (the
+        next waits up to 20 seconds for its turn), and no time limit until the first answer. After that, hanging up is safe."""
+        path=s.socks()[0]
+        if s.lock: s.s.close(); s.lock.close(); s.lock=None      # connecting again
+        f=open(path+'.lock','w'); end=time.time()+20
+        while True:
+            try: fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB); break
+            except BlockingIOError:
+                if time.time()>end: f.close(); raise ConnectionError('another script is using '+path) from None
+                time.sleep(.2)
+        s.lock=f; s.s=socket.socket(socket.AF_UNIX); s.s.connect(path); return s
     def tx(s,m):
-        s.s.sendall(struct.pack('<I',len(m)+4)+m); n,=struct.unpack('<I',s.rx(4)); r=s.rx(n-4); assert r[0]==0,'PINE fail'; return r[1:]
+        s.s.sendall(struct.pack('<I',len(m)+4)+m); n,=struct.unpack('<I',s.rx(4)); r=s.rx(n-4); s.s.settimeout(20); assert r[0]==0,'PINE fail'; return r[1:]
     def rx(s,n):
         b=b''
         while len(b)<n: c=s.s.recv(n-len(b)); assert c; b+=c
