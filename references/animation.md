@@ -54,7 +54,9 @@ Flags: 1 packed angles, 4 one frame set per group, 8 has the two set fields, 0x2
 
 **Frame:** u8 joints, u8 flags, facing, x, y, z (yards times 4096), then the angles. **Packing table:** count (78 = 26 joints of 3), five pointers: base, scale, mirrored base, mirrored scale, and 78 pairs of (matching angle on the other side, bits). Angle = base + stored value, widened to 16 bits, times scale / 32768; 65536 is a full turn. An angle with 0 bits stays at its base. The mirrored lists swap left and right and flip y and z. Every five widths in a row must add up to 57 bits or fewer. *Code, File.*
 
-Clip numbers of 0x8000 and up are not in the bank. Where they come from is not worked out.
+Clip numbers of 0x8000 and up are not in the bank. The high bits seem to name another bank (0xa00b played as clip 0x0b of bank id 2); the exact split is a ***guess***.
+
+**A group's place in the group list is also its place in the frame-set list** (0x3b11b0 finds the place, 0x3b0628 stores it at track +0xa, 0x3b1358 looks up the set with it). *Code.* So a bank with fewer sets than groups, such as 75 and 76, needs its set list filled up before a new group goes on the end: `pad_sets()` in `style/tools/stylemoves.py`. *File:* after that the new frames read back within 0.6 degrees.
 
 ## Playing a move
 | Address | What | How known |
@@ -120,3 +122,5 @@ A DMF model (`dmf.py`) has 75 named bones. Its palette is a list of u32: weight 
 - Bank 74 grew from 29,892 to 139,544 bytes and still loaded and played, on the newest build with every other change.
 - Track bytes: +0x5c and +0x5e are the frame now and the next one, +0x60 how far between them.
 - Don't write program code into a running PCSX2 through PINE: it closed the emulator. Build it into the disc.
+
+**Moves that keep running** (*Code* and *File*, `style/tools/clips.py`, not played yet): feet that swing on a cycle, with the standing foot sliding back at the speed of the clip, look like running in pictures. Solve the knees so they always bend the way he faces. With the usual solver a heel kicked up behind turned the knee over and gave in-between errors of 80 cm; it fell to 1 to 5 cm.

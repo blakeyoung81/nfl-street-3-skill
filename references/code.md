@@ -155,6 +155,15 @@ Four bytes each, first byte the state; the one below it is what the player goes 
 
 0x2c29c0 replaces the state, 0x2c2410 puts one on top, 0x2c1dd8 runs its enter routine.
 
+Free: only 0x50 to 0x53 were looked at for new features, and all four hold the empty handlers. 0x54 does not. *Code.*
+
+**How a style move runs** (*Code*): the button routine puts juke 0x22 or spin 0x23 on top. Its clip sends 0xC006 (bit 1 at +0xc: fake out defenders, 0x274660), 0xC028 (bit 0x40000000: pay the trick) and 0xC004 (bit 4: over). While it runs +0x20e is 0, so the clip moves the player. At the end +0x20e = 1, +0x200 = 0.72, +0x204 and +0x208 = the facing at +0x1c0. If +9 is no longer 1 he was hit, and 0x0b takes over.
+Clips have the ball in the right hand. +0x344 = 1 means it is in the left: the routine then flips the track's mirror bit (0x3b0c80 reads it, 0x3b0c90 sets it; track +7, bit 0). Side 3 at +0x42d is his left, 6 his right.
+
+**Controls** (*Code*): 0x283f38 is the ball carrier's, 0x284098 the controlled defender's. Both first call 0x283800, which fills a 0x68-byte record: +4, +8 the left stick (right and up positive), then a bit an action from +0x5c. Actions 11, 15 and 16, the fourth shoulder button (held, pressed), are read by neither of the two, so that button is free there.
+
+**Paying points** (*Code*): 0x2a0c28(team, trick, meter, taken, points, 0, 1, short name; on the stack long name, and at +8 stage 3). The long name is read from 0x521400 + 0x50 x number, and the number may be negative, so a name of your own can stand anywhere in memory that fits that step. Trick 0x70 is a plain one to use.
+
 ### Animation
 - Tracks are 0x7c bytes, ten per player. Byte 1 is 2 while playing. Then 16-bit numbers: +2 **clip**, +4 **bank**, +8 **move group**. RAM.
 - **A clip number means nothing without its bank.** Clip 200 is in five banks. Log the group too: it says what the player is doing.
