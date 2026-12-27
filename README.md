@@ -1,25 +1,37 @@
-# NFL Street 3, taken apart
+# Taking PS2 games apart, and NFL Street 3 in detail
 
-Notes and tools for how NFL Street 3 (PlayStation 2, US version, SLUS-21482) works. The folder is also a Claude skill.
+Notes and tools from taking a PlayStation 2 game apart almost completely. Two parts, usable on their own. Each is also a Claude skill.
 
-**Start with [how it works](references/how-it-works.md).** Details are in `references/`, scripts in `tools/` and `scripts/`; [SKILL.md](SKILL.md) lists what is where.
+| Part | For |
+|---|---|
+| **[ps2-games](ps2-games/SKILL.md)** | **Any PS2 disc.** What to do first with an unknown disc, working out file formats, decompiling, finding values in memory, changing the program, building a disc, and finding out why it crashes. [Start here](ps2-games/references/new-disc.md) |
+| **[nfl-street-3](nfl-street-3/SKILL.md)** | **NFL Street 3** (US, SLUS-21482). File formats, fields, players, animation, plays, rules, code and memory addresses, with readers and writers for nearly every file. [How it works](nfl-street-3/references/how-it-works.md), [what is proven and what is open](nfl-street-3/references/status.md) |
 
-## Use it as a skill
-```bash
-git clone https://github.com/blakeyoung81/nfl-street-3-skill ~/.claude/skills/nfl-street-3
-```
+Every finding says how it is known: tried in the running game, seen in memory, read in the code, or a guess. Dead ends are written down too.
 
 ## Use the tools
-You need your own copy of the game. The tools only read it.
+You need your own copy of the game. The original image is only ever read.
 ```bash
+git clone https://github.com/blakeyoung81/nfl-street-3-skill
+cd nfl-street-3-skill
 pip install numpy pillow capstone
+python3 ps2-games/scripts/ps2.py info "/path/to/any game.iso"
+
 export NFLS3_ISO="/path/to/your/NFL Street 3.iso"
-python3 tools/plays.py 9 "Go Long"
+python3 nfl-street-3/tools/plays.py 9 "Go Long"
+```
+Python 3.14 or newer is needed to read emulator save states. Some scripts build a small C part on first use and need a C compiler. Worked out on a Mac; `test_emulator.sh` runs only there.
+
+## Use them as Claude skills
+From inside the cloned folder. Links keep the two parts side by side, as they refer to each other:
+```bash
+mkdir -p ~/.claude/skills
+ln -s "$PWD/ps2-games" "$PWD/nfl-street-3" ~/.claude/skills/
 ```
 
 ## Not in here
-No disc, BIOS, game art, sound, databases or program code. Notes are in our own words, with addresses. Lines marked *guess* are not proven.
+No disc, BIOS, game art, sound, databases or program code. Notes are in our own words, with addresses.
 
-`tools/xxh3.c` is a short version of the XXH3 hash from [xxHash](https://github.com/Cyan4973/xxHash) by Yann Collet (BSD 2-Clause). Other people's tools are named and linked in [references/ps2-tools.md](references/ps2-tools.md).
+`xxh3.c` is a short version of the XXH3 hash from [xxHash](https://github.com/Cyan4973/xxHash) by Yann Collet (BSD 2-Clause). Other people's tools are named and linked in [ps2-games/references/tools.md](ps2-games/references/tools.md).
 
 This is an unofficial fan project, not connected with EA, the NFL or Sony.
