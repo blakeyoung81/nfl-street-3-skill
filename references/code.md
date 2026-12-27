@@ -265,3 +265,21 @@ Addresses *Code*; sizes and counts *RAM*, from twelve saved moments, ten of them
 ## Still open
 - Leap phase 9.
 - The rest is listed at the end of rules.md.
+
+## The game's table engine and the play menu
+Plays, teams and menus sit in tables that the game asks through its own small database language. *Code*, with timings from the simulator on saved matches.
+
+| Address | What it does |
+|---|---|
+| 0x40F0F8 | Runs a request written as text; 0x40B2A0 runs one built in code |
+| 0x41A678 | Carries it out: 0x419CD8 prepares the tables, 0x419678 finds the first matching row, 0x419A80 the next one. Each table further in calls 0x419678 again, so a join goes through every pair of rows |
+| 0x416808 | Works out a condition for one row, about 110 ticks. Comparison routines are listed at 0x501458 (operator x 0x14 + type x 4) |
+| 0x413E54 | Reads a number of any width from a row's bits |
+
+- Condition, 0x24 bytes: two sides of 0x10 (kind: 1 text, 2 and 3 number, 4 fraction, 6 column, 10 to 12 another condition; for a column +8 which, +0xC of which table), operator at +0x20 (3 = equal, 9 = and).
+- Table: rows +0x14, bytes a row +0x20, bit that marks a deleted row +0x24, rows +0x44, then from +0x4C 0x10 a column: kind, bit, -, bits.
+- Search: number of tables +0, condition +4, tables +8, condition per table +0x30, index per table +0x58, row now +0xF8 (two bytes each).
+- **Opening the play menu** is one frame of 62 to 87 ms (0x27F638). Half of it was a join of three tables, some 60,000 rows. Skipping rows that can't match before 0x416808 sees them gives the same answers and takes 20 to 37 ms off.
+- 0x3F5738 finds a part in a menu film by walking the whole tree of parts, 15,800 steps in that frame.
+- 0x27F3D8 picks one of 11 camera scenes for behind the menu and waits at 0x3EBA98(0) until it is read from the disc. 0x263AF0 starts it.
+- **Loops of six steps or fewer** can end too early on a real PS2 unless the step after the branch is empty. An emulator doesn't show it. (*Known fault of this processor; compilers work around it.*)
