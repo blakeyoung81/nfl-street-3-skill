@@ -92,7 +92,7 @@ python3 tools/plays.py 9 "Go Long"
 - **Defenses are entry 8, written the same way** (*Code*). Menus 36 all, 37 run stop, 38 short pass, 39 long pass; open list USDP, in the same databases as USOP and in card profiles; numbers 0, 3, 4, 12, 19, 20, 21, 25, 36, 39 were unused. PLYT 31 blitz, 33 man, 34 man with deep help, 36 zone. Formations: 2 = 3-1-3, 10 = 2-2-3, 14 = 2-1-4, 42 = 3-4. Players: 4 left corner, 6 right corner, 5 a safety.
 - Defense steps: 0x1e rush (length, direction), then 0x02; 0x16 cover a man, value 1 the receiver 1-3; 0x55 spy; 0x33 wait first. **Zones:** 0x28 deep, value 1: 0 middle, 1-2 halves, 3-5 thirds, 6-9 quarters; 0x5c short: 0 middle, 1-2 hooks, 3 left flat, 4 middle, 5 right flat; always left to right (read from how the plays pair them with positions and drawings). On cards `ct` 3, 4, 5 are zone marks.
 - 0x48 is a lineman running behind the line to block elsewhere (length, direction), as in "Dish Out".
-- Limits: the play list of match type 8 (0x33d718) has room for 96 plays in one menu; the computer's chooser (0x217ed8) for 225 candidates in one situation.
+- Limits: Playbook Elimination (game mode 8) keeps its own lists (0x33d718) with room for 96 plays in one menu, counted by PBPL rows. A play past that can be listed under 33, 34 or 35 only and left out of 10: the computer's chooser (0x217ed8) reads the PBAI rows of every menu, so it still calls it (*Code*). The chooser has room for 225 candidates in one situation.
 - The computer picks with PBAI: `AIGR` the situation (0-17), `prct` the weight, one set for each PBPL row. It picks its defense by formation, so a new offensive play needs nothing there (0x217ed8).
 
 The books are opened as PBT1 (offense) and PBD1 (defense) by 0x3563f0; 0x356d00 reloads.
