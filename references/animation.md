@@ -98,6 +98,17 @@ Read in the program unless marked; yards, and 2^24 to a turn in the player recor
 - To add clips: the script table stands right behind the frame table. Put the script table at the end of the file and let the frame table grow into its old place. New clip lists go at the end; new clips may use an old clip's tag pointer, and equal tags let the game's own random 0-10 choose. All old clips read back the same. *File; the new clips also played in a simulation of the game's code, not Live.*
 - Copy a script's command words as they are; only the pose numbers change.
 
+### How a version is picked, by group
+- Each group number has its own picker (table of callbacks, through 0x3b43a0). Not all of them roll dice, so a new clip with an old clip's tags may never be seen. *Code.*
+- **Line stances** (0x55, and 0x56 for linemen close to the line): 0x2ad9d0, score from 0x2ad498. Tag byte 7 is a chance: 1 = 100%, 2 = 70, 3 = 50, 4 = 25, 5 = 5. A coin is flipped at every stance that passes with the best score so far, so later ones in the list win more often. If none fits, the first in the list is used. A waiting player rolls again each time the stance ends. *Code; seen in a simulation of the game's code, not Live.*
+- **Cuts and first steps** (0x99, 0x2f: 0x2aea60; 0x9a: 0x2e7a30; 0x9b: 0x273248): angle limits in the tags, then the same coin. *Code.*
+- **Throws** (0x45, 0xb2: 0x2d7b30, picked by 0x2d6338): best fit, the first of equals, no dice. *Code.*
+- The table of loaded banks is at u32(0x5565e0), 32 bytes each: +0xc the bank, +0x12 1 when in use; their number is at 0x5565c8. *RAM.*
+
+### Script commands in throws
+- 0xc003 sets flag 0x1000 at player +0xc; the throwing state (0xf, 0x2d6da0) then lets go of the ball through 0x2d8fa0 and 0x2d7e78. 0xc018 sets flag 0x2000, the end of aiming. 0xc004 stands near the end of most moves. The commands are read at 0x25b030. *Code; 89 simulated throws.*
+- Poses after the release can change without moving the ball: place and speed were the same bit for bit in those throws. *Simulated, not Live.*
+
 ## Skin
 A DMF model (`dmf.py`) has 75 named bones. Its palette is a list of u32: weight (u16, 0x1000 = all), other bone, bone. So each point follows two neighbouring bones, in steps of 0.05 to 0.1. *File.* *Live:* seen up close with arms overhead, deep knee bends and high knees, both the original bodies and our detailed ones bend cleanly at elbows, shoulders and knees, so the weights need no repair. The exception is an upper arm twisted far past what the game's moves do (see "Making a new move"). The routine that mixes the matrices is not worked out.
 
