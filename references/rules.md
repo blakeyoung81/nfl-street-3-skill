@@ -54,7 +54,9 @@ The table is at 0x4da358. Names come from what each state does and from the tric
 | 0x2b, 0x68 | Stiff arm, Gamebreaker stiff arm | Code |
 | 0x2f | Lead block along a path | Plays |
 | 0x30 | Wait, then go on | Plays |
-| 0x33, 0x34 | Wait or fake before a play step | Plays |
+| 0x33 | Wait or fake before a play step | Plays |
+| 0x34 | Wait (frames, direction) before taking a handoff or a pitch | Plays, Live |
+| 0x44 | Run (length, direction, speed) and catch a pitch; ends on the catch or at the length | Plays, Live |
 | 0x47 | Celebration scene | RAM |
 | 0x55 | Read the play | Plays, *guess* |
 | 0x58 | Go up for the ball (0x2eb0b0) | Code |
@@ -82,7 +84,10 @@ python3 tools/plays.py 9 "Go Long"
 - **A step's code is a player state**, and its three values go into the state's bytes 1-3. The steps are put on the player's state stack at the snap. RAM: in one saved match all seven offensive stacks equal the plays "41_Counter" and "26_Crash", which share those steps.
 - Route legs: value 1 is distance in eighths of a yard, value 2 the direction in 128ths of a turn (32 = straight ahead), value 3 the speed out of 255. *Guess* for distance: 240 gives a sensible 30-yard bomb.
 - Handoff: value 1 the teammate, value 2 the kind. Odd is a fake: every play-action play uses one, and "WR Reverse" fakes to one man then gives to another.
-- **New plays need no code, and none has to be replaced** (*Code*; the enlarged file is built and every old row checked, not run yet). The tables are full, so make them longer (row count and capacity in the table header, table offsets, size, checksums), then add rows. `plays/disc_plays.py` in the mod project does it.
+- **A handoff only happens if the two men meet the way the clips expect** (*Code* 0x2bf548, 0x2bf758, 0x2bff50; *Live*): the taker, already in 0x1b, within about 0.85 yards and 30 degrees of the right place beside the quarterback. If he runs past, the quarterback keeps the ball. So copy the game's own angles. Tried: right `(0x1a,1,2,1)` with `(0x34,0,0,0),(0x1b,56,26,191)`; a draw, quarterback `(0x33,8,0,0),(0x1a,1,2,1)`, back `(0x34,12,0,0),(0x1b,48,24,191)`; left, quarterback `(0x33,6,0,0),(0x1a,1,4,2)`, back `(0x34,13,0,0),(0x1b,48,42,150)`. A longer wait on the left missed.
+- **A man who gets a pitch must run with 0x44.** With 3 or 0x1b the ball goes past him (*Live*).
+- Trying a play without building a disc: entry 9's tables lie unchanged in RAM once a match is loaded (search for the PSAL rows), and a play called after a change there uses the new steps (*Live*).
+- **New plays need no code, and none has to be replaced** (*Live*: 24 offense and 9 defense plays run from a rebuilt disc; every old row is still there). The tables are full, so make them longer (row count and capacity in the table header, table offsets, size, checksums), then add rows. `plays/disc_plays.py` in the mod project does it.
 - What one offensive play needs in entry 9: PLYL (type, flags, name `NN_Name`), seven PLYS rows, PSAL steps (at most 8, the step number has 3 bits; the last has code 255), ARTL drawings, two PBPL rows, PBAI, PLPD for a pass (whom the computer throws to, percent) or PLRD for a run. Numbers still free: PLYL 278-511, PBPL from 695.
 - PBPL `PBST` is the menu: 10 all, 33 run, 34 pass, 35 trick. Audibles are saved as places in list 10, so add new plays at its end (`ord_`).
 - Player slots: 0 quarterback, 1 back, 2 and 3 receivers, 4-6 line. Route directions are 128ths of a turn: 32 straight ahead, 0 right, 64 left. Lengths are eighths of a yard.
