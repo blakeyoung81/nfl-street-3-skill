@@ -28,6 +28,7 @@ def frame(a,yaw,pos,T):
     x,y,z=[int(round(p*4096)) for p in pos]; assert abs(y)<32768
     ext=0 if abs(x)<32768 and abs(z)<32768 else 1; assert not ext,'long travel not written'
     return struct.pack('<BBhHhH',26,0,int(wrap(yaw)),x&65535,y,z&65535)+pack_angles(a,*T)
+MOVES=6      # script header, +2: bit 0 mirrored, 4 the clip's travel moves the player (0x3b36a0). Every body clip of the game has 4 set; it is not the bank's number
 def add_groups(b,groups):
     """groups: [(group id, [(tags 4 bytes, ticks per frame, end word, A [t,26,3] int16, yaw [t] int16, pos [t,3])])] -> new bank bytes, {group id: [clip numbers]}"""
     B=Bank(b); assert B.fl&4 and B.fl&1 and B.fl&8; ns,=U('I',b,B.pn); assert ns==len(B.groups); out=bytearray(b); out+=bytes(-len(out)%4)
@@ -42,7 +43,7 @@ def add_groups(b,groups):
             n0=len(frames)
             for t in range(len(A)): frames.append(len(out)); out+=frame(wrap(A[t]),yaw[t],pos[t],T)
             w=[n0+t for t in range(len(A))]; k=max(1,round(12/rate)); ev=ev[0] if ev else {}; ev={**ev,len(A)-k:ev.get(len(A)-k,[])+[0xC004]}; w=[y for t,x in enumerate(w) for y in ev.get(t,[])+[x]]; w.append(end); assert len(w)<256
-            scripts.append(put(struct.pack('<BBH',int(rate*16),len(w),B.id)+struct.pack(f'<{len(w)}H',*w))); c=len(scripts)-1; made[gid].append(c)
+            scripts.append(put(struct.pack('<BBH',int(rate*16),len(w),MOVES)+struct.pack(f'<{len(w)}H',*w))); c=len(scripts)-1; made[gid].append(c)
             lst.append((c,put(tag0[:4]+bytes(tags)+tag0[8:])))
         fp=put(struct.pack(f'<{len(frames)}I',*frames)); sets.append((len(frames),fp,meta)); cl=put(struct.pack('<2H',len(lst),0)+b''.join(struct.pack('<2HI',c,0,t) for c,t in lst)); ex=put(struct.pack('<2I',1,0)); ginfo.append((gid,B.groups[0][1],cl,ex,ex+4))
     pg=put(struct.pack('<I',len(B.groups)+len(ginfo))+b[B.pg+4:B.pg+4+16*len(B.groups)]+b''.join(struct.pack('<2H3I',*g) for g in ginfo))
@@ -59,7 +60,7 @@ def add_hand_clips(b,clips):
             k=np.round(np.asarray(F[i])*65536/360).astype(int); k=(k+32768&65535)-32768; k=struct.pack('<51h',*k.reshape(-1).tolist())
             if k not in seen: seen[k]=len(off); off.append(put(b[off[0]:off[0]+2]+k))
             n.append(seen[k])
-        assert len(n)<255; scripts.append(put(struct.pack('<BBH',int(rate*16),len(n)+1,B.id)+struct.pack(f'<{len(n)+1}H',*n,end))); lst.append((len(scripts)-1,0,tag))
+        assert len(n)<255; scripts.append(put(struct.pack('<BBH',int(rate*16),len(n)+1,0)+struct.pack(f'<{len(n)+1}H',*n,end))); lst.append((len(scripts)-1,0,tag))
     gid,gf,_,x,y=B.groups[0]; cl=put(struct.pack('<2H',len(lst),0)+b''.join(struct.pack('<2HI',*c) for c in lst))
     pg=put(struct.pack('<I2H3I',1,gid,gf,cl,x,y)); ps=put(struct.pack(f'<{len(scripts)+1}I',len(scripts),*scripts)); pf=put(struct.pack(f'<{len(off)}I',*off))
     struct.pack_into('<H',out,4,len(off)); struct.pack_into('<3I',out,8,pg,ps,pf); return bytes(out)

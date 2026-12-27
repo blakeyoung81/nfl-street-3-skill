@@ -43,7 +43,7 @@ Flags: 1 packed angles, 4 one frame set per group, 8 has the two set fields, 0x2
 
 **Group** = one kind of action, with several clips to pick from. Row of 16 bytes: u16 group, u16 flags, clip list, extra list, set row. A clip list is u16 count, u16 0, then per clip u16 clip number, u16 0, tag pointer. Tag bytes +4 to +7 are compared with player +0x42c to +0x42f. A match adds 100, 90, 80, 70, plus a random 0-10, and the best clip wins (0x26b208). *Code.*
 
-**Script:** u8 ticks per frame times 16 (a tick is 1/60 s), u8 word count, u16 bank, then words. Below 0x8000 is a frame number.
+**Script:** u8 ticks per frame times 16 (a tick is 1/60 s), u8 word count, u8 flags, u8 0, then words. Flags are copied to the track's +7 (0x3b0d50): bit 0 mirrored, bit 2 the clip's travel moves the player (0x3b36a0 skips a track without it, and he snaps back at the end). Body clips of the game hold 6, 7, 0x16, 0x17, 0x26 or 0x27, hands 0. *Seen in play.* Below 0x8000 is a frame number.
 
 | Word | What |
 |---|---|
