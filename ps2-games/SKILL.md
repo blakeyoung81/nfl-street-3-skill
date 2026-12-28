@@ -1,10 +1,10 @@
 ---
 name: ps2-games
-description: Take apart, understand and change any PlayStation 2 game from its disc image - list and unpack files, work out unknown formats, decompile the program, find a value or routine, read emulator save states, name and replace textures, add code, find out why a changed game crashes, hangs or runs slowly, and build a changed disc. Use for any PS2 .iso, SLUS/SCUS/SLES/SCES program, PCSX2, .p2s, .pnach or PS2 memory card. For NFL Street 3 itself use the nfl-street-3 skill beside it.
+description: Take apart, understand and change any PlayStation 2 game from its disc image - list and unpack files, work out unknown formats, decompile the program, find a value or routine, read emulator save states, name and replace textures, add code, find out why a changed game crashes, hangs or runs slowly, and build a changed disc. Use for any PS2 .iso, SLUS/SCUS/SLES/SCES program, PCSX2, .p2s, .pnach or PS2 memory card. For NFL Street 3 or MLB SlugFest 2006 use the nfl-street-3 or slugfest-2006 skill beside it.
 ---
 # Taking apart a PS2 game
 
-Method, facts and scripts for any PS2 disc. They come from taking one game, NFL Street 3, apart almost completely. Where a lesson was only seen there, the text says so. That game has [its own skill](../nfl-street-3/SKILL.md), which is also a worked example of how far this gets.
+Method, facts and scripts for any PS2 disc. They come from taking NFL Street 3 apart almost completely, and then MLB SlugFest 2006 with the same method in a day. Where a lesson was only seen in one of them, the text says so. Both have their own skill, as worked examples: [NFL Street 3](../nfl-street-3/SKILL.md) (EA's own formats) and [SlugFest 2006](../slugfest-2006/SKILL.md) (RenderWare).
 
 | Need | Read |
 |---|---|
@@ -26,6 +26,7 @@ In `scripts/`. Python 3 and nothing else unless noted. Run one without arguments
 | `ghidra.sh`, `ghidra/Ps2Export.java` | Decompile the whole program to C | Ghidra, see tools.md |
 | `codemap.py` | Search the decompiled program: callers, call chains, text, globals | The above, once |
 | `asm.py` | Small assembler for patches (module) | |
+| `cc.py` | C to PS2 machine code (module) | `clang` with RISC-V, such as the Android kit's |
 | `iso_edit.py` | Build a changed copy of a disc, checksum kept | |
 | `texname.py`, `xxh3.c` | Name PCSX2 gives a texture, from the picture itself | `numpy`, C compiler |
 | `pine.py` | Read and write memory of a running test emulator | PCSX2 with PINE on |

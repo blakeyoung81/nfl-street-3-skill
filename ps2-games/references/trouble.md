@@ -41,6 +41,9 @@ One picture may take 16.7 ms (60 a second).
 - Long single frames, such as opening a menu, are noticed more than the average. Look for joins over whole tables and for walks through a tree for every item.
 
 ## Did it get worse somewhere else?
+- **Test a rule off as well as on.** Fifty conditions were each tried in a moment where they must sleep and one where they must work. That found two that never woke and a wrong address for the inning.
+- When a test says everything is broken, suspect the test: changing a player's number made the game lose the player.
+- Let the build stop the chain when it fails. Otherwise the test runs on the old disc and looks convincing.
 - Changes near the random number generator alter every later throw of the dice, so two runs can't be compared step by step. Compare many runs.
 - Check play as well as looks: poses and models can move contact points.
 - After the last change: start from the disc, with an older memory card, play several minutes, then read the lowest free memory.

@@ -72,6 +72,13 @@ Often MPEG-2 pictures in a simple container with sound chunks between. ffmpeg op
 ## Memory cards
 A PCSX2 card image is 8,650,752 bytes: pages of 512 bytes with 16 bytes of error correction. `ps2card.py` reads, writes and formats them. The save inside has its own format and its own checksums. Never write a card an emulator has open.
 
+## RenderWare games
+Many PS2 games use RenderWare: chunks of type, size and version (0x1803ffff is 3.6), pictures in `.TXD`, models as CLUMP 0x10, levels as WORLD 0x0B. Seen in SlugFest 2006 (*Live*):
+- The game also loads **plain geometry**, not only the packed PS2 kind. Writing plain files saves the hardest part.
+- Every smaller copy of a picture is swizzled too, and very small ones sit in the corner of a 16 x 8 block.
+- Easiest new picture: copy a shipped one of the same size and replace name, pixels and palette.
+- Reader and writers: `../../slugfest-2006/tools/rw.py`, `texedit.py`, `park.py`.
+
 ## EA Tiburon games
 Madden, NCAA Football and the NFL Street games of that time may share formats. **Not tested on another game here.** Try the readers in `../../nfl-street-3/tools` first:
 

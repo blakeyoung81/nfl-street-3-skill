@@ -3,7 +3,8 @@
 .git/info/replacements.json. Both stay on the owner's computer; without them nothing is copied. Does nothing for sources that are missing."""
 import json, os, re, subprocess
 H = os.path.dirname(os.path.realpath(__file__))
-ROOT = {'P': os.environ.get('NFLS3_PROJECT') or os.path.expanduser('~/Desktop/Coding/NFL-Street-3')}
+ROOT = {'P': os.environ.get('NFLS3_PROJECT') or os.path.expanduser('~/Desktop/Coding/NFL-Street-3'),
+        'S': os.environ.get('SLUG_PROJECT') or os.path.expanduser('~/Desktop/Coding/SlugFest')}
 R = subprocess.run(['git', '-C', H, 'rev-parse', '--path-format=absolute', '--git-path', 'info/replacements.json'], capture_output=True, text=True).stdout.strip()
 if not os.path.exists(R): raise SystemExit('no wording list on this computer, so the copies are left as they are')
 WORDS = json.load(open(R))

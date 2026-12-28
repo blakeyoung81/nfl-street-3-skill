@@ -56,6 +56,8 @@ Replace calls that wait for disc, sound or drawing with stubs. **It is a model:*
 - **Every branch, jump and call also runs the instruction after it** (the delay slot). Never place a hook so that it lands there.
 - A hook replaces one call or one jump. Work out which registers must survive: the caller may rely on more than the rules promise. Save `ra` if you call anything.
 - If something already hooks that call, go on to it and not to the original.
+- To change a picture the game draws, swap the picture in its record around the original draw call and put it back after. Size, place and fades stay right.
+- To reach a menu part or object, replace the entry in its class's table of routines instead of patching code.
 - **Write code through a patch or on the disc.** Writing code into a running emulator through its control socket killed it.
 - After writing code from code, both caches must be flushed (system call 0x64, with a0 = 0 and then 2).
 - Loops of six instructions or fewer can end too early on a real console unless the slot after the branch is empty. Emulators do not show this.
@@ -71,6 +73,8 @@ From easiest to most capable:
    - **The game may wipe low memory once** when it starts the second processor. Then wrap that call: copy your code away, call, copy it back, flush the caches.
    - A second load entry in the program's header did not work.
 
+4. **Whole programs in C:** `scripts/cc.py` compiles C with a stock clang (as RISC-V) and rewrites it for the PS2's processor, so no PS2 compiler is needed. 270 KB of code and tables made this way run in SlugFest 2006. Test the output with `runcode.py` first; a fill value it once ignored (`.zero 3,12`) made two features do nothing, without an error.
+
 Give each change its own block, keep its variables inside it, and let the build stop when two changes write the same word.
 
 ## Room for data
@@ -84,6 +88,7 @@ To add a level, a team or a song, expect to change all of these:
 - the value that means "none chosen"
 - unlock flags, names, pictures and loading screens looked up by the same number
 - the width of the number where it is stored
+- lists the menus filled once at the start, with a count of their own. An entry past the end shows another entry's name or picture, with no error (*Live* in SlugFest 2006). So look at every screen that shows the new thing, not only the one you changed
 
 **Let the new entry borrow an old one's behavior:** answer with the old number wherever rules, sound or light are looked up, and swap only the files.
 
