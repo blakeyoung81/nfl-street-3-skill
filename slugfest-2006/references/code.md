@@ -42,3 +42,16 @@ All heaps are made in 230ff0 at fixed sizes; the overflow heap takes the rest an
 - Draw after the game's 2D: call at 114adc -> 340590. 2D vertices must be 16-byte aligned or nothing appears.
 - 229210 polls a pad, 228a00 finishes it: hook right after. Buttons at pad +0xc8, presses +0xd0/+0xd4/+0xd8. The game takes last frame's buttons from +0xc8, so keep your own copy if you clear it.
 - Batter and pitcher card on screen: 0x1d9c/1d9d/1d9e are the button prompt panels, not the card. A clock started at the change of batter works.
+
+## Freezes and where the time goes
+- **The game stops for about 8 pictures at each of these.** (1) Every new batter: it reads a walk-up scene (picked at 24bb54 by 2844c0(25)) and a batting stance (24b7d0) with 28edf0, which waits for the disc. (2) After every top half: 27c790 picks a picture for the big screen (`ART/PS2/JUMBOTRON`) and 107910 waits until the file queue is empty.
+- Fix for 1: pick early, read with the no-wait read 2f1460(file, offset, memory, size, 1, 0, 0), poll request +0x1c for 1, collect with 2f1270, free with 2f1240, and hand the finished file to the call at 28f130.
+- Fix for 2: replace the wait at 27c99c by a flag, and run 282010 (one step of the file queue) before the call at 10e5cc, the last step of the main loop. Finish the queue first in 282980 (a new list of files) and 27d200 (stadium cleared away).
+- *Live* after both: 37,000 pictures in two matches through half-inning changes, longest gap 3 pictures, no freeze of 8.
+- To find a freeze: save a state while no new picture comes, then read the callers from the stack in that state. This is quicker and surer than reading code.
+- Cost of a picture, from a model of the processor: 3D library 32%, drawing the score display 28%, animation 10%, rules and players 7%, smoke 6%. 1,086 of 7,792 routines run in a match. Rewriting the six dearest (3499a0, 347d10, 1488e0, 346b60, 14b450, 3387f0) saved 11 to 14% in the model and nothing measurable in an emulator on a fast computer.
+- A wait loop that an emulator can recognise as idle lowered its main thread by about 10%.
+
+## Hit batter and the fight
+- Pitching side: X picks a pitch, then a second list opens: X strike, Square ball, Circle bean, Triangle back (257fc0; bits 0xe0 at +0x280). Bean flag 518ea0.
+- 2498c0 decides at the hit. No charge when the batter dodged, or when the game's fighting setting 51ac84 is 0. Fight stage at 518ee8: 1 angry, 2 run, 3 fight.

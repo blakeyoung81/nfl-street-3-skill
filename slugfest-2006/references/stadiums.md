@@ -37,4 +37,5 @@ Records 30-36 are finished fantasy parks: Coliseum, Rocket Park, Monument Stadiu
 - Measured on the console's clock, original teams, batting and pitching: original park 1.01 ticks a picture (60 a second); four added parks 1.99, 1.24, 1.38, 1.41 (30 to 48 a second).
 - Fix: store of 1 MB. 116354 `lui v0,0x10` (3c020010), 11635c `ori a2,v0,0` (34460000). All four then took 1.00-1.01 ticks. The parks used 480-820 KB of it. The overflow heap still had 2.4 MB free at its peak.
 - The store: descriptor at *0x518150 + 0x575820: size, used, used this picture, memory; the two lists of pieces are at +0x20 and +0x24. Entries: next, previous, size.
+- The first added park also ran at 60 a second in two long matches after the fix (code.md, Freezes).
 - To time a picture, read COP0 Count (294,912,000 a second) in a per-picture hook. That number stays right when the computer running the emulator is busy; the frame counter on screen does not. *0x5181bc is called over and over while the game waits for the graphics side, so it can time that wait.
