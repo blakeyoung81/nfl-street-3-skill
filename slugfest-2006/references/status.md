@@ -17,8 +17,7 @@ State of 28 December 2026, US disc SLUS-21342. Labels as in [NFL Street 3](../..
 | Hidden 2004 teams and parks | | Yes | *Live*: each started a match |
 
 ## Good guesses, worth testing
-- Shipped PS2-kind geometry could be written with a packer like the one for NFL Street 3; plain geometry was fast enough.
-- Dots on the stadium map could be added inside `QUICKPLAY.SSS`.
+- Shipped PS2-kind geometry could be written with a packer like the one for NFL Street 3. Plain geometry only runs at full speed with the larger store (stadiums.md, Speed).
 
 ## Not checked
 - The big head cheat switched on in the middle of a match showed no change; from the menu it was not compared.
