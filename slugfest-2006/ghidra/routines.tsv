@@ -1,0 +1,988 @@
+address	ms	ms_with_calls	calls	instructions	how_known	area	what
+100350	0.0	0.0	0.8	7	area	game: picture order, players, stadium, scenes	
+100380	0.0004	0.0	23.2	163	area	game: picture order, players, stadium, scenes	
+1003b0	0.0008	0.001	23.2	186	area	game: picture order, players, stadium, scenes	
+1003d0	0.0011	0.001	23.2	46	area	game: picture order, players, stadium, scenes	
+1003e0	0.0	0.0	0.5	2	area	game: picture order, players, stadium, scenes	
+1003f0	0.0081	0.008	70.8	2532	area	game: picture order, players, stadium, scenes	
+100510	0.0	0.0	0.2	1	area	game: picture order, players, stadium, scenes	
+100520	0.0	0.0	0.2	2	area	game: picture order, players, stadium, scenes	
+100570	0.0	0.0	0.2	2	area	game: picture order, players, stadium, scenes	
+100590	0.0009	0.001	24.8	297	area	game: picture order, players, stadium, scenes	
+1005d0	0.0031	0.003	23.0	460	area	game: picture order, players, stadium, scenes	
+100630	0.0029	0.003	23.2	488	area	game: picture order, players, stadium, scenes	
+100f90	0.0314	0.031	23.0	3463	area	game: picture order, players, stadium, scenes	
+101290	0.0163	0.044	23.2	1698	area	game: picture order, players, stadium, scenes	
+1014d0	0.0101	0.056	23.0	874	area	game: picture order, players, stadium, scenes	
+101d90	0.0035	0.046	23.0	442	area	game: picture order, players, stadium, scenes	
+103210	0.0039	0.012	23.0	852	area	game: picture order, players, stadium, scenes	
+1032c0	0.0114	0.015	23.0	1357	area	game: picture order, players, stadium, scenes	
+103b40	0.0007	0.001	1.8	116	area	game: picture order, players, stadium, scenes	
+105e80	0.0002	0.0	1.0	11	area	game: picture order, players, stadium, scenes	
+1064d0	0.0005	0.0	1.0	24	area	game: picture order, players, stadium, scenes	
+1065f0	0.0007	0.001	1.0	28	area	game: picture order, players, stadium, scenes	
+1067f0	0.0004	0.001	1.0	11	area	game: picture order, players, stadium, scenes	
+108970	0.0008	0.001	1.0	24	area	game: picture order, players, stadium, scenes	
+108b50	0.001	0.001	2.0	46	area	game: picture order, players, stadium, scenes	
+109f50	0.0061	0.022	8.6	958	area	game: picture order, players, stadium, scenes	
+10c770	0.0017	0.002	6.8	47	area	game: picture order, players, stadium, scenes	
+10c980	0.0009	0.012	1.0	31	area	game: picture order, players, stadium, scenes	
+10ca00	0.0005	0.006	0.5	18	area	game: picture order, players, stadium, scenes	
+10cd90	0.001	0.003	1.0	35	area	game: picture order, players, stadium, scenes	
+10ce70	0.0006	0.001	1.0	13	area	game: picture order, players, stadium, scenes	
+10d400	0.0004	0.001	1.0	13	area	game: picture order, players, stadium, scenes	
+10d800	0.0028	2.306	1.0	105	checked	game: picture order, players, stadium, scenes	game step
+10db90	0.0056	0.003	22.7	154	area	game: picture order, players, stadium, scenes	
+10f040	0.0001	0.0	1.0	2	area	game: picture order, players, stadium, scenes	
+10f330	0.0016	0.073	1.0	54	area	game: picture order, players, stadium, scenes	
+10f570	0.0019	0.005	1.0	62	area	game: picture order, players, stadium, scenes	
+10fae0	0.0017	0.07	1.0	94	area	game: picture order, players, stadium, scenes	
+10fc60	0.0011	0.072	2.0	28	area	game: picture order, players, stadium, scenes	
+1102a0	0.0009	0.06	1.0	33	area	game: picture order, players, stadium, scenes	
+110340	0.001	1.027	1.0	19	area	game: picture order, players, stadium, scenes	
+1107b0	0.0065	1.024	1.0	270	checked	game: picture order, players, stadium, scenes	stadium pass (off: 15% less computer load)
+110cd0	0.0022	2.095	1.0	76	area	game: picture order, players, stadium, scenes	
+110ea0	0.0019	0.015	1.0	68	area	game: picture order, players, stadium, scenes	
+110fb0	0.0023	0.004	1.0	74	area	game: picture order, players, stadium, scenes	
+1117b0	0.0001	0.0	0.2	1	area	game: picture order, players, stadium, scenes	
+1117d0	0.0019	0.003	1.0	81	area	game: picture order, players, stadium, scenes	
+111920	0.0037	0.006	1.0	192	area	game: picture order, players, stadium, scenes	
+111ec0	0.0015	0.008	1.0	39	area	game: picture order, players, stadium, scenes	
+111f80	0.0008	0.002	1.0	53	area	game: picture order, players, stadium, scenes	
+1120b0	0.0092	0.088	20.0	421	area	game: picture order, players, stadium, scenes	
+112790	0.0	0.0	0.1	0	area	game: picture order, players, stadium, scenes	
+1127b0	0.0009	0.001	7.0	14	area	game: picture order, players, stadium, scenes	
+1127c0	0.0	0.0	0.1	0	area	game: picture order, players, stadium, scenes	
+112810	0.0009	0.001	6.9	14	area	game: picture order, players, stadium, scenes	
+112820	0.001	0.001	23.9	48	area	game: picture order, players, stadium, scenes	
+112840	0.0026	0.003	24.0	48	area	game: picture order, players, stadium, scenes	
+113db0	0.0086	3.362	1.0	269	read	game: picture order, players, stadium, scenes	3D part of the picture
+113e10	0.0087	0.148	1.0	349	area	game: picture order, players, stadium, scenes	
+113fc0	0.0003	0.0	1.0	2	area	game: picture order, players, stadium, scenes	
+113fd0	0.0	0.0	1.0	8	area	game: picture order, players, stadium, scenes	
+114870	0.0048	3.758	1.0	159	checked	game: picture order, players, stadium, scenes	draws one picture
+114e60	0.0012	0.001	1.0	207	area	game: picture order, players, stadium, scenes	
+114fb0	0.0003	0.0	1.0	3	area	game: picture order, players, stadium, scenes	
+114fd0	0.0005	0.001	2.0	6	area	game: picture order, players, stadium, scenes	
+116700	0.0013	0.002	1.0	32	area	game: picture order, players, stadium, scenes	
+1177b0	0.0115	0.011	65.1	2082	area	game: picture order, players, stadium, scenes	
+117fe0	0.0066	0.007	21.7	788	area	game: picture order, players, stadium, scenes	
+118230	0.0	0.0	0.0	0	area	game: picture order, players, stadium, scenes	
+118240	0.0007	0.003	1.0	22	area	game: picture order, players, stadium, scenes	
+1183c0	0.0008	0.001	3.0	6	area	game: picture order, players, stadium, scenes	
+119430	0.0004	0.025	1.0	13	area	game: picture order, players, stadium, scenes	
+119690	0.0004	0.003	1.0	19	area	game: picture order, players, stadium, scenes	
+11f620	0.0021	0.002	9.4	141	area	game: picture order, players, stadium, scenes	
+124840	0.0105	0.028	1.0	1007	area	game: picture order, players, stadium, scenes	
+124910	0.0087	0.121	1.0	1233	area	game: picture order, players, stadium, scenes	
+124a10	0.0134	0.066	1.0	1119	area	game: picture order, players, stadium, scenes	
+124c10	0.0104	0.01	10.8	2312	area	game: picture order, players, stadium, scenes	
+1252d0	0.0016	0.002	17.8	231	area	game: picture order, players, stadium, scenes	
+125310	0.001	1.034	1.0	41	checked	game: picture order, players, stadium, scenes	players pass (off: 22% less)
+1253c0	0.0005	0.001	10.6	128	area	game: picture order, players, stadium, scenes	
+1253f0	0.0014	0.013	10.6	298	area	game: picture order, players, stadium, scenes	
+125630	0.0008	0.001	3.8	162	area	game: picture order, players, stadium, scenes	
+125ea0	0.009	0.009	14.8	914	area	game: picture order, players, stadium, scenes	
+1262e0	0.0044	0.007	7.4	397	area	game: picture order, players, stadium, scenes	
+1263d0	0.0035	0.003	7.4	184	area	game: picture order, players, stadium, scenes	
+126790	0.0026	0.011	7.4	339	area	game: picture order, players, stadium, scenes	
+126850	0.0082	0.008	9.9	738	area	game: picture order, players, stadium, scenes	
+126a70	0.0019	0.002	1.4	111	area	game: picture order, players, stadium, scenes	
+126be0	0.005	0.016	7.4	339	area	game: picture order, players, stadium, scenes	
+126ca0	0.0122	0.012	13.0	923	area	game: picture order, players, stadium, scenes	
+127210	0.0103	0.011	0.1	2077	area	game: picture order, players, stadium, scenes	
+127630	0.0	0.0	0.1	2	area	game: picture order, players, stadium, scenes	
+1276a0	0.0003	0.011	0.2	14	area	game: picture order, players, stadium, scenes	
+127890	0.0002	0.0	0.6	26	area	game: picture order, players, stadium, scenes	
+127b40	0.0004	0.001	3.8	104	area	game: picture order, players, stadium, scenes	
+127be0	0.0002	0.0	0.5	8	area	game: picture order, players, stadium, scenes	
+127c90	0.0027	0.003	23.2	163	area	game: picture order, players, stadium, scenes	
+127cb0	0.0001	0.0	0.1	3	area	game: picture order, players, stadium, scenes	
+127d70	0.0161	0.019	79.1	950	area	game: picture order, players, stadium, scenes	
+127df0	0.0004	0.0	10.4	73	area	game: picture order, players, stadium, scenes	
+127e10	0.0	0.0	0.1	2	area	game: picture order, players, stadium, scenes	
+127e70	0.0508	0.107	10.4	9336	area	game: picture order, players, stadium, scenes	
+128c60	0.0309	0.817	1.0	2883	area	game: picture order, players, stadium, scenes	
+129010	0.0003	0.001	0.1	16	area	game: picture order, players, stadium, scenes	
+129290	0.0017	0.009	0.1	279	area	game: picture order, players, stadium, scenes	
+129860	0.0503	0.05	3.4	4185	area	game: picture order, players, stadium, scenes	
+12b6c0	0.0021	0.002	9.0	225	area	game: picture order, players, stadium, scenes	
+12b730	0.0063	0.614	16.0	448	area	game: picture order, players, stadium, scenes	
+12c430	0.0084	0.016	16.0	733	area	game: picture order, players, stadium, scenes	
+12caa0	0.0152	0.636	16.0	688	area	game: picture order, players, stadium, scenes	
+12cb50	0.0004	0.0	0.8	28	area	game: picture order, players, stadium, scenes	
+12e810	0.0041	0.007	8.9	400	area	game: picture order, players, stadium, scenes	
+130110	0.0001	0.0	1.0	6	area	game: picture order, players, stadium, scenes	
+1371c0	0.0018	0.403	5.1	67	area	game: picture order, players, stadium, scenes	
+1373b0	0.0025	0.003	5.1	128	area	game: picture order, players, stadium, scenes	
+1374a0	0.0011	0.407	5.1	82	area	game: picture order, players, stadium, scenes	
+137e50	0.0055	0.402	5.1	200	area	game: picture order, players, stadium, scenes	
+1387f0	0.0006	0.41	1.0	18	area	game: picture order, players, stadium, scenes	
+1394c0	0.0014	0.302	2.6	63	area	game: picture order, players, stadium, scenes	
+139520	0.0018	0.005	2.6	47	area	game: picture order, players, stadium, scenes	
+139570	0.0013	0.061	1.6	72	area	game: picture order, players, stadium, scenes	
+139bd0	0.0023	0.004	9.0	261	area	game: picture order, players, stadium, scenes	
+139ea0	0.0011	0.001	1.0	42	area	game: picture order, players, stadium, scenes	
+13a290	0.0224	0.024	1.6	4779	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+13b440	0.0026	0.41	1.0	81	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+13bdd0	0.0194	0.019	70.8	849	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+13be30	0.0547	0.055	87.4	4718	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+13bf80	0.0227	0.023	85.8	2058	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+13f930	0.2018	1.743	94.0	18052	read	RenderWare: 3D models, matrices, textures, packets to the picture chip	draws one model piece
+140a40	0.0175	0.017	16.0	880	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+140bd0	0.0001	0.0	16.0	64	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+140be0	0.0019	0.002	16.0	368	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+140c50	0.004	0.004	16.0	490	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+140e50	0.0013	0.001	16.0	304	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+140ea0	0.0045	0.015	16.0	480	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+140f20	0.0104	0.026	16.0	1806	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+141030	0.0061	0.006	16.0	599	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+141190	0.0025	0.003	16.0	300	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1411f0	0.0044	0.004	16.0	384	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1415d0	0.0041	0.083	16.0	800	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1416a0	0.0135	0.013	43.5	2610	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+141980	0.1906	0.676	65.5	25050	read	RenderWare: 3D models, matrices, textures, packets to the picture chip	model piece set-up
+145e20	0.0051	0.005	5.1	226	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+145ef0	0.0	0.0	5.1	20	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+145f00	0.0047	0.005	5.1	226	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+146000	0.0008	0.001	5.1	62	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+146030	0.0068	0.007	5.1	1019	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1461a0	0.0009	0.001	5.1	87	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1461f0	0.001	0.001	5.1	108	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+146270	0.0033	0.023	5.1	348	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+147e50	0.0006	0.001	2.0	69	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+147f80	0.0002	0.0	0.5	20	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+148020	0.0001	0.0	0.2	10	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1480c0	0.0007	0.002	2.8	166	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+148240	0.001	0.007	2.1	96	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+148300	0.0029	0.01	2.1	268	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1488e0	0.2101	0.21	226.1	38441	checked	RenderWare: 3D models, matrices, textures, packets to the picture chip	turn points by a rotation
+149d60	0.0461	0.046	14.4	5916	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+14a620	0.0013	0.001	0.4	94	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+14ab80	0.0014	0.001	1.6	106	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+14ac90	0.002	0.002	1.6	125	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+14b1e0	0.0025	0.006	1.6	120	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+14b3a0	0.1286	0.135	577.0	18464	read	RenderWare: 3D models, matrices, textures, packets to the picture chip	multiplies two matrices
+14b420	0.001	0.047	14.4	172	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+14b450	0.1966	0.218	189.0	44415	checked	RenderWare: 3D models, matrices, textures, packets to the picture chip	matrix from an axis and angle
+14b7e0	0.0548	0.319	189.0	13608	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+14b900	0.0003	0.002	0.4	12	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+14b9d0	0.0305	0.031	63.0	6741	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+14bda0	0.0473	0.047	252.0	11088	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+14d460	0.0015	0.001	1.0	52	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+14ff10	0.0031	0.004	10.5	399	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+14ffb0	0.0017	0.002	2.5	130	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1500b0	0.0106	0.011	56.9	1138	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+150100	0.0063	0.011	14.4	374	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+150170	0.0003	0.001	0.8	21	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1501e0	0.0002	0.0	0.8	21	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+151330	0.0046	0.005	1.6	696	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+152710	0.0038	0.004	4.0	308	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+152880	0.0198	0.02	1.6	1654	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+153460	0.0046	0.01	1.6	289	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1540c0	0.0007	0.036	1.6	46	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+154150	0.0011	0.003	2.6	60	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1541b0	0.0019	0.3	2.6	79	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+154350	0.0012	0.006	2.6	42	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+154390	0.0011	0.303	2.6	42	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+154440	0.0004	0.001	2.0	48	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1544a0	0.0008	0.005	2.0	48	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1545f0	0.0008	0.044	1.5	34	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+154650	0.0006	0.024	1.0	20	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+154770	0.0011	0.002	1.0	39	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1558f0	0.0039	0.004	16.0	240	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+155e20	0.0858	0.086	595.6	16568	read	RenderWare: 3D models, matrices, textures, packets to the picture chip	marks a moved part
+155ee0	0.0694	0.109	267.6	4328	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1561f0	0.0134	0.085	252.0	4788	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+156240	0.0049	0.041	63.0	1197	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1562e0	0.0112	0.35	189.0	3969	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+156340	0.0149	0.0	0.0	2961	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+158b80	0.0003	0.024	1.0	25	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+15a180	0.1226	0.151	334.6	18304	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+15a2b0	0.0082	0.008	27.5	927	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+15a390	0.0149	0.236	23.1	2067	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+15a520	0.0018	0.238	2.6	264	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+15a5b0	0.0073	0.027	29.6	1092	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+15a670	0.0056	0.037	11.6	1186	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+15c1d0	0.1138	0.114	34.5	31778	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+15c880	0.0023	0.002	6.6	126	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+15cb50	0.0174	0.131	28.0	1064	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+15cbf0	0.0007	0.001	2.0	24	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+15cc20	0.0004	0.0	1.0	7	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+15d720	0.0013	0.002	1.5	63	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1604f0	0.0002	0.0	5.0	15	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+160500	0.0398	0.067	5.0	7618	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+160620	0.0626	0.063	13.0	10249	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+160c60	0.0019	0.003	1.0	81	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+160f80	0.013	0.08	8.0	746	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+161370	0.0018	0.013	1.0	118	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+16145c			0		checked	RenderWare: 3D models, matrices, textures, packets to the picture chip	waits for the picture chip
+161610	0.0274	0.038	167.6	6040	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+161810	0.0418	0.042	166.6	5332	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+161910	0.0015	0.019	1.0	237	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+161ac0	0.0017	0.015	4.1	64	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1621b0	0.2937	0.294	776.6	63653	read	RenderWare: 3D models, matrices, textures, packets to the picture chip	makes room in the drawing list
+162760	0.0323	0.032	80.9	4529	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+162a70	0.0829	0.162	80.9	9043	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1635c0	0.1595	0.656	387.4	31704	read	RenderWare: 3D models, matrices, textures, packets to the picture chip	drawing settings
+1645f0	0.142	0.142	321.0	29437	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+164f30	0.0042	0.005	7.0	378	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+165220	0.0012	0.001	3.0	72	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+165370	0.0015	0.001	12.0	96	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+165390	0.0006	0.001	2.0	16	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1657d0	0.0343	0.06	2.6	2439	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+166620	0.0017	0.002	2.6	55	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+166700	0.0146	0.043	1.5	3052	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+166d60	0.0008	0.022	1.0	38	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+16f5e0	0.0002	0.0	1.6	8	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+172da0	0.0022	0.002	1.0	111	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+173480	0.0052	0.005	15.9	402	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+17f7b0	0.0038	0.006	3.0	321	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+17f9a0	0.0597	0.069	34.1	5686	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+17fcb0	0.0009	0.001	3.0	81	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+17fdb0	0.0014	0.007	4.5	122	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+180ac0	0.0444	0.053	1.5	5535	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1812a0	0.0012	0.054	1.5	64	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1821d0	0.0149	0.018	2.6	874	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1833f0	0.1129	0.333	80.9	12346	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+183df0	0.3156	0.649	81.9	35952	read	RenderWare: 3D models, matrices, textures, packets to the picture chip	finds a place for a texture in picture memory
+184a40	0.0001	0.0	1.0	2	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+184e40	0.0897	0.735	166.1	8376	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+184f70	0.1852	0.28	156.6	39413	read	RenderWare: 3D models, matrices, textures, packets to the picture chip	picks the texture
+186180	0.0017	0.002	8.0	152	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1861d0	0.0016	0.002	8.0	263	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1869d0	0.0004	0.0	2.6	10	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+187190	0.002	0.002	94.0	282	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1871a0	0.0458	1.79	94.0	6258	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19a880	0.0001	0.0	1.0	3	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19ad20	0.0011	0.001	1.0	31	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19ccd0	0.0008	0.001	1.0	4	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19cd10	0.0056	0.006	7.6	30	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19cd50	0.0007	0.001	1.0	4	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19cd70	0.0008	0.001	1.0	4	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19ce40	0.0018	0.002	2.6	10	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19ce60	0.0012	0.001	1.6	6	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19ce70	0.0007	0.001	1.0	4	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19d0a0	0.0059	0.006	1.0	4	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19d1e0	0.0008	0.001	1.0	4	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19d670	0.0154	0.015	3.0	4818	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19d718	0.0005	0.016	3.0	76	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19d7b0	0.0054	0.005	1.0	1606	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19d858	0.0003	0.006	1.0	26	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19f4d0	0.0012	0.002	1.0	64	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19f608	0.0003	0.002	1.0	15	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19f7d0	0.0039	0.004	3.0	456	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19fa48	0.001	0.001	1.0	32	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+19faf0	0.0003	0.0	1.0	7	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1a01e8	0.0017	0.01	1.0	89	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1a03e0	0.0007	0.001	2.0	18	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1a5e60	0.0218	0.022	90.9	1545	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1a5eb8	0.0115	0.011	87.9	545	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1b1e50	0.001	0.017	3.0	72	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1b1f00	0.001	0.007	1.0	101	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1b2068	0.0008	0.013	2.0	50	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1b5fe8	0.0101	0.016	9.0	743	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1b6578	0.0004	0.0	0.0	24	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1b65b0	0.0014	0.002	8.0	56	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1b71a8	0.0039	0.004	60.0	780	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1b7358	0.001	0.001	1.6	262	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1b7408	0.0057	0.006	11.0	563	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1b7510	0.0017	0.002	2.1	510	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1b9b50	0.002	0.002	21.8	326	area	RenderWare: 3D models, matrices, textures, packets to the picture chip	
+1ba3f8	0.0057	0.068	8.0	288	area	C library and small math	
+1ba6a8	0.0006	0.001	1.0	34	area	C library and small math	
+1bab88	0.0033	0.003	13.0	643	area	C library and small math	
+1baca0	0.0777	0.078	482.5	35563	read	C library and small math	length of a text
+1bb428	0.0	0.0	0.8	4	area	C library and small math	
+1bccc8	0.0025	0.018	9.0	135	area	C library and small math	
+1bcdc8	0.0015	0.063	8.0	176	area	C library and small math	
+1bce40	0.0291	0.0	0.0	2391	area	C library and small math	
+1bfea0	0.0146	0.0	0.0	1345	area	C library and small math	
+1c02c8	0.0023	0.0	0.0	145	area	C library and small math	
+1c1028	0.0189	0.02	32.5	2186	area	C library and small math	
+1c13d8	0.0093	0.009	11.4	2555	area	C library and small math	
+1c2a70	0.0316	0.032	211.5	5526	area	C library and small math	
+1c3428	0.0287	0.029	211.5	4301	area	C library and small math	
+1c3530	0.0038	0.004	3.2	306	area	C library and small math	
+1c4078	0.0147	0.058	211.5	4359	area	C library and small math	
+1c4150	0.0012	0.001	36.9	369	area	C library and small math	
+1c4250	0.0179	0.053	211.5	4360	area	C library and small math	
+1c4338	0.0006	0.006	3.2	84	area	C library and small math	
+1c43b0	0.0023	0.026	13.2	66	area	C library and small math	
+1c43c8	0.0001	0.002	1.6	8	area	C library and small math	
+1c4580	0.0001	0.0	2.0	4	area	C library and small math	
+1c4690	0.0009	0.002	24.1	313	area	C library and small math	
+1c47c0	0.0006	0.003	1.8	37	area	C library and small math	
+1c4840	0.001	0.001	1.8	32	area	C library and small math	
+1c48f0	0.0181	0.038	1.0	641	area	C library and small math	
+1c4a00	0.0004	1.015	1.0	12	area	C library and small math	
+1c4a30	0.0038	0.056	1.0	250	area	C library and small math	
+1c4ee0	0.0038	0.015	10.5	413	area	C library and small math	
+1c5630	0.0005	0.001	1.0	8	area	C library and small math	
+1c5ca0	0.0002	0.001	1.0	10	area	C library and small math	
+1c5cd0	0.0003	0.0	1.0	2	area	C library and small math	
+1c5ce0	0.0003	0.0	0.9	10	area	C library and small math	
+1c65c0	0.0	0.0	0.1	1	area	C library and small math	
+1c6fa0	0.0001	0.0	0.1	1	area	C library and small math	
+1c6fd0	0.0004	0.0	1.0	12	area	C library and small math	
+1d4df0	0.0002	0.0	0.1	5	area	game: rules, players, ball, stats, sound calls	
+1d9420	0.0027	0.004	1.0	147	area	game: rules, players, ball, stats, sound calls	
+1da830	0.0119	0.012	1.0	945	area	game: rules, players, ball, stats, sound calls	
+1dcb80	0.0015	0.002	1.2	96	area	game: rules, players, ball, stats, sound calls	
+1ddad0	0.0002	0.0	0.5	9	area	game: rules, players, ball, stats, sound calls	
+1ddcc0	0.0005	0.001	0.5	30	area	game: rules, players, ball, stats, sound calls	
+1ddea0	0.0007	0.003	0.5	25	area	game: rules, players, ball, stats, sound calls	
+1df210	0.0008	0.012	1.8	44	area	game: rules, players, ball, stats, sound calls	
+1df280	0.0004	0.0	0.8	14	area	game: rules, players, ball, stats, sound calls	
+1df2e0	0.0	0.0	0.2	3	area	game: rules, players, ball, stats, sound calls	
+1df3a0	0.0069	0.013	4.8	532	area	game: rules, players, ball, stats, sound calls	
+1e30c0	0.0003	0.003	0.4	9	area	game: rules, players, ball, stats, sound calls	
+1e3180	0.0038	0.077	10.5	220	area	game: rules, players, ball, stats, sound calls	
+1e3230	0.0601	0.076	10.9	8102	area	game: rules, players, ball, stats, sound calls	
+1e3c00	0.0004	0.001	1.0	15	area	game: rules, players, ball, stats, sound calls	
+1e49a0	0.0004	0.002	0.4	20	area	game: rules, players, ball, stats, sound calls	
+1e4c10	0.0004	0.001	0.4	15	area	game: rules, players, ball, stats, sound calls	
+1e4e50	0.0036	0.031	7.6	331	area	game: rules, players, ball, stats, sound calls	
+1e4f10	0.0005	0.002	0.4	22	area	game: rules, players, ball, stats, sound calls	
+1e53e0	0.0045	0.017	59.1	473	area	game: rules, players, ball, stats, sound calls	
+1e6000	0.0668	0.078	683.8	20221	checked	game: rules, players, ball, stats, sound calls	random number
+1e6970	0.0002	0.0	1.8	5	area	game: rules, players, ball, stats, sound calls	
+1e6990	0.0003	0.0	1.0	4	area	game: rules, players, ball, stats, sound calls	
+1e69e0	0.0007	0.001	24.1	192	area	game: rules, players, ball, stats, sound calls	
+1ee320	0.006	0.0	0.0	304	area	game: rules, players, ball, stats, sound calls	
+1ee430	0.0011	0.016	52.2	261	area	game: rules, players, ball, stats, sound calls	
+1ee490	0.0115	0.012	246.9	988	area	game: rules, players, ball, stats, sound calls	
+1ee530	0.0003	0.0	22.2	44	area	game: rules, players, ball, stats, sound calls	
+1ee590	0.0009	0.001	0.2	64	area	game: rules, players, ball, stats, sound calls	
+1ee660	0.0144	0.015	8.2	1423	area	game: rules, players, ball, stats, sound calls	
+1ee790	0.0309	2.059	10.0	2465	area	game: rules, players, ball, stats, sound calls	
+1ee8a0	0.0006	0.001	20.8	166	area	game: rules, players, ball, stats, sound calls	
+1ee8c0	0.0057	0.006	66.8	601	area	game: rules, players, ball, stats, sound calls	
+1ee8f0	0.0002	0.0	54.4	109	area	game: rules, players, ball, stats, sound calls	
+1eeac0	0.0133	0.001	0.2	1120	area	game: rules, players, ball, stats, sound calls	
+1eeb80	0.0106	0.008	6.8	3202	area	game: rules, players, ball, stats, sound calls	
+1f29e0	0.0065	0.023	22.4	582	area	game: rules, players, ball, stats, sound calls	
+1f2a50	0.0477	0.112	35.0	2194	area	game: rules, players, ball, stats, sound calls	
+1f4730	0.001	0.001	2.5	113	area	game: rules, players, ball, stats, sound calls	
+1f4d90	0.0003	0.0	1.0	3	area	game: rules, players, ball, stats, sound calls	
+1f5bd0	0.0001	0.001	0.2	6	area	game: rules, players, ball, stats, sound calls	
+1f63f0	0.002	0.002	3.0	276	area	game: rules, players, ball, stats, sound calls	
+1f8840	0.0003	0.0	0.2	16	area	game: rules, players, ball, stats, sound calls	
+1f89f0	0.0035	0.017	0.2	335	area	game: rules, players, ball, stats, sound calls	
+1f9160	0.0008	0.001	1.0	18	area	game: rules, players, ball, stats, sound calls	
+1f9260	0.0008	0.019	1.0	20	area	game: rules, players, ball, stats, sound calls	
+1fa220	0.0072	0.205	10.5	368	area	game: rules, players, ball, stats, sound calls	
+1fa330	0.0176	0.191	10.5	526	area	game: rules, players, ball, stats, sound calls	
+1fa600	0.0035	0.02	0.9	114	area	game: rules, players, ball, stats, sound calls	
+1fb990	0.0008	0.001	0.6	28	area	game: rules, players, ball, stats, sound calls	
+1fbb90	0.0008	0.022	1.0	32	area	game: rules, players, ball, stats, sound calls	
+1fbc70	0.0011	0.028	1.0	33	area	game: rules, players, ball, stats, sound calls	
+1fbd50	0.001	0.028	1.0	33	area	game: rules, players, ball, stats, sound calls	
+1fbe40	0.0006	0.013	1.0	20	area	game: rules, players, ball, stats, sound calls	
+1fbed0	0.0009	0.016	1.0	30	area	game: rules, players, ball, stats, sound calls	
+1fbfc0	0.0009	0.013	1.0	30	area	game: rules, players, ball, stats, sound calls	
+1fc0b0	0.0009	0.009	1.0	30	area	game: rules, players, ball, stats, sound calls	
+1fc1a0	0.0019	0.008	1.0	79	area	game: rules, players, ball, stats, sound calls	
+1fc900	0.002	0.017	1.0	84	area	game: rules, players, ball, stats, sound calls	
+1fdd90	0.007	0.059	4.4	391	area	game: rules, players, ball, stats, sound calls	
+1fe800	0.0048	0.059	3.0	250	area	game: rules, players, ball, stats, sound calls	
+1feea0	0.0001	0.0	0.1	6	area	game: rules, players, ball, stats, sound calls	
+201bd0	0.001	0.01	0.6	43	area	game: rules, players, ball, stats, sound calls	
+202940	0.0003	0.003	0.1	16	area	game: rules, players, ball, stats, sound calls	
+2052e0	0.0001	0.0	0.1	7	area	game: rules, players, ball, stats, sound calls	
+205600	0.0001	0.0	0.1	8	area	game: rules, players, ball, stats, sound calls	
+205ae0	0.0063	0.1	3.0	354	area	game: rules, players, ball, stats, sound calls	
+207d90	0.0002	0.0	0.1	9	area	game: rules, players, ball, stats, sound calls	
+208dd0	0.0008	0.001	1.0	23	area	game: rules, players, ball, stats, sound calls	
+209730	0.0001	0.0	0.1	5	area	game: rules, players, ball, stats, sound calls	
+209bc0	0.0002	0.0	0.8	14	area	game: rules, players, ball, stats, sound calls	
+209f20	0.0007	0.003	1.6	31	area	game: rules, players, ball, stats, sound calls	
+20afb0	0.0014	0.013	0.6	95	area	game: rules, players, ball, stats, sound calls	
+20b310	0.0035	0.043	2.5	235	area	game: rules, players, ball, stats, sound calls	
+20b7c0	0.0038	0.005	12.5	340	area	game: rules, players, ball, stats, sound calls	
+20b9d0	0.0014	0.034	7.0	217	area	game: rules, players, ball, stats, sound calls	
+20ba60	0.0083	0.008	67.5	608	area	game: rules, players, ball, stats, sound calls	
+20ba90	0.006	0.012	56.5	1015	area	game: rules, players, ball, stats, sound calls	
+20bc50	0.0005	0.009	1.1	35	area	game: rules, players, ball, stats, sound calls	
+20bcf0	0.0069	0.012	27.5	262	area	game: rules, players, ball, stats, sound calls	
+20bec0	0.0043	0.012	30.0	387	area	game: rules, players, ball, stats, sound calls	
+20bff0	0.0004	0.0	3.0	9	area	game: rules, players, ball, stats, sound calls	
+20ccd0	0.0006	0.001	0.2	36	area	game: rules, players, ball, stats, sound calls	
+20e8c0	0.0004	0.001	0.5	62	area	game: rules, players, ball, stats, sound calls	
+20ea70	0.0027	0.005	3.0	290	area	game: rules, players, ball, stats, sound calls	
+20eb10	0.0002	0.0	0.2	27	area	game: rules, players, ball, stats, sound calls	
+20ef30	0.0082	0.008	34.6	727	area	game: rules, players, ball, stats, sound calls	
+20ef90	0.0002	0.0	1.5	10	area	game: rules, players, ball, stats, sound calls	
+20eff0	0.0062	0.022	6.4	390	area	game: rules, players, ball, stats, sound calls	
+20f130	0.0016	0.002	4.0	79	area	game: rules, players, ball, stats, sound calls	
+20fc50	0.0002	0.0	0.2	8	area	game: rules, players, ball, stats, sound calls	
+210ed0	0.0106	0.017	2.9	834	area	game: rules, players, ball, stats, sound calls	
+210fa0	0.0094	0.011	3.0	1061	area	game: rules, players, ball, stats, sound calls	
+2112c0	0.0021	0.003	0.6	114	area	game: rules, players, ball, stats, sound calls	
+211380	0.0192	0.032	7.0	1616	area	game: rules, players, ball, stats, sound calls	
+212e30	0.0001	0.0	1.0	2	area	game: rules, players, ball, stats, sound calls	
+214f10	0.0021	0.002	3.0	93	area	game: rules, players, ball, stats, sound calls	
+215150	0.0042	0.023	1.8	140	area	game: rules, players, ball, stats, sound calls	
+2153d0	0.0029	0.016	1.0	179	area	game: rules, players, ball, stats, sound calls	
+215620	0.0004	0.0	2.5	25	area	game: rules, players, ball, stats, sound calls	
+218550	0.0033	0.005	9.0	314	area	game: rules, players, ball, stats, sound calls	
+218830	0.0021	0.023	1.0	94	area	game: rules, players, ball, stats, sound calls	
+218f00	0.0003	0.0	1.0	2	area	game: rules, players, ball, stats, sound calls	
+219140	0.0026	0.008	1.0	294	area	game: rules, players, ball, stats, sound calls	
+21a0d0	0.0	0.0	0.1	1	area	game: rules, players, ball, stats, sound calls	
+21d860	0.0003	0.0	1.0	2	area	game: rules, players, ball, stats, sound calls	
+21d870	0.0003	0.0	2.1	4	area	game: rules, players, ball, stats, sound calls	
+21d980	0.0009	0.002	1.0	34	area	game: rules, players, ball, stats, sound calls	
+21db40	0.0001	0.0	0.6	4	area	game: rules, players, ball, stats, sound calls	
+21fba0	0.0001	0.0	0.1	2	area	game: rules, players, ball, stats, sound calls	
+220710	0.0003	0.0	1.0	3	area	game: rules, players, ball, stats, sound calls	
+220940	0.0	0.0	0.1	0	area	game: rules, players, ball, stats, sound calls	
+220950	0.0	0.0	0.1	0	area	game: rules, players, ball, stats, sound calls	
+220ce0	0.0009	0.001	1.0	38	area	game: rules, players, ball, stats, sound calls	
+220ec0	0.0043	0.005	0.5	210	area	game: rules, players, ball, stats, sound calls	
+221e00	0.0008	0.001	1.0	26	area	game: rules, players, ball, stats, sound calls	
+222790	0.0001	0.0	1.0	8	area	game: rules, players, ball, stats, sound calls	
+223010	0.0027	0.004	1.0	179	area	game: rules, players, ball, stats, sound calls	
+223330	0.0003	0.032	0.1	14	area	game: rules, players, ball, stats, sound calls	
+2234f0	0.0049	0.075	1.0	197	area	game: rules, players, ball, stats, sound calls	
+227430	0.0011	0.003	1.0	37	area	game: rules, players, ball, stats, sound calls	
+227560	0.0006	0.033	0.1	31	area	game: rules, players, ball, stats, sound calls	
+227af0	0.0002	0.0	0.2	7	area	game: rules, players, ball, stats, sound calls	
+227bb0	0.0003	0.0	0.5	13	area	game: rules, players, ball, stats, sound calls	
+227cc0	0.0	0.0	0.1	4	area	game: rules, players, ball, stats, sound calls	
+227ea0	0.0003	0.0	0.1	12	area	game: rules, players, ball, stats, sound calls	
+2281c0	0.0009	0.001	2.2	104	area	game: rules, players, ball, stats, sound calls	
+228950	0.0	0.0	0.1	1	area	game: rules, players, ball, stats, sound calls	
+2289b0	0.01	0.01	21.2	1387	area	game: rules, players, ball, stats, sound calls	
+228a00	0.0029	0.003	24.0	1032	area	game: rules, players, ball, stats, sound calls	
+228cf0	0.0036	0.008	1.0	208	area	game: rules, players, ball, stats, sound calls	
+229210	0.0018	0.031	2.0	79	area	game: rules, players, ball, stats, sound calls	
+229690	0.0001	0.0	1.0	2	area	game: rules, players, ball, stats, sound calls	
+2296a0	0.0021	0.002	57.4	610	area	game: rules, players, ball, stats, sound calls	
+2296e0	0.0053	0.086	1.0	649	area	game: rules, players, ball, stats, sound calls	
+22a0d0	0.0012	0.014	0.2	73	area	game: rules, players, ball, stats, sound calls	
+22a920	0.0304	0.043	10.5	3463	area	game: rules, players, ball, stats, sound calls	
+22b5c0	0.008	0.147	11.4	505	area	game: rules, players, ball, stats, sound calls	
+22b690	0.0169	0.038	96.0	2697	area	game: rules, players, ball, stats, sound calls	
+22bb40	0.002	0.041	10.5	261	area	game: rules, players, ball, stats, sound calls	
+22bbb0	0.011	0.012	109.2	2835	area	game: rules, players, ball, stats, sound calls	
+22c330	0.0075	0.026	23.1	519	area	game: rules, players, ball, stats, sound calls	
+22c5f0	0.005	0.051	21.0	294	area	game: rules, players, ball, stats, sound calls	
+22c630	0.0075	0.019	2.1	952	area	game: rules, players, ball, stats, sound calls	
+22c880	0.0013	0.009	0.2	218	area	game: rules, players, ball, stats, sound calls	
+22ced0	0.0007	0.006	1.3	59	area	game: rules, players, ball, stats, sound calls	
+22d020	0.0006	0.001	0.6	19	area	game: rules, players, ball, stats, sound calls	
+22d130	0.007	0.009	1.8	651	area	game: rules, players, ball, stats, sound calls	
+22d5b0	0.0017	0.002	2.6	100	area	game: rules, players, ball, stats, sound calls	
+22d660	0.0001	0.0	1.5	3	area	game: rules, players, ball, stats, sound calls	
+22d670	0.0002	0.0	0.6	1	area	game: rules, players, ball, stats, sound calls	
+22e610	0.0073	0.007	21.6	714	area	game: rules, players, ball, stats, sound calls	
+22e6a0	0.0009	0.001	1.2	160	area	game: rules, players, ball, stats, sound calls	
+22ecb0	0.0063	0.008	13.1	923	area	game: rules, players, ball, stats, sound calls	
+22ef70	0.1161	0.17	39.0	9859	area	game: rules, players, ball, stats, sound calls	
+22f010	0.0009	0.001	1.0	20	area	game: rules, players, ball, stats, sound calls	
+230890	0.0002	0.001	0.2	15	area	game: rules, players, ball, stats, sound calls	
+230ef0	0.0084	0.023	23.0	584	area	game: rules, players, ball, stats, sound calls	
+231770	0.0053	0.068	10.4	882	area	game: rules, players, ball, stats, sound calls	
+231bc0	0.0035	0.005	1.0	474	area	game: rules, players, ball, stats, sound calls	
+231d90	0.0056	0.018	10.4	1179	area	game: rules, players, ball, stats, sound calls	
+231ff0	0.0044	0.005	10.4	438	area	game: rules, players, ball, stats, sound calls	
+2325d0	0.0004	0.0	1.0	9	area	game: rules, players, ball, stats, sound calls	
+239b60	0.0001	0.0	1.5	10	area	game: rules, players, ball, stats, sound calls	
+239ba0	0.0002	0.0	0.4	6	area	game: rules, players, ball, stats, sound calls	
+239fb0	0.0002	0.013	0.2	13	area	game: rules, players, ball, stats, sound calls	
+23a260	0.0002	0.013	0.1	31	area	game: rules, players, ball, stats, sound calls	
+23b6e0	0.0051	0.005	10.4	334	area	smoke, dust, fire and sparks	
+23bea0	0.0013	0.001	22.2	311	area	smoke, dust, fire and sparks	
+23bee0	0.545	0.983	8.1	126745	checked	smoke, dust, fire and sparks	smoke, dust and fire: one emitter
+23d5a0	0.001	0.012	2.0	60	area	smoke, dust, fire and sparks	
+23d620	0.0051	0.021	2.0	218	area	smoke, dust, fire and sparks	
+23d850	0.0402	0.04	589.1	10014	read	smoke, dust, fire and sparks	one smoke puff to the screen
+23d9a0	0.0012	0.001	2.0	62	area	smoke, dust, fire and sparks	
+23da20	0.0031	0.013	8.1	372	area	smoke, dust, fire and sparks	
+23de00	0.0002	0.001	0.4	22	area	smoke, dust, fire and sparks	
+23ded0	0.0017	0.015	62.4	624	area	smoke, dust, fire and sparks	
+23df00	0.0135	0.013	62.9	1680	area	smoke, dust, fire and sparks	
+23e000	0.0025	0.002	61.8	433	area	smoke, dust, fire and sparks	
+23e020	0.0	0.0	0.1	0	area	smoke, dust, fire and sparks	
+23e1e0	0.0024	0.003	3.2	345	area	smoke, dust, fire and sparks	
+23e460	0.0005	0.001	4.1	77	area	smoke, dust, fire and sparks	
+23e4b0	0.0027	0.003	31.5	702	area	smoke, dust, fire and sparks	
+23e5e0	0.0001	0.0	0.8	13	area	smoke, dust, fire and sparks	
+23e620	0.0011	0.001	2.5	48	area	smoke, dust, fire and sparks	
+23e700	0.0001	0.0	0.1	1	area	smoke, dust, fire and sparks	
+23e730	0.0174	1.015	1.0	555	read	smoke, dust, fire and sparks	all emitters
+23e7b0	0.0161	0.029	1.0	563	area	smoke, dust, fire and sparks	
+23e8d0	0.0004	0.0	0.1	69	area	smoke, dust, fire and sparks	
+23ea40	0.0013	0.001	22.2	336	area	smoke, dust, fire and sparks	
+23eb20	0.0031	0.003	21.0	105	area	smoke, dust, fire and sparks	
+23ebc0	0.0003	0.0	5.5	33	area	smoke, dust, fire and sparks	
+23eed0	0.0001	0.0	0.6	1	area	smoke, dust, fire and sparks	
+23eef0	0.0001	0.0	0.3	1	area	smoke, dust, fire and sparks	
+23f210	0.0	0.0	0.1	0	area	smoke, dust, fire and sparks	
+23f220	0.0	0.001	0.1	0	area	smoke, dust, fire and sparks	
+23f230	0.0002	0.0	0.9	4	area	smoke, dust, fire and sparks	
+23f280	0.0006	0.001	1.6	24	area	smoke, dust, fire and sparks	
+23f2c0	0.0004	0.0	1.0	19	area	smoke, dust, fire and sparks	
+23ff20	0.0072	0.01	10.5	274	area	smoke, dust, fire and sparks	
+2400c0	0.0003	0.0	2.2	4	area	game: batter, pitcher and fielder logic	
+240300	0.0004	0.0	2.1	6	area	game: batter, pitcher and fielder logic	
+240320	0.0001	0.013	0.2	4	area	game: batter, pitcher and fielder logic	
+2403c0	0.0014	0.001	13.0	114	area	game: batter, pitcher and fielder logic	
+2406a0	0.0088	1.05	10.5	462	area	game: batter, pitcher and fielder logic	
+240760	0.0001	0.0	0.1	12	area	game: batter, pitcher and fielder logic	
+2407f0	0.0001	0.0	0.1	6	area	game: batter, pitcher and fielder logic	
+241000	0.0001	0.001	0.1	3	area	game: batter, pitcher and fielder logic	
+241070	0.0001	0.0	0.1	11	area	game: batter, pitcher and fielder logic	
+241b50	0.0002	0.001	0.1	10	area	game: batter, pitcher and fielder logic	
+2423c0	0.0011	0.012	1.8	93	area	game: batter, pitcher and fielder logic	
+2424c0	0.0001	0.0	0.1	7	area	game: batter, pitcher and fielder logic	
+2425d0	0.0009	0.001	50.9	305	area	game: batter, pitcher and fielder logic	
+242830	0.0039	0.007	9.7	155	area	game: batter, pitcher and fielder logic	
+242880	0.0068	0.001	0.2	466	area	game: batter, pitcher and fielder logic	
+242a80	0.0001	0.001	0.4	2	area	game: batter, pitcher and fielder logic	
+242aa0	0.0017	0.01	6.2	25	area	game: batter, pitcher and fielder logic	
+242d70	0.0001	0.001	0.1	4	area	game: batter, pitcher and fielder logic	
+242e20	0.0076	0.039	7.6	468	area	game: batter, pitcher and fielder logic	
+243080	0.0023	0.012	1.2	133	area	game: batter, pitcher and fielder logic	
+243fd0	0.0138	0.1	10.5	641	area	game: batter, pitcher and fielder logic	
+2442b0	0.006	0.006	10.5	158	area	game: batter, pitcher and fielder logic	
+2444f0	0.0022	2.039	1.0	106	area	game: batter, pitcher and fielder logic	
+2449e0	0.028	1.97	21.0	1147	read	game: batter, pitcher and fielder logic	one player each step
+244c20	0.008	0.113	10.5	335	area	game: batter, pitcher and fielder logic	
+245dc0	0.0023	0.017	6.8	135	area	game: batter, pitcher and fielder logic	
+245e90	0.0008	0.011	3.0	54	area	game: batter, pitcher and fielder logic	
+245ef0	0.0	0.0	0.1	2	area	game: batter, pitcher and fielder logic	
+245f50	0.0035	0.003	18.6	374	area	game: batter, pitcher and fielder logic	
+245fb0	0.0015	0.004	52.0	251	area	game: batter, pitcher and fielder logic	
+246040	0.0033	0.005	1.0	113	area	game: batter, pitcher and fielder logic	
+247080	0.0023	2.059	1.0	84	area	game: batter, pitcher and fielder logic	
+247420	0.0007	0.001	10.5	157	area	game: batter, pitcher and fielder logic	
+247530	0.022	0.036	33.5	2502	area	game: batter, pitcher and fielder logic	
+247850	0.0119	0.029	59.1	945	area	game: batter, pitcher and fielder logic	
+248130	0.0001	0.0	0.1	2	area	game: batter, pitcher and fielder logic	
+2483d0	0.0018	0.002	6.7	13	area	game: batter, pitcher and fielder logic	
+2483e0	0.0001	0.0	0.1	2	area	game: batter, pitcher and fielder logic	
+248520	0.0002	0.0	0.1	9	area	game: batter, pitcher and fielder logic	
+248700	0.0003	0.0	2.0	18	area	game: batter, pitcher and fielder logic	
+248730	0.0001	0.0	0.1	3	area	game: batter, pitcher and fielder logic	
+248bb0	0.0003	0.0	1.2	2	area	game: batter, pitcher and fielder logic	
+24a830	0.0003	0.001	0.1	12	area	game: batter, pitcher and fielder logic	
+24b4a0	0.0009	0.002	0.5	22	area	game: batter, pitcher and fielder logic	
+24b7d0			0		checked	game: batter, pitcher and fielder logic	loads a batting stance
+24be30	0.0011	0.004	0.6	65	area	game: batter, pitcher and fielder logic	
+24cec0	0.0001	0.0	0.1	3	area	game: batter, pitcher and fielder logic	
+24d650	0.0011	0.002	0.6	40	area	game: batter, pitcher and fielder logic	
+24dc70	0.0001	0.0	0.1	1	area	game: batter, pitcher and fielder logic	
+24dd50	0.0	0.0	0.1	1	area	game: batter, pitcher and fielder logic	
+24de10	0.0019	0.002	6.2	81	area	game: batter, pitcher and fielder logic	
+24e010	0.0014	0.003	6.2	74	area	game: batter, pitcher and fielder logic	
+24ff10	0.0006	0.004	0.1	24	area	game: batter, pitcher and fielder logic	
+250fc0	0.0002	0.0	0.1	6	area	game: batter, pitcher and fielder logic	
+253770	0.0002	0.0	0.1	4	area	game: batter, pitcher and fielder logic	
+254700	0.0005	0.001	0.1	19	area	game: batter, pitcher and fielder logic	
+255200	0.0012	0.008	0.6	57	area	game: batter, pitcher and fielder logic	
+255c80	0.014	0.051	5.6	604	area	game: batter, pitcher and fielder logic	
+256640	0.0015	0.003	1.1	72	area	game: batter, pitcher and fielder logic	
+256fb0	0.0097	0.077	7.8	627	area	game: batter, pitcher and fielder logic	
+257ca0	0.0002	0.007	0.1	8	area	game: batter, pitcher and fielder logic	
+259760	0.0004	0.001	0.5	12	area	game: batter, pitcher and fielder logic	
+259f20	0.0005	0.008	0.6	28	area	game: batter, pitcher and fielder logic	
+25ada0	0.0001	0.0	0.1	3	area	game: batter, pitcher and fielder logic	
+25b6b0	0.0006	0.001	1.0	10	area	game: batter, pitcher and fielder logic	
+25b8f0	0.0	0.0	0.1	2	area	game: batter, pitcher and fielder logic	
+25ba50	0.0001	0.0	0.4	5	area	game: batter, pitcher and fielder logic	
+25da70	0.0	0.0	0.1	2	area	game: batter, pitcher and fielder logic	
+25dac0	0.0001	0.0	0.2	3	area	game: batter, pitcher and fielder logic	
+25dd10	0.0006	0.001	1.0	22	area	game: batter, pitcher and fielder logic	
+25e510	0.0001	0.0	0.2	18	area	game: batter, pitcher and fielder logic	
+25e7b0	0.0002	0.0	0.2	15	area	game: batter, pitcher and fielder logic	
+25ebf0	0.0046	0.005	9.6	392	area	game: batter, pitcher and fielder logic	
+25ed10	0.0019	0.002	7.6	367	area	game: batter, pitcher and fielder logic	
+25edf0	0.0004	0.0	1.0	40	area	game: batter, pitcher and fielder logic	
+25ef10	0.0006	0.001	5.8	63	area	game: batter, pitcher and fielder logic	
+25efa0	0.0004	0.0	0.1	24	area	game: batter, pitcher and fielder logic	
+25fbb0	0.0004	0.0	0.4	16	area	game: batter, pitcher and fielder logic	
+260200	0.0003	0.0	0.4	14	area	game: batter, pitcher and fielder logic	
+2605c0	0.0001	0.001	0.1	7	area	game: batter, pitcher and fielder logic	
+2607d0	0.0001	0.0	0.1	4	area	game: batter, pitcher and fielder logic	
+2609a0	0.0001	0.0	0.2	4	area	game: batter, pitcher and fielder logic	
+260c20	0.0003	0.001	0.2	11	area	game: batter, pitcher and fielder logic	
+260ec0	0.0	0.0	0.1	2	area	game: batter, pitcher and fielder logic	
+260fa0	0.0001	0.0	0.1	4	area	game: batter, pitcher and fielder logic	
+262800	0.0003	0.005	0.2	15	area	game: batter, pitcher and fielder logic	
+263d80	0.0006	0.002	0.2	25	area	game: batter, pitcher and fielder logic	
+265020	0.0002	0.001	0.1	11	area	game: batter, pitcher and fielder logic	
+265a20	0.0007	0.005	0.1	38	area	game: batter, pitcher and fielder logic	
+266880	0.0008	0.014	0.9	55	area	game: batter, pitcher and fielder logic	
+2674c0	0.0023	0.079	1.0	94	area	game: batter, pitcher and fielder logic	
+2677b0	0.0011	0.001	1.0	28	area	game: batter, pitcher and fielder logic	
+26a300	0.0001	0.0	0.1	2	area	game: batter, pitcher and fielder logic	
+26a440	0.0007	0.001	0.5	16	area	game: batter, pitcher and fielder logic	
+274e40	0.0047	0.026	1.0	202	area	game: batter, pitcher and fielder logic	
+2755f0	0.0001	0.0	0.4	6	area	game: batter, pitcher and fielder logic	
+2756a0	0.0017	0.002	1.0	90	area	game: batter, pitcher and fielder logic	
+275a00	0.0007	0.002	1.0	29	area	game: batter, pitcher and fielder logic	
+275b00	0.0003	0.0	1.0	18	area	game: batter, pitcher and fielder logic	
+275c50	0.0012	0.001	1.0	35	area	game: batter, pitcher and fielder logic	
+276080	0.0004	0.0	1.0	14	area	game: batter, pitcher and fielder logic	
+2763a0	0.001	0.001	1.0	24	area	game: batter, pitcher and fielder logic	
+2768d0	0.0014	0.001	1.0	59	area	game: batter, pitcher and fielder logic	
+276b20	0.0004	0.0	0.6	12	area	game: batter, pitcher and fielder logic	
+276bf0	0.0005	0.001	1.4	23	area	game: batter, pitcher and fielder logic	
+277880	0.0008	0.001	1.0	19	area	game: batter, pitcher and fielder logic	
+279df0	0.0068	0.007	0.8	691	area	game: batter, pitcher and fielder logic	
+27aa90	0.0006	0.002	1.0	15	area	game: batter, pitcher and fielder logic	
+27b2f0	0.0011	0.001	1.0	85	area	game: batter, pitcher and fielder logic	
+27c4e0	0.0001	0.0	0.1	1	area	game: batter, pitcher and fielder logic	
+27c530	0.0002	0.0	0.5	3	area	game: batter, pitcher and fielder logic	
+27fa30	0.0006	0.001	1.0	21	area	game: batter, pitcher and fielder logic	
+27ffd0	0.0006	0.022	1.0	16	area	game: batter, pitcher and fielder logic	
+280030	0.0049	0.009	1.0	356	area	game: batter, pitcher and fielder logic	
+2813e0	0.0008	0.022	0.4	50	area	game: batter, pitcher and fielder logic	
+281810	0.0021	0.009	0.4	204	area	game: batter, pitcher and fielder logic	
+284020	0.0003	0.0	25.0	100	area	animation: bones, events, animation files	
+284030	0.0013	0.001	25.0	100	area	animation: bones, events, animation files	
+2840d0	0.0003	0.0	1.0	11	area	animation: bones, events, animation files	
+284560	0.0002	0.0	0.8	15	area	animation: bones, events, animation files	
+2845b0	0.1646	0.232	10.5	24318	read	animation: bones, events, animation files	animation blend
+284900	0.0018	0.0	0.0	126	area	animation: bones, events, animation files	
+284c90	0.0063	0.057	15.0	420	area	animation: bones, events, animation files	
+284d00	0.0007	0.009	1.5	42	area	animation: bones, events, animation files	
+284d70	0.0004	0.0	3.0	57	area	animation: bones, events, animation files	
+284dc0	0.0054	0.005	12.5	225	area	animation: bones, events, animation files	
+284eb0	0.0036	0.004	17.5	210	area	animation: bones, events, animation files	
+284f20	0.016	0.016	25.5	1760	area	animation: bones, events, animation files	
+285040	0.0047	0.005	2.5	302	area	animation: bones, events, animation files	
+285230	0.0039	0.005	10.4	820	area	animation: bones, events, animation files	
+285430	0.0009	0.001	2.0	26	area	animation: bones, events, animation files	
+285510	0.0005	0.0	1.6	13	area	animation: bones, events, animation files	
+285540	0.0029	0.003	10.5	74	area	animation: bones, events, animation files	
+285560	0.0015	0.001	10.5	32	area	animation: bones, events, animation files	
+285570	0.0057	0.006	10.5	74	area	animation: bones, events, animation files	
+2857a0	0.0002	0.003	0.7	22	area	animation: bones, events, animation files	
+285d70	0.0001	0.002	0.3	18	area	animation: bones, events, animation files	
+285e10	0.0002	0.0	0.3	9	area	animation: bones, events, animation files	
+285fc0	0.0002	0.0	0.8	14	area	animation: bones, events, animation files	
+286a00	0.0001	0.002	0.2	12	area	animation: bones, events, animation files	
+286b00	0.0	0.002	0.2	1	area	animation: bones, events, animation files	
+286b50	0.0001	0.0	0.2	16	area	animation: bones, events, animation files	
+286d60	0.0	0.0	0.1	4	area	animation: bones, events, animation files	
+286f30	0.0	0.0	0.2	2	area	animation: bones, events, animation files	
+2871f0	0.0001	0.0	0.3	5	area	animation: bones, events, animation files	
+287410	0.0001	0.0	0.2	2	area	animation: bones, events, animation files	
+287530	0.0002	0.001	2.5	60	area	animation: bones, events, animation files	
+2878b0	0.0001	0.0	0.5	6	area	animation: bones, events, animation files	
+287ab0	0.0008	0.001	2.5	123	area	animation: bones, events, animation files	
+288130	0.0027	0.013	9.6	452	area	animation: bones, events, animation files	
+288490	0.0007	0.001	0.1	69	area	animation: bones, events, animation files	
+2885d0	0.1966	0.702	10.5	32790	read	animation: bones, events, animation files	animation of one player: blend and events
+288ee0	0.0045	0.005	10.5	63	area	animation: bones, events, animation files	
+288f00	0.0126	0.013	263.1	2631	area	animation: bones, events, animation files	
+288f30	0.02	0.02	273.0	4152	area	animation: bones, events, animation files	
+289050	0.0001	0.0	0.1	7	area	animation: bones, events, animation files	
+289260	0.0	0.0	0.2	3	area	animation: bones, events, animation files	
+2892a0	0.0002	0.239	10.5	21	area	animation: bones, events, animation files	
+2892b0	0.0101	0.721	10.5	552	area	animation: bones, events, animation files	
+2894a0	0.0001	0.073	10.5	21	area	animation: bones, events, animation files	
+2894b0	0.0048	0.098	10.5	284	area	animation: bones, events, animation files	
+2895c0	0.008	0.009	10.5	250	area	animation: bones, events, animation files	
+289de0	0.0004	0.0	2.5	5	area	animation: bones, events, animation files	
+289f50	0.0065	0.01	10.5	210	area	animation: bones, events, animation files	
+28a080	0.0087	0.011	10.5	820	area	animation: bones, events, animation files	
+28a830	0.0036	0.004	10.7	66	area	animation: bones, events, animation files	
+28a870	0.0074	0.014	10.4	176	area	animation: bones, events, animation files	
+28a8c0	0.027	0.027	136.9	2053	area	animation: bones, events, animation files	
+28a910	0.0003	0.0	0.6	12	area	animation: bones, events, animation files	
+28afd0	0.0	0.0	0.4	1	area	animation: bones, events, animation files	
+28ce60	0.442	0.455	263.1	65197	read	animation: bones, events, animation files	one bone of an animation at a time
+28e7f0	0.0056	0.011	9.6	999	area	animation: bones, events, animation files	
+28edf0			0		checked	animation: bones, events, animation files	loads an animation file and waits for the disc
+2912b0	0.0001	0.0	0.1	5	area	animation: bones, events, animation files	
+291360	0.1083	0.036	10.5	25634	area	animation: bones, events, animation files	
+291480	0.0254	0.072	10.5	2161	area	animation: bones, events, animation files	
+291730	0.0146	0.046	21.1	939	area	animation: bones, events, animation files	
+291860	0.0006	0.001	1.2	27	area	animation: bones, events, animation files	
+291af0	0.0036	0.004	12.6	280	area	animation: bones, events, animation files	
+291b50	0.0025	0.003	20.0	860	area	animation: bones, events, animation files	
+291e50	0.0	0.0	0.1	1	area	animation: bones, events, animation files	
+291e90	0.0047	0.005	21.1	401	area	animation: bones, events, animation files	
+293bc0	0.0	0.003	0.1	3	area	animation: bones, events, animation files	
+293da0	0.0002	0.003	0.1	7	area	animation: bones, events, animation files	
+2941e0	0.0001	0.001	0.1	9	area	animation: bones, events, animation files	
+2944b0	0.0003	0.0	0.1	11	area	animation: bones, events, animation files	
+296040	0.0	0.0	0.1	2	area	animation: bones, events, animation files	
+296a50	0.0002	0.0	0.5	11	area	animation: bones, events, animation files	
+296ac0	0.0186	0.028	20.8	1558	area	animation: bones, events, animation files	
+296c70	0.0046	0.005	20.7	331	area	animation: bones, events, animation files	
+296df0	0.0001	0.0	0.1	2	area	animation: bones, events, animation files	
+296f20	0.0	0.0	0.1	1	area	animation: bones, events, animation files	
+2971b0	0.0	0.0	0.1	1	area	animation: bones, events, animation files	
+2971f0	0.0	0.0	0.1	0	area	animation: bones, events, animation files	
+297480	0.0	0.0	0.2	0	area	animation: bones, events, animation files	
+2975b0	0.0	0.002	0.1	5	area	animation: bones, events, animation files	
+297650	0.0	0.001	0.1	1	area	animation: bones, events, animation files	
+297980	0.0001	0.0	0.1	4	area	animation: bones, events, animation files	
+297ab0	0.0	0.0	0.1	2	area	animation: bones, events, animation files	
+297b40	0.0	0.0	0.1	1	area	animation: bones, events, animation files	
+297b70	0.0001	0.0	0.7	1	area	animation: bones, events, animation files	
+297b80	0.0001	0.0	1.3	3	area	animation: bones, events, animation files	
+297bd0	0.0018	0.002	0.5	519	area	animation: bones, events, animation files	
+297db0	0.0001	0.0	0.5	4	area	animation: bones, events, animation files	
+298310	0.0	0.0	0.1	3	area	animation: bones, events, animation files	
+298540	0.0	0.0	0.1	0	area	animation: bones, events, animation files	
+298950	0.0011	0.002	0.1	245	area	animation: bones, events, animation files	
+298e60	0.0002	0.002	0.4	33	area	animation: bones, events, animation files	
+298f80	0.0002	0.0	0.7	10	area	animation: bones, events, animation files	
+299250	0.0	0.0	0.1	2	area	animation: bones, events, animation files	
+2992d0	0.0	0.0	0.1	0	area	animation: bones, events, animation files	
+29f240	0.0001	0.0	0.1	2	area	game: not sorted yet	
+29f720	0.0004	0.0	0.4	18	area	game: not sorted yet	
+29f8b0	0.0016	0.002	8.1	64	area	game: not sorted yet	
+29f8e0	0.0002	0.0	0.5	4	area	game: not sorted yet	
+2a1770	0.0004	0.005	8.0	56	area	game: not sorted yet	
+2a5500	0.0148	0.04	45.9	2936	area	game: not sorted yet	
+2a9f60	0.0096	0.01	3.0	669	area	game: not sorted yet	
+2aa840	0.0989	0.102	69.9	9742	area	game: not sorted yet	
+2aabd0	0.1247	0.378	15.9	11553	area	game: not sorted yet	
+2ac3f0	0.0455	0.14	3.5	2852	area	score display and menus: what they say	
+2adff0	0.0145	0.046	0.9	838	area	score display and menus: what they say	
+2b0700	0.0003	0.0	1.0	2	area	score display and menus: what they say	
+2b0780	0.0001	0.0	1.0	2	area	score display and menus: what they say	
+2b0790	0.0004	0.001	1.0	15	area	score display and menus: what they say	
+2b2880	0.0001	0.0	0.1	2	area	score display and menus: what they say	
+2b28e0	0.0001	0.0	0.1	1	area	score display and menus: what they say	
+2b2930	0.0	0.0	0.1	2	area	score display and menus: what they say	
+2b29e0	0.0003	0.0	1.0	6	area	score display and menus: what they say	
+2b38c0	0.0776	0.108	39.2	11285	area	score display and menus: what they say	
+2b9380	0.0034	0.054	9.0	366	area	score display and menus: what they say	
+2b9cc0	0.0027	0.033	2.0	188	area	score display and menus: what they say	
+2bd800	0.0064	0.048	9.0	450	area	score display and menus: what they say	
+2bd8b0	0.0239	0.129	9.0	1653	area	score display and menus: what they say	
+2c35a0	0.0259	0.049	17.1	2936	area	score display and menus: what they say	
+2c4d80	0.0031	0.003	5.8	186	area	score display and menus: what they say	
+2c5790	0.0771	0.462	64.4	9885	area	score display and menus: what they say	
+2c7790	0.0067	0.007	1.0	240	area	score display and menus: what they say	
+2c8f60	0.0047	0.005	41.2	82	area	score display and menus: what they say	
+2c8f70	0.0046	0.237	39.2	471	area	score display and menus: what they say	
+2c8ff0	0.0012	0.064	17.0	68	area	score display and menus: what they say	
+2c9070	0.0001	0.011	0.2	0	area	score display and menus: what they say	
+2c9080	0.001	2.13	1.0	19	checked	score display and menus: what they say	updates the score display
+2dc4a0	0.0003	0.0	1.0	4	area	score display and menus: what they say	
+2e0460	0.0234	0.023	15.1	2015	area	disc, sound streams, memory card	
+2e0f50	0.0257	0.026	39.2	4357	area	disc, sound streams, memory card	
+2e5ee0	0.0007	0.004	1.0	28	area	disc, sound streams, memory card	
+2e9ae0	0.0003	0.0	1.0	12	area	disc, sound streams, memory card	
+2ea210	0.0007	0.002	2.0	60	area	disc, sound streams, memory card	
+2ea300	0.0008	0.003	2.0	66	area	disc, sound streams, memory card	
+2ea480	0.0004	0.0	1.0	17	area	disc, sound streams, memory card	
+2ea500	0.0	0.002	1.0	7	area	disc, sound streams, memory card	
+2ea520	0.0004	0.0	1.0	18	area	disc, sound streams, memory card	
+2ec1f0	0.0015	0.004	1.0	42	area	disc, sound streams, memory card	
+2eca50	0.0008	0.001	2.0	60	area	disc, sound streams, memory card	
+2ecdc0	0.0017	0.013	1.0	68	area	disc, sound streams, memory card	
+2f3650	0.0004	0.014	1.0	12	area	disc, sound streams, memory card	
+2f5400	0.0004	0.002	1.0	17	area	disc, sound streams, memory card	
+3051a0	0.007	0.007	39.2	667	area	disc, sound streams, memory card	
+30a810	0.0095	0.015	40.2	2314	area	disc, sound streams, memory card	
+30b560	0.0017	0.016	1.0	62	area	disc, sound streams, memory card	
+316cc0	0.0017	0.002	9.4	103	area	game: not sorted yet	
+3196c0	0.0007	0.027	1.0	31	area	game: not sorted yet	
+319820	0.0002	0.002	0.6	22	area	game: not sorted yet	
+319b10	0.0004	0.002	4.6	83	area	game: not sorted yet	
+31a990	0.0002	0.001	1.6	24	area	game: not sorted yet	
+31a9d0	0.0023	0.005	1.6	167	area	game: not sorted yet	
+31ae00	0.0022	0.021	1.0	112	area	game: not sorted yet	
+31b060	0.0007	0.001	1.0	22	area	game: not sorted yet	
+31b350	0.0004	0.001	1.0	23	area	game: not sorted yet	
+31b7f0	0.0004	0.0	1.0	10	area	game: not sorted yet	
+31b980	0.0012	0.001	4.6	110	area	game: not sorted yet	
+31ccd0	0.0054	0.004	4.4	393	area	game: not sorted yet	
+31d250	0.0041	0.004	4.4	328	area	game: not sorted yet	
+31dcf8	0.0036	0.004	21.8	410	area	game: not sorted yet	
+31dd88	0.002	0.014	21.8	326	area	game: not sorted yet	
+31ddc8	0.0065	0.007	21.8	908	area	game: not sorted yet	
+31e910	0.002	0.009	21.8	239	area	game: not sorted yet	
+320460	0.0001	0.0	0.1	5	area	game: not sorted yet	
+3217a0	0.0007	0.001	2.0	40	area	game: not sorted yet	
+321c90	0.0108	0.021	39.2	1138	area	game: not sorted yet	
+321ec0	0.0006	0.001	2.0	70	area	game: not sorted yet	
+322580	0.0001	0.0	0.1	4	area	game: not sorted yet	
+327a90	0.0053	0.005	18.0	283	area	game: not sorted yet	
+327b50	0.0043	0.011	22.0	660	area	game: not sorted yet	
+327dd0	0.002	0.007	10.5	462	area	game: not sorted yet	
+3281a0	0.0011	0.037	1.0	66	area	game: not sorted yet	
+3283a0	0.0049	0.015	10.5	724	area	game: not sorted yet	
+3285e0	0.0014	0.003	10.5	368	area	game: not sorted yet	
+328670	0.0005	0.001	1.0	35	area	game: not sorted yet	
+328820	0.0016	0.003	10.5	368	area	game: not sorted yet	
+329450	0.0046	0.005	12.0	480	area	game: not sorted yet	
+32d0c0	0.0036	0.004	19.0	362	area	game: not sorted yet	
+32d170	0.0025	0.089	2.0	154	area	game: not sorted yet	
+32f160	0.0032	0.012	2.0	152	area	game: not sorted yet	
+32f640	0.0031	0.085	2.0	116	area	game: not sorted yet	
+32fd30	0.0016	0.052	2.0	72	area	game: not sorted yet	
+32fdc0	0.0028	0.003	2.0	169	area	game: not sorted yet	
+32fe80	0.0018	0.005	19.0	418	area	game: not sorted yet	
+32ff50	0.0099	0.026	2.0	990	area	game: not sorted yet	
+332f40	0.005	0.005	8.0	336	area	game: not sorted yet	
+332fe0	0.0117	0.233	10.0	640	area	game: not sorted yet	
+333590	0.0021	0.002	45.0	765	area	game: not sorted yet	
+333da0	0.0048	0.005	8.0	456	area	game: not sorted yet	
+334020	0.0004	0.215	10.0	110	area	game: not sorted yet	
+334050	0.0097	0.215	10.0	660	area	game: not sorted yet	
+334230	0.0111	0.019	8.0	856	area	game: not sorted yet	
+3345a0	0.0035	0.004	17.0	442	area	game: not sorted yet	
+334610	0.004	0.004	26.0	634	area	game: not sorted yet	
+334bd0	0.0045	0.0	0.0	663	area	game: not sorted yet	
+3352c0	0.005	0.124	8.0	526	area	game: not sorted yet	
+335480	0.0007	0.034	2.0	68	area	game: not sorted yet	
+335530	0.0053	0.069	10.0	370	area	game: not sorted yet	
+335700	0.0264	0.232	39.2	3062	area	game: not sorted yet	
+335880	0.0059	0.006	17.0	357	area	game: not sorted yet	
+335960	0.0036	0.004	8.0	136	area	game: not sorted yet	
+335a80	0.0068	0.007	163.0	489	area	game: not sorted yet	
+335be0	0.0004	0.002	1.0	13	area	game: not sorted yet	
+335c30	0.0004	0.001	1.0	11	area	game: not sorted yet	
+335eb0	0.0049	0.007	63.4	824	area	game: not sorted yet	
+335ef0	0.0007	0.012	1.0	11	area	game: not sorted yet	
+335f30	0.0003	0.006	1.0	11	area	game: not sorted yet	
+336380	0.0052	0.005	13.0	402	area	score display and menus: drawing	
+3368b0	0.0154	0.015	63.4	1965	area	score display and menus: drawing	
+336930	0.0061	0.006	63.4	1331	area	score display and menus: drawing	
+336a70	0.0095	0.009	63.4	2218	area	score display and menus: drawing	
+336b00	0.0099	0.816	39.2	1138	area	score display and menus: drawing	
+336bf0	0.0066	0.007	63.4	2155	area	score display and menus: drawing	
+336cd0	0.0078	0.008	63.4	1841	area	score display and menus: drawing	
+336dc0	0.0018	0.002	1.2	130	area	score display and menus: drawing	
+336e40	0.0011	0.001	4.1	33	area	score display and menus: drawing	
+336e60	0.0024	0.002	4.1	219	area	score display and menus: drawing	
+337010	0.0106	0.011	63.4	2432	area	score display and menus: drawing	
+337440	0.0301	0.935	1.0	3535	area	score display and menus: drawing	
+337680	0.0376	0.066	63.4	12791	area	score display and menus: drawing	
+3387f0	0.1853	0.212	201.0	36002	checked	score display and menus: drawing	display movement between keys
+3392f0	0.0036	0.004	23.0	690	area	score display and menus: drawing	
+3394b0	0.0047	0.005	15.0	750	area	score display and menus: drawing	
+339580	0.0146	0.015	103.0	3914	area	score display and menus: drawing	
+339630	0.0182	0.018	178.0	4805	area	score display and menus: drawing	
+3397a0	0.0174	0.017	66.5	1463	area	score display and menus: drawing	
+339810	0.0485	1.062	66.5	11330	area	score display and menus: drawing	
+339af0	0.0031	0.003	10.5	378	area	score display and menus: drawing	
+339ba0	0.0011	0.07	3.0	96	area	score display and menus: drawing	
+339c20	0.038	1.102	57.0	5588	area	score display and menus: drawing	
+33a1f0	0.0021	0.002	23.5	389	area	score display and menus: drawing	
+33a2b0	0.001	0.001	10.5	136	area	score display and menus: drawing	
+33a630	0.0104	0.01	34.0	2074	area	score display and menus: drawing	
+33afb0	0.0019	0.002	63.4	317	area	score display and menus: drawing	
+33b4a0	0.0011	0.001	86.0	344	area	score display and menus: drawing	
+33b4b0	0.0023	0.002	86.0	344	area	score display and menus: drawing	
+33b5b0	0.0001	0.0	0.2	1	area	score display and menus: drawing	
+33c050	0.0014	0.001	4.1	62	area	score display and menus: drawing	
+33c090	0.0001	0.0	4.1	50	area	score display and menus: drawing	
+33c0c0	0.0007	0.001	4.1	50	area	score display and menus: drawing	
+33c0f0	0.0047	0.005	63.4	697	area	score display and menus: drawing	
+33c120	0.0029	0.003	63.4	697	area	score display and menus: drawing	
+33eea0	0.0009	0.002	1.0	68	area	score display and menus: drawing	
+340180	0.0002	0.0	0.0	13	area	score display and menus: drawing	
+340380	0.0015	1.084	1.0	56	area	score display and menus: drawing	
+3404f0	0.0012	1.038	1.0	42	area	score display and menus: drawing	
+340590	0.0018	3.472	1.0	49	checked	score display and menus: drawing	draws the score display
+340970	0.0145	0.473	39.2	2041	area	score display and menus: drawing	
+340a50	0.0002	0.0	0.2	10	area	score display and menus: drawing	
+340bd0	0.0005	0.0	0.0	52	area	score display and menus: drawing	
+340be0	0.0035	0.004	179.5	718	area	score display and menus: drawing	
+340eb0	0.3275	3.447	207.5	27985	checked	score display and menus: drawing	draws one display part and its children
+3413f0	0.0489	0.049	55.1	6009	area	score display and menus: drawing	
+341e20	0.051	0.67	63.0	8442	area	score display and menus: drawing	
+342040	0.0249	0.025	89.2	1236	area	score display and menus: drawing	
+342090	0.0129	0.013	151.8	3490	area	score display and menus: drawing	
+342100	0.0002	0.0	13.2	53	area	score display and menus: drawing	
+342110	0.001	0.001	6.2	106	area	score display and menus: drawing	
+3422e0	0.0084	0.055	4.1	1213	area	score display and menus: drawing	
+342500	0.0032	0.058	4.1	165	area	score display and menus: drawing	
+3425a0	0.0372	0.128	89.2	8027	area	score display and menus: drawing	
+342860	0.0032	0.017	6.2	338	area	score display and menus: drawing	
+342cc0	0.0099	0.104	32.2	1544	area	score display and menus: drawing	
+342ec0	0.0366	0.759	167.0	10290	area	score display and menus: drawing	
+3432e0	0.0	0.0	0.1	2	area	score display and menus: drawing	
+343320	0.0089	0.009	76.6	920	area	score display and menus: drawing	
+343350	0.0005	0.001	10.5	126	area	score display and menus: drawing	
+3433e0	0.0028	0.003	13.0	208	area	score display and menus: drawing	
+343420	0.0	0.0	0.1	3	area	score display and menus: drawing	
+343490	0.0073	0.007	17.1	377	area	score display and menus: drawing	
+3438e0	0.0008	0.001	3.0	36	area	score display and menus: drawing	
+3440c0	0.0052	0.005	24.0	672	area	score display and menus: drawing	
+344250	0.0041	1.037	1.0	735	area	score display and menus: drawing	
+344300	0.0002	0.0	0.2	6	area	score display and menus: drawing	
+344360	0.0001	0.008	0.2	7	area	score display and menus: drawing	
+344480	0.0015	3.449	1.0	47	area	score display and menus: drawing	
+3445e0	0.0179	0.145	1.0	2180	area	score display and menus: drawing	
+344760	0.1492	0.646	161.0	20404	read	score display and menus: drawing	sends display triangles
+344ab0	0.0244	0.155	28.0	3029	area	score display and menus: drawing	
+344ba0	0.0616	0.062	216.0	13608	area	score display and menus: drawing	
+344ca0	0.2289	0.229	602.0	47558	read	score display and menus: drawing	one display corner to the screen
+344e70	0.0014	0.001	13.0	26	area	score display and menus: drawing	
+344fe0	0.0126	0.006	28.0	2198	area	score display and menus: drawing	
+345ae0	0.0003	0.001	1.0	10	area	score display and menus: drawing	
+345b10	0.0007	0.001	1.0	16	area	score display and menus: drawing	
+345b50	0.0005	0.006	1.0	26	area	score display and menus: drawing	
+345bc0	0.0009	0.012	1.0	80	area	score display and menus: drawing	
+3467b0	0.0057	0.006	56.0	112	area	score display and menus: drawing	
+3467d0	0.0001	0.0	28.0	56	area	score display and menus: drawing	
+3467e0	0.0003	0.0	40.5	81	area	score display and menus: drawing	
+3467f0	0.0147	0.015	429.0	2145	area	score display and menus: drawing	
+346810	0.001	0.008	286.0	572	area	score display and menus: drawing	
+346820	0.0138	0.151	28.0	616	area	score display and menus: drawing	
+346880	0.0457	0.046	469.5	11738	area	score display and menus: drawing	
+346b60	0.055	0.14	252.0	26964	checked	score display and menus: drawing	move a display part
+346be0	0.0137	0.055	63.0	6741	area	score display and menus: drawing	
+346c60	0.0406	0.391	189.0	20223	area	score display and menus: drawing	
+346d10	0.0003	0.034	63.0	126	area	score display and menus: drawing	
+347d10	0.524	1.442	151.5	89680	checked	score display and menus: drawing	display picture boxes
+348a60	0.0217	0.022	28.0	1270	area	score display and menus: drawing	
+348c10	0.0856	0.24	28.0	8452	area	score display and menus: drawing	
+348fe0	0.0493	0.122	469.5	15024	area	score display and menus: drawing	
+3496d0	0.0143	0.061	67.0	5455	area	score display and menus: drawing	
+349850	0.0129	1.65	29.0	2020	area	score display and menus: drawing	
+3499a0	0.8584	1.168	41.0	212945	checked	score display and menus: drawing	display text into triangles
+34b0a0	0.0014	0.005	13.0	273	area	libraries: menus, network, system	
+34b1b0	0.0004	0.001	1.0	12	area	libraries: menus, network, system	
+34b2f0	0.0003	0.001	0.1	24	area	libraries: menus, network, system	
+34b850	0.0002	0.0	1.1	2	area	libraries: menus, network, system	
+351870	0.015	0.015	39.2	353	area	libraries: menus, network, system	
+352050	0.0179	0.033	39.2	2120	area	libraries: menus, network, system	
+353d00	0.0001	0.0	1.0	2	area	libraries: menus, network, system	
+353d60	0.0006	0.0	0.0	24	area	libraries: menus, network, system	
+353fe0	0.0005	0.0	0.0	24	area	libraries: menus, network, system	
+354160	0.0005	0.0	0.0	28	area	libraries: menus, network, system	
+354430	0.0009	0.0	0.0	29	area	libraries: menus, network, system	
+354650	0.0004	0.0	0.0	23	area	libraries: menus, network, system	
+354840	0.0004	0.0	0.0	23	area	libraries: menus, network, system	
+354a10	0.0005	0.0	0.0	27	area	libraries: menus, network, system	
+354be0	0.0012	0.0	0.0	33	area	libraries: menus, network, system	
+354f10	0.0056	0.011	1.0	1638	area	libraries: menus, network, system	
+355330	0.0006	0.001	2.0	6	area	libraries: menus, network, system	
+3553d0	0.0003	0.0	2.0	4	area	libraries: menus, network, system	
+359aa0	0.0235	0.024	39.2	2159	area	libraries: menus, network, system	
+35ef50	0.0093	0.012	29.5	1656	area	libraries: menus, network, system	
+35f040	0.0005	0.001	0.6	22	area	libraries: menus, network, system	
+35f0e0	0.0011	0.002	2.0	131	area	libraries: menus, network, system	
+35f210	0.0043	0.005	19.6	688	area	libraries: menus, network, system	
+35f370	0.0005	0.002	1.1	35	area	libraries: menus, network, system	
+35f400	0.0009	0.002	1.5	98	area	libraries: menus, network, system	
+366120	0.0029	0.003	28.0	504	area	libraries: menus, network, system	
+3662b0	0.0084	0.012	42.2	1789	area	libraries: menus, network, system	
+366460	0.0005	0.002	1.2	64	area	libraries: menus, network, system	
+366530	0.0002	0.001	0.1	34	area	libraries: menus, network, system	
+36b740	0.0002	0.0	0.8	20	area	libraries: menus, network, system	
+36bc60	0.0003	0.0	2.2	58	area	libraries: menus, network, system	
+36bf10	0.0007	0.001	4.5	158	area	libraries: menus, network, system	
+36c140	0.0014	0.001	6.6	238	area	libraries: menus, network, system	
+36c3c0	0.0009	0.001	4.5	198	area	libraries: menus, network, system	
+36cd20	0.0008	0.001	4.6	160	area	libraries: menus, network, system	
+36cf70	0.0001	0.0	0.1	4	area	libraries: menus, network, system	
+36d000	0.0004	0.001	1.6	59	area	libraries: menus, network, system	
+3841e0	0.0003	0.0	10.5	21	area	libraries: menus, network, system	
+384280	0.0	0.0	0.1	0	area	libraries: menus, network, system	
+394dc0	0.0043	0.004	25.0	325	area	libraries: menus, network, system	
+394fb0	0.004	0.004	21.5	150	area	libraries: menus, network, system	

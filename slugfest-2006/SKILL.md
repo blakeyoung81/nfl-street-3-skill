@@ -1,6 +1,6 @@
 ---
 name: slugfest-2006
-description: How MLB SlugFest 2006 (PlayStation 2, US, SLUS-21342) works inside, and the tools to read and change it - disc archive, RenderWare textures and models, stadiums, walls and ground, teams, uniforms, heads, bats, ratings, pitches, fire, mound fights, cheats, hidden 2004 teams, menus, team names and logos, announcer speech, code and memory addresses. Use for any question about how MLB SlugFest works, or before changing its stadiums, teams, rules, art, sound or program. For other PS2 games use the ps2-games skill beside it.
+description: How MLB SlugFest 2006 (PlayStation 2, US, SLUS-21342) works inside, and the tools to read and change it - disc archive, RenderWare textures and models, stadiums, walls and ground, teams, uniforms, heads, bats, ratings, pitches, fire, mound fights, cheats, hidden 2004 teams, menus, team names and logos, announcer speech, speed and freezes, code and memory addresses. Use for any question about how MLB SlugFest works, or before changing its stadiums, teams, rules, art, sound or program. For other PS2 games use the ps2-games skill beside it.
 ---
 # MLB SlugFest 2006
 
@@ -13,6 +13,7 @@ Everything here is about the US disc, SLUS-21342, checksum `F6D977AE`. Look here
 | Stadium records, how a park loads and draws, adding one, hidden parks | [references/stadiums.md](references/stadiums.md) |
 | Teams, rosters, uniforms, body parts, bats, hidden 2004 teams, the wheel | [references/teams.md](references/teams.md) |
 | Match memory, ratings, pitches, fire, mound fight, cheats, ball flight, room for code | [references/code.md](references/code.md) |
+| What a picture costs, the freezes, what made it faster and what did not | [references/speed.md](references/speed.md), [routine catalog](ghidra/routines.tsv) |
 | Menu variables, name lists, logos | [references/menus.md](references/menus.md) |
 | The announcers' file, and adding lines | [references/announcer.md](references/announcer.md) |
 | Which script does what | [references/tools-here.md](references/tools-here.md) |

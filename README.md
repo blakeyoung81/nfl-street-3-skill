@@ -6,7 +6,7 @@ Notes and tools from taking PlayStation 2 games apart. Three parts, usable on th
 |---|---|
 | **[ps2-games](ps2-games/SKILL.md)** | **Any PS2 disc.** What to do first with an unknown disc, working out file formats, decompiling, finding values in memory, changing the program, building a disc, and finding out why it crashes. [Start here](ps2-games/references/new-disc.md) |
 | **[nfl-street-3](nfl-street-3/SKILL.md)** | **NFL Street 3** (US, SLUS-21482). File formats, fields, players, animation, plays, rules, code and memory addresses, with readers and writers for nearly every file. [How it works](nfl-street-3/references/how-it-works.md), [what is proven and what is open](nfl-street-3/references/status.md) |
-| **[slugfest-2006](slugfest-2006/SKILL.md)** | **MLB SlugFest 2006** (US, SLUS-21342). Archive, RenderWare pictures and models, stadiums, teams, ratings, pitches, fire, menus, announcer speech, code and memory addresses. [What is proven and what is open](slugfest-2006/references/status.md) |
+| **[slugfest-2006](slugfest-2006/SKILL.md)** | **MLB SlugFest 2006** (US, SLUS-21342). Archive, RenderWare pictures and models, stadiums, teams, ratings, pitches, fire, menus, announcer speech, code and memory addresses. [What a picture costs and what made it stop](slugfest-2006/references/speed.md), [what is proven and what is open](slugfest-2006/references/status.md) |
 
 Every finding says how it is known: tried in the running game, seen in memory, read in the code, or a guess. Dead ends are written down too.
 
